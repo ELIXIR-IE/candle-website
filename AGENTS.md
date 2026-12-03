@@ -20,13 +20,16 @@ project (Horizon Europe grant 101214368).
 
 ## Content rules (most important)
 
-1. **Status wording.** Ireland's node has not been formally designated. The
-   agreed sentence is `site.status` in `src/lib/site.ts` and is shown by
-   `src/components/StatusNote.astro` and the footer. Never write copy that
-   says or implies NCDN Ireland is the designated, official or approved
-   national node, or that the Department of Health has decided anything.
-   Change `site.status` only when Aedín Culhane (ELIXIR Ireland Head of Node)
-   asks.
+1. **Status wording: lead with the recommendation.** The site's standing
+   rests on one public fact: the European Commission's eCancer Working Group
+   recommendations (2026, section 2.3.3) list the ELIXIR-IE node as the
+   favoured organisation for Ireland. Say that, positively, using the
+   report's word "favoured" (or "recommended") and linking the report. Do
+   not add disclaimers or "not yet designated" warnings. Do not claim
+   things the report does not say, such as a Government or Department of
+   Health appointment. The agreed sentence is `site.status` in
+   `src/lib/site.ts`, shown by `StatusNote.astro` and the footer; change it
+   only when Aedín Culhane (ELIXIR Ireland Head of Node) asks.
 2. **Never invent facts, URLs, logos or quotes.** Every external link must
    be one you have opened. Leave `website:` out of a data entry rather than
    guess it. Statistics must name their source on the page.
@@ -39,7 +42,16 @@ project (Horizon Europe grant 101214368).
    source material is shared with you, paraphrase only what is also public,
    and leave the files out of the repo.
 5. **House style.** Plain English, short sentences, Irish/UK spelling
-   (organisation, programme). No em dashes. "Aedín" keeps its fada. Say
+   (organisation, programme). No em dashes. State what is true, directly
+   and positively. Avoid these patterns, which read as filler:
+   - "X, not Y" or "rather than" contrasts ("a node would connect them,
+     not replace them"); negations where a plain statement works;
+   - slogan headings ("A node is only as good as its community") and
+     rhetorical questions ("Hold cancer data? ..."); headings say what the
+     section contains;
+   - stacked lists of three adjectives ("better, safer, shareable") and
+     taglines ("from the clinic to the command line");
+   - small uppercase "eyebrow" labels above headings (see Styling). "Aedín" keeps its fada. Say
    "the island of Ireland" or "all-island" for content spanning Northern
    Ireland.
 6. **EU funding line.** The footer carries the EU emblem and the funding
@@ -96,13 +108,13 @@ scripts/              check-links.mjs (runs after every build), outline generato
   Content revealed on scroll must stay visible without JavaScript (the
   `.js` class gates it).
 - **No tracking.** No analytics, cookies, external fonts or third-party
-  embeds. The footer says so; keep it true.
+  embeds.
 - **Logos:** `public/img/logos/` holds the CANDLE and EU logos (from
   candle-project.eu) and the ELIXIR mark; `public/img/logos/eco/` holds the
   logos of organisations on the Ireland page, each taken from that
   organisation's own website (NCCP uses the HSE logo). Third-party logos are
-  not covered by the repo licence. Do not recolour or redraw them. A logo on
-  the Ireland page does not mean endorsement; the page says so.
+  not covered by the repo licence. Do not recolour or redraw them. The Ireland
+  page presents the list as a map of the landscape.
 
 ## Recurring tasks: use the skills
 

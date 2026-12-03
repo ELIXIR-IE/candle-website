@@ -13,7 +13,7 @@ const year = new Date().getFullYear();
           <Mark size={44} />
           <span><b>NCDN Ireland</b><br /><span class="muted small">National Cancer Data Node</span></span>
         </a>
-        <p class="muted">{site.status}</p>
+        <p class="muted">{site.status} <a href={site.statusSource}>Read the report</a>.</p>
         <p class="links-inline">
           <a href={mailto()}><Icon name="mail" /> {site.contact.email}</a>
           <a href={site.repo}><Icon name="github" /> Source on GitHub</a>
@@ -47,7 +47,6 @@ const year = new Date().getFullYear();
 
     <div class="bottom small muted">
       <span>© {year} ELIXIR Ireland. Text and code CC BY 4.0, except third-party logos.</span>
-      <span>No cookies, no tracking.</span>
     </div>
   </div>
 </footer>

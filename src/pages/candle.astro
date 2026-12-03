@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
 import Icon from "../components/Icon.astro";
+import SectionNav from "../components/SectionNav.astro";
 import { url } from "../lib/url";
 
 const facts = [
@@ -16,6 +17,11 @@ const synergy = [
   { name: "EU-CIP", text: "Building the European Cancer Information Portal, part of the European Cancer Patient Digital Centre (2025–2028).", href: "https://candle-project.eu/synergy-projects/eu-cip/" },
   { name: "ECHOS", text: "Setting up national Cancer Mission Hubs for the EU Mission on Cancer. CANDLE links these hubs with the data nodes.", href: "https://candle-project.eu/synergy-projects/echos/" },
 ];
+const toc = [
+  { id: "facts", label: "CANDLE in numbers" },
+  { id: "ireland-role", label: "Ireland in CANDLE" },
+  { id: "synergy", label: "Synergy projects" },
+];
 ---
 <Base title="CANDLE" description="CANDLE, the EU project helping countries build National Cancer Data Nodes, and Ireland's part in it.">
   <PageHero
@@ -28,7 +34,8 @@ const synergy = [
     </div>
   </PageHero>
 
-  <section class="section paper">
+  <SectionNav items={toc}>
+  <section class="section paper" id="facts">
     <div class="container">
       <ul class="facts" role="list">
         {facts.map((f, i) => (
@@ -46,10 +53,10 @@ const synergy = [
     </div>
   </section>
 
-  <section class="section paper-2">
+  <section class="section paper-2" id="ireland-role">
     <div class="container split">
       <div class="stack" data-reveal>
-        <h2 class="h2">An all-island partner, hosted with ELIXIR Ireland</h2>
+        <h2 class="h2">Ireland's role in CANDLE</h2>
         <p class="lead">
           Ireland's CANDLE partner is the University of Limerick's All-Island eHealth Hub for Cancer.
           The work is led by Prof. Aedín Culhane, Professor of Cancer Genomics at the University of
@@ -72,7 +79,7 @@ const synergy = [
     </div>
   </section>
 
-  <section class="section night aurora">
+  <section class="section night aurora" id="synergy">
     <div class="container">
       <div class="section-head" data-reveal>
         <h2 class="h2">Synergy projects</h2>
@@ -89,6 +96,7 @@ const synergy = [
       </ul>
     </div>
   </section>
+  </SectionNav>
 </Base>
 
 <style>

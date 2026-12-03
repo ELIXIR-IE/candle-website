@@ -3,11 +3,16 @@ import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
 import Icon from "../components/Icon.astro";
 import EcoLogo from "../components/EcoLogo.astro";
+import SectionNav from "../components/SectionNav.astro";
 import { getEcosystem, ecosystemKindLabel } from "../lib/data";
 import { url } from "../lib/url";
 import { mailto as mail } from "../lib/site";
 
 const entries = getEcosystem();
+const toc = [
+  { id: "strengths", label: "Ireland's strengths" },
+  { id: "landscape", label: "Who is working on cancer data", children: entries.map((e) => ({ id: e.id, label: e.short ?? e.name })) },
+];
 
 const strengths = [
   { title: "Population-wide registry", text: "The National Cancer Registry Ireland records cancers across the whole population, public and private care alike." },
@@ -18,17 +23,19 @@ const strengths = [
 ---
 <Base title="Ireland's cancer data landscape" description="The registries, programmes, research hubs, infrastructures and communities that a National Cancer Data Node for Ireland would build on.">
   <PageHero
-    title="Strong foundations to build on"
-    lead="Ireland is a small country with a well-connected cancer data community. A National Cancer Data Node would link what already exists, rather than start again."
+    title="Ireland's cancer data landscape"
+    lead="Ireland has a well-connected cancer data community, from the national cancer registry to all-island research hubs. These are the organisations a National Cancer Data Node would bring together."
   />
 
-  <section class="section paper">
+  <SectionNav items={toc}>
+  <section class="section paper" id="strengths">
     <div class="container">
+      <h2 class="h2 strengths-title" data-reveal>Ireland's strengths</h2>
       <ul class="grid grid-4" role="list">
         {strengths.map((s, i) => (
           <li class="strength" data-reveal style={`--d:${i * 90}ms`}>
             <span class="bar" aria-hidden="true"></span>
-            <h2 class="h3">{s.title}</h2>
+            <h3 class="h3">{s.title}</h3>
             <p class="muted">{s.text}</p>
           </li>
         ))}
@@ -36,14 +43,13 @@ const strengths = [
     </div>
   </section>
 
-  <section class="section paper-2" aria-labelledby="landscape-title">
+  <section class="section paper-2" id="landscape" aria-labelledby="landscape-title">
     <div class="container">
       <div class="section-head" data-reveal>
         <h2 class="h2" id="landscape-title">Who is working on cancer data</h2>
         <p class="muted">
-          Being listed here describes Ireland's cancer data landscape. It does not mean an
-          organisation has endorsed or joined NCDN Ireland. Something missing or wrong?
-          <a href={mail("NCDN Ireland: landscape update")}>Tell us</a>.
+          This list maps Ireland's cancer data landscape. To add or correct an entry,
+          <a href={mail("NCDN Ireland: landscape update")}>email us</a>.
         </p>
       </div>
       <ul class="eco" role="list">
@@ -68,10 +74,12 @@ const strengths = [
     </div>
   </section>
 
+  </SectionNav>
+
   <section class="section night aurora">
     <div class="container cta-row" data-reveal>
       <div>
-        <h2 class="h2">Part of this landscape?</h2>
+        <h2 class="h2">Add your organisation</h2>
         <p class="lead">Tell us what your group does with cancer data and what it would need from a national node.</p>
       </div>
       <a class="btn btn-primary" href={url("get-involved")}>Get involved <Icon name="arrow" /></a>
@@ -82,10 +90,11 @@ const strengths = [
 <style>
   .strength { position: relative; padding-top: 1.4rem; }
   .strength .bar { position: absolute; top: 0; left: 0; width: 3rem; height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--orange), var(--lilac)); }
-  .strength h2 { margin-bottom: 0.5rem; }
+  .strength h3 { margin-bottom: 0.5rem; }
+  .strengths-title { margin-bottom: 2rem; }
 
-  .eco { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); list-style: none; padding: 0; }
-  .eco-card { display: flex; flex-direction: column; scroll-margin-top: 6.5rem; }
+  .eco { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); list-style: none; padding: 0; }
+  .eco-card { display: flex; flex-direction: column; }
   .eco-card:target { border-color: var(--orange); box-shadow: 0 0 0 4px rgb(229 126 1 / 0.18); }
   .logo-panel { margin: calc(-1 * clamp(1.3rem, 1rem + 1vw, 1.9rem)) calc(-1 * clamp(1.3rem, 1rem + 1vw, 1.9rem)) 0.4rem; padding: 1.1rem clamp(1.3rem, 1rem + 1vw, 1.9rem); border-bottom: 1px solid var(--line); border-radius: var(--radius) var(--radius) 0 0; background: #fff; }
   .eco-head { display: flex; flex-wrap: wrap; gap: 0.4rem; }

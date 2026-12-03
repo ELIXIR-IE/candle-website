@@ -4,37 +4,46 @@ import PageHero from "../components/PageHero.astro";
 import StatusNote from "../components/StatusNote.astro";
 import Functions from "../components/Functions.astro";
 import Icon from "../components/Icon.astro";
+import SectionNav from "../components/SectionNav.astro";
+import { getFunctions } from "../lib/data";
 import { url } from "../lib/url";
 
 const layers = [
   { icon: "globe", title: "UNCAN.eu", text: "The European network for cancer data, with a central coordination platform. Set up under the EU Mission on Cancer and Europe's Beating Cancer Plan." },
-  { icon: "node", title: "National Cancer Data Nodes", text: "One or more per country. The bridge between UNCAN.eu, the European Health Data Space and the people who hold and use cancer data at home." },
+  { icon: "node", title: "National Cancer Data Nodes", text: "One or more in each country, linking UNCAN.eu and the European Health Data Space with the people who hold and use cancer data." },
   { icon: "hospital", title: "Data holders and users", text: "Registries, hospitals, biobanks and research groups who collect cancer data, and the researchers, clinicians and policymakers who need it." },
 ];
 
 const options = [
-  { title: "No formal link to HealthData@EU", text: "The node works outside the EHDS data flows. Flexible, but without the shared legal and technical infrastructure." },
-  { title: "Health data intermediation entity", text: "The node prepares, curates and securely transfers data for holders once the access body has issued a permit. It does not decide on access." },
-  { title: "Thematic health data access body", text: "Where national law allows, the node assesses applications for cancer data, grants or refuses access and provides secure processing environments." },
-  { title: "Trusted health data holder", text: "The node holds well-documented cancer data, reviews access requests and recommends a decision to the national access body." },
+  { title: "Stand-alone body", text: "Works outside the EHDS data flows. This is the most flexible option, separate from the shared EU legal and technical infrastructure." },
+  { title: "Health data intermediation entity", text: "Prepares, curates and securely transfers data for data holders once the health data access body has issued a permit." },
+  { title: "Thematic health data access body", text: "Where national law allows, assesses applications to use cancer data, decides on access and provides secure processing environments." },
+  { title: "Trusted health data holder", text: "Holds well-documented cancer data, reviews access requests and recommends a decision to the national access body." },
+];
+
+const toc = [
+  { id: "layers", label: "How it fits together" },
+  { id: "functions", label: "The five functions", children: getFunctions().map((f) => ({ id: f.id, label: f.short })) },
+  { id: "options", label: "Four ways to set up a node" },
 ];
 ---
 <Base title="What is a National Cancer Data Node?" description="What a National Cancer Data Node is, the five functions proposed by the eCancer Working Group, and how nodes fit with UNCAN.eu and the European Health Data Space.">
   <PageHero
-    title="A national hub for better, safer, shareable cancer data"
-    lead="National Cancer Data Nodes are proposed by the European Commission's eCancer Working Group as the building blocks of a European cancer data network. Each country decides how to set up its own."
+    title="What a National Cancer Data Node is"
+    lead="The European Commission's eCancer Working Group proposes a National Cancer Data Node in each country, linked in a European cancer data network. Each country decides how to set up its own."
   >
     <StatusNote />
   </PageHero>
 
-  <section class="section paper">
+  <SectionNav items={toc}>
+  <section class="section paper" id="layers">
     <div class="container">
       <div class="section-head" data-reveal>
-        <h2 class="h2">Three layers, one network</h2>
+        <h2 class="h2">How the network fits together</h2>
         <p class="lead">
-          Nodes do not collect everyone's data in one place. They help data stay where it is,
-          get better at source, and become findable and usable under the rules of the European
-          Health Data Space (EHDS).
+          Data stays with the organisations that hold it. Nodes help them improve its quality,
+          describe it, and make it findable and usable under the rules of the European Health Data
+          Space (EHDS).
         </p>
       </div>
       <ol class="layers" role="list">
@@ -52,12 +61,12 @@ const options = [
   </section>
 
   <section class="section paper-2" id="functions">
-    <div class="container split-fn">
-      <div class="section-head sticky" data-reveal>
-        <h2 class="h2">What every node should do</h2>
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <h2 class="h2">The five functions</h2>
         <p class="muted">
-          From section 2.3.1 of the eCancer Working Group recommendations. Each function comes with
-          a way people in Ireland could help.
+          Set out in section 2.3.1 of the eCancer Working Group recommendations. Each one lists how
+          people in Ireland can help.
         </p>
         <a class="btn btn-ghost" href="https://doi.org/10.2777/8011798">Source report <Icon name="external" /></a>
       </div>
@@ -65,15 +74,14 @@ const options = [
     </div>
   </section>
 
-  <section class="section night aurora">
+  <section class="section night aurora" id="options">
     <div class="container">
       <div class="section-head" data-reveal>
-        <h2 class="h2">Four ways a country can set up its node</h2>
+        <h2 class="h2">Four ways to set up a node</h2>
         <p class="lead">
-          The recommendations leave the choice to each Member State, and suggest that building on an
-          existing organisation is likely to work best. Candidates include cancer registries,
-          cancer institutes, national nodes of European research infrastructures and cancer
-          research hospitals.
+          Each Member State chooses the legal form of its node. The recommendations favour building
+          on an existing organisation, such as a cancer registry, a cancer institute, a national
+          node of a European research infrastructure or a cancer research hospital.
         </p>
       </div>
       <ul class="grid grid-4" role="list">
@@ -86,17 +94,16 @@ const options = [
         ))}
       </ul>
       <p class="small muted after">
-        Options A to D, simplified from section 2.3.2 of the recommendations. Designation is
-        voluntary and depends on how each country implements the EHDS. For Ireland, the report
-        lists the ELIXIR-IE node as the favoured candidate organisation; the national choice of
-        form is still to be made.
+        Options A to D, simplified from section 2.3.2 of the recommendations. For Ireland, the
+        report lists the ELIXIR-IE node as the favoured organisation.
       </p>
     </div>
   </section>
+  </SectionNav>
 
   <section class="section paper">
     <div class="container narrow-cta" data-reveal>
-      <h2 class="h2">See what Ireland already has</h2>
+      <h2 class="h2">Ireland's cancer data landscape</h2>
       <p class="lead">The registries, programmes, hubs and communities a node in Ireland would build on.</p>
       <div class="btn-row">
         <a class="btn btn-primary" href={url("ireland")}>Ireland's landscape <Icon name="arrow" /></a>
@@ -113,12 +120,7 @@ const options = [
   .layers .card > * + * { margin-top: 0; }
   .layers h3 { margin-bottom: 0.4rem; }
 
-  .split-fn { display: grid; gap: 2.5rem; }
-  @media (min-width: 980px) {
-    .split-fn { grid-template-columns: 20rem 1fr; gap: 4rem; align-items: start; }
-    .sticky { position: sticky; top: 7rem; }
-  }
-  .sticky .btn { margin-top: 1.4rem; }
+  #functions .section-head .btn { margin-top: 1.2rem; }
 
   .opt-num { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; font-weight: 700; color: var(--navy-950); background: linear-gradient(135deg, var(--orange-300), var(--lilac-200)); }
   .night .card h3 { margin-top: 1rem; }

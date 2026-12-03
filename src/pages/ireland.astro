@@ -10,10 +10,10 @@ import { mailto as mail } from "../lib/site";
 const entries = getEcosystem();
 
 const strengths = [
-  { title: "Population-wide registry", text: "The National Cancer Registry Ireland records cancers across the whole population, public and private care alike." },
-  { title: "Designated cancer centres", text: "The National Cancer Control Programme leads a network of designated cancer centres for adults and children." },
-  { title: "All-island links", text: "Research hubs and communities already span the Republic and Northern Ireland, aligned with both EU and UK frameworks." },
-  { title: "Common data models", text: "Groups across the island are mapping clinical data to shared models such as OMOP, so analyses can run across sites." },
+  { icon: "database", tone: "orange", title: "Population-wide registry", text: "The National Cancer Registry Ireland records cancers across the whole population, public and private care alike." },
+  { icon: "hospital", tone: "lilac", title: "Designated cancer centres", text: "The National Cancer Control Programme leads a network of designated cancer centres for adults and children." },
+  { icon: "link", tone: "green", title: "All-island links", text: "Research hubs and communities already span the Republic and Northern Ireland, aligned with both EU and UK frameworks." },
+  { icon: "variables", tone: "navy", title: "Common data models", text: "Groups across the island are mapping clinical data to shared models such as OMOP, so analyses can run across sites." },
 ];
 ---
 <Base title="Ireland's cancer data landscape" description="The registries, programmes, research hubs, infrastructures and communities that a National Cancer Data Node for Ireland would build on.">
@@ -27,9 +27,11 @@ const strengths = [
       <h2 class="h2 strengths-title" data-reveal>Ireland's strengths</h2>
       <ul class="grid grid-4" role="list">
         {strengths.map((s, i) => (
-          <li class="strength" data-reveal style={`--d:${i * 90}ms`}>
-            <span class="bar" aria-hidden="true"></span>
-            <h3 class="h3">{s.title}</h3>
+          <li class:list={["card strength", s.tone]} data-reveal style={`--d:${i * 90}ms`}>
+            <div class="card-head">
+              <span class="tile"><Icon name={s.icon} /></span>
+              <h3>{s.title}</h3>
+            </div>
             <p class="muted">{s.text}</p>
           </li>
         ))}
@@ -80,9 +82,19 @@ const strengths = [
 </Base>
 
 <style>
-  .strength { position: relative; padding-top: 1.4rem; }
-  .strength .bar { position: absolute; top: 0; left: 0; width: 3rem; height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--orange), var(--lilac)); }
-  .strength h3 { margin-bottom: 0.5rem; }
+  /* Each strength has its own colour: a gradient tile with a white icon, and
+     a matching line along the top of the card. */
+  .strength { --c1: var(--orange); --c2: var(--orange-300); overflow: hidden; }
+  .strength.lilac { --c1: #8a52a0; --c2: var(--lilac); }
+  .strength.green { --c1: #4f9147; --c2: var(--green); }
+  .strength.navy { --c1: var(--navy); --c2: #4b52d6; }
+  .strength::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: linear-gradient(90deg, var(--c1), var(--c2)); }
+  .tile {
+    flex: none; display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border-radius: 14px;
+    color: #fff; background: linear-gradient(140deg, var(--c1), var(--c2));
+    box-shadow: 0 10px 22px -12px var(--c1), inset 0 1px 0 rgb(255 255 255 / 0.3);
+  }
+  .tile :global(svg) { width: 1.45rem; height: 1.45rem; stroke-width: 1.8; }
   .strengths-title { margin-bottom: 2rem; }
 
   .eco { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); list-style: none; padding: 0; }

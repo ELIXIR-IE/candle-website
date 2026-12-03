@@ -12,9 +12,12 @@ const facts = [
 ];
 
 const synergy = [
-  { name: "UNCAN-Connect", text: "Building the UNCAN.eu platform for federated query and analysis of cancer data (2025–2030), which national nodes will connect to.", href: "https://candle-project.eu/synergy-projects/uncan-connect/" },
-  { name: "EU-CIP", text: "Building the European Cancer Information Portal, part of the European Cancer Patient Digital Centre (2025–2028).", href: "https://candle-project.eu/synergy-projects/eu-cip/" },
-  { name: "ECHOS", text: "Setting up national Cancer Mission Hubs for the EU Mission on Cancer. CANDLE links these hubs with the data nodes.", href: "https://candle-project.eu/synergy-projects/echos/" },
+  // Logos in public/img/logos/synergy/: EU-CiP and ECHoS from their own
+  // websites; UNCAN-Connect from its partner Cyfronet's project page, as
+  // uncan.eu does not resolve.
+  { name: "UNCAN-Connect", logo: "uncan-connect.png", text: "Building the UNCAN.eu platform for federated query and analysis of cancer data (2025–2030), which national nodes will connect to.", href: "https://candle-project.eu/synergy-projects/uncan-connect/" },
+  { name: "EU-CiP", logo: "eu-cip.png", text: "Building the European Cancer Information Portal, part of the European Cancer Patient Digital Centre (2025–2028).", href: "https://candle-project.eu/synergy-projects/eu-cip/" },
+  { name: "ECHoS", logo: "echos.png", text: "Setting up national Cancer Mission Hubs for the EU Mission on Cancer. CANDLE links these hubs with the data nodes.", href: "https://candle-project.eu/synergy-projects/echos/" },
 ];
 ---
 <Base title="CANDLE" description="CANDLE, the EU project helping countries build National Cancer Data Nodes, and Ireland's part in it.">
@@ -90,6 +93,7 @@ const synergy = [
         {synergy.map((s, i) => (
           <li data-reveal style={`--d:${i * 90}ms`}>
             <a class="card syn" href={s.href}>
+              <span class="syn-logo"><img src={url(`img/logos/synergy/${s.logo}`)} alt={`${s.name} logo`} loading="lazy" /></span>
               <h3>{s.name} <Icon name="external" /></h3>
               <p class="muted">{s.text}</p>
             </a>
@@ -136,7 +140,14 @@ const synergy = [
   .links li + li { margin-top: 0.7rem; }
   .links a { display: inline-flex; gap: 0.6rem; align-items: center; font-weight: 500; }
   .links :global(svg) { width: 1.2rem; height: 1.2rem; flex: none; }
-  .syn { height: 100%; }
+  .syn { height: 100%; display: flex; flex-direction: column; overflow: hidden; }
+  /* White panel so each logo shows in its own colours on the dark section. */
+  .syn-logo {
+    display: grid; place-items: center; height: 7.5rem; padding: 1.1rem 1.4rem;
+    margin: calc(-1 * clamp(1.3rem, 1rem + 1vw, 1.9rem)) calc(-1 * clamp(1.3rem, 1rem + 1vw, 1.9rem)) 0.6rem;
+    background: #fff; border-bottom: 1px solid var(--night-line);
+  }
+  .syn-logo img { max-height: 5.3rem; max-width: min(100%, 15rem); width: auto; height: auto; object-fit: contain; }
   .syn h3 { display: flex; align-items: center; gap: 0.5rem; }
   .syn h3 :global(svg) { width: 1rem; height: 1rem; opacity: 0.7; }
 </style>

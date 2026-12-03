@@ -50,7 +50,7 @@ const toneLabel = { care: "Care and patients", hold: "Data holders", build: "Dat
               <h3>{w.title}</h3>
             </div>
             <p class="muted">{w.text}</p>
-            <a class="go" href={w.href}>{w.cta} <Icon name="arrow" /></a>
+            <a class="arrow-link go" href={w.href}>{w.cta} <Icon name="arrow" /></a>
           </li>
         ))}
       </ul>
@@ -75,7 +75,7 @@ const toneLabel = { care: "Care and patients", hold: "Data holders", build: "Dat
           </li>
         ))}
       </ol>
-      <p class="more" data-reveal><a href={url("about#functions")}>Read the five functions in full <Icon name="arrow" /></a></p>
+      <p class="more" data-reveal><a class="arrow-link" href={url("about#functions")}>Read the five functions in full <Icon name="arrow" /></a></p>
     </div>
   </section>
 
@@ -130,9 +130,7 @@ const toneLabel = { care: "Care and patients", hold: "Data holders", build: "Dat
 <style>
   .ways { grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
   .ways .card { display: flex; flex-direction: column; }
-  .go { margin-top: auto !important; padding-top: 0.8rem; display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; }
-  .go :global(svg) { width: 1.05em; height: 1.05em; transition: transform 0.2s; }
-  .go:hover :global(svg) { transform: translateX(3px); }
+  .go { margin-top: auto !important; padding-top: 0.8rem; }
   .form-note { margin-top: 1.8rem; }
 
   .needs { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); list-style: none; padding: 0; }
@@ -140,8 +138,6 @@ const toneLabel = { care: "Care and patients", hold: "Data holders", build: "Dat
   .n { flex: none; font-weight: 700; font-size: 1.5rem; line-height: 1; background: linear-gradient(135deg, var(--orange-ink), var(--lilac-ink)); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .needs h3 { font-size: var(--step-1); margin-bottom: 0.3rem; }
   .more { margin-top: 2rem; }
-  .more a { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; }
-  .more :global(svg) { width: 1.1em; height: 1.1em; }
 
   /* ── Who: eight groups linked to a central node ── */
   .who-head { max-width: 46rem; margin-inline: auto; text-align: center; }

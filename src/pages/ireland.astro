@@ -62,7 +62,7 @@ const strengths = [
               <p class="ncdn"><span class="ncdn-label">For an NCDN</span>{e.ncdn}</p>
             )}
             {e.website && (
-              <a class="visit" href={e.website}>Visit website <Icon name="external" /><span class="visually-hidden"> for {e.name}</span></a>
+              <a class="arrow-link visit" href={e.website}>Visit website <Icon name="external" /><span class="visually-hidden"> for {e.name}</span></a>
             )}
           </li>
         ))}
@@ -106,7 +106,6 @@ const strengths = [
   .abbr { color: var(--ink-2); font-weight: 400; }
   .ncdn { padding: 0.8rem 1rem; border-radius: 12px; background: var(--paper-2); font-size: 0.97rem; }
   .ncdn-label { display: block; font-weight: 600; color: var(--ink); margin-bottom: 0.15rem; }
-  .visit { margin-top: auto !important; padding-top: 0.6rem; display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; }
-  .visit :global(svg) { width: 1em; height: 1em; }
+  .visit { margin-top: auto !important; padding-top: 0.6rem; }
 
 </style>

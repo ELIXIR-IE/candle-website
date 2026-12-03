@@ -218,7 +218,7 @@ a:hover { text-decoration-thickness: 2px; }
   backdrop-filter: blur(10px);
 }
 a.card { display: block; color: inherit; text-decoration: none; }
-a.card:hover, .card--lift:hover { transform: translateY(-4px); border-color: rgb(175 125 185 / 0.55); box-shadow: 0 1px 2px rgb(16 18 58 / 0.04), 0 22px 44px -20px rgb(109 58 122 / 0.35); }
+a.card:hover { transform: translateY(-4px); border-color: rgb(175 125 185 / 0.55); box-shadow: 0 1px 2px rgb(16 18 58 / 0.04), 0 22px 44px -20px rgb(109 58 122 / 0.35); }
 .card > * + * { margin-top: 0.7rem; }
 .card h3 { font-size: var(--step-1); }
 
@@ -229,9 +229,7 @@ a.card:hover, .card--lift:hover { transform: translateY(-4px); border-color: rgb
   background: var(--lilac-100); color: var(--lilac-ink);
 }
 .chip--green { background: #e6f2e3; color: var(--green-ink); }
-.chip--orange { background: #fff0de; color: var(--orange-ink); }
 .night .chip { background: rgb(175 125 185 / 0.18); color: var(--lilac-200); }
-.night .chip--orange { background: rgb(229 126 1 / 0.16); color: var(--orange-300); }
 .night .chip--green { background: rgb(135 186 127 / 0.16); color: var(--green-300); }
 
 /* Icon disc used on cards and lists */
@@ -258,6 +256,11 @@ a.card:hover, .card--lift:hover { transform: translateY(-4px); border-color: rgb
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
   .js [data-reveal] { opacity: 1; transform: none; }
 }
+
+/* A bold text link with an arrow or external icon after it. */
+.arrow-link { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; }
+.arrow-link svg { width: 1.05em; height: 1.05em; flex: none; transition: transform 0.2s var(--ease); }
+.arrow-link:hover svg { transform: translateX(3px); }
 
 /* Closing call to action: text on the left, button on the right. */
 .closing { display: flex; flex-wrap: wrap; gap: 1.6rem 2rem; align-items: center; justify-content: space-between; }

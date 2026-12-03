@@ -1,7 +1,7 @@
 ---
 // Dark banner at the top of every inner page.
-interface Props { eyebrow: string; title: string; lead?: string }
-const { eyebrow, title, lead } = Astro.props;
+interface Props { title: string; lead?: string }
+const { title, lead } = Astro.props;
 ---
 <section class="page-hero night aurora">
   <svg class="mesh" viewBox="0 0 600 300" aria-hidden="true" preserveAspectRatio="xMaxYMid slice">
@@ -14,7 +14,6 @@ const { eyebrow, title, lead } = Astro.props;
     </g>
   </svg>
   <div class="container inner">
-    <p class="eyebrow">{eyebrow}</p>
     <h1 class="display">{title}</h1>
     {lead && <p class="lead">{lead}</p>}
     <slot />

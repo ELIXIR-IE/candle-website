@@ -12,6 +12,9 @@
 #   ncdn        optional: how it relates to an NCDN's functions
 #   website     https URL you have opened and checked. Never guess one:
 #               leave the field out if unsure.
+#   logo        file name in public/img/logos/eco/, taken from the
+#               organisation's own website (never redrawn or recoloured).
+#               Leave out if there is none: the card shows the name instead.
 #   all_island  true if it spans the Republic and Northern Ireland
 
 - id: ncri
@@ -25,6 +28,7 @@
     Long experience of data quality at source and of processing complex,
     heterogeneous health data.
   website: https://www.ncri.ie/
+  logo: ncri.svg
 
 - id: nicr
   name: Northern Ireland Cancer Registry
@@ -37,6 +41,7 @@
     A partner for all-island cancer data, aligned with both EU and UK
     frameworks.
   website: https://www.qub.ac.uk/research-centres/nicr/
+  logo: nicr.png
   all_island: true
 
 - id: nccp
@@ -50,6 +55,7 @@
     Clinical leadership, national cancer information systems and links to
     the cancer centres that hold much of the data.
   website: https://www.hse.ie/eng/services/list/5/cancer/
+  logo: nccp-hse.svg
 
 - id: hiqa
   name: Health Information and Quality Authority
@@ -62,6 +68,7 @@
     National guidance on data standards and on the secondary use of health
     data.
   website: https://www.hiqa.ie/
+  logo: hiqa.svg
 
 - id: elixir-ireland
   name: ELIXIR Ireland
@@ -74,6 +81,7 @@
     quality research software, training and secure data processing
     expertise.
   website: https://elixir-ireland.ie/
+  logo: elixir-ireland.png
 
 - id: ehealth-hub
   name: All-Island eHealth Hub for Cancer
@@ -86,6 +94,7 @@
     Data quality at source studies, common data model work and cancer
     metadata standards.
   website: https://www.ehealth4cancer.ie/
+  logo: ehealth-hub.png
   all_island: true
 
 - id: ohdsi-ireland
@@ -98,6 +107,7 @@
     Harmonising clinical data to a common data model so studies can run
     across sites.
   website: https://ohdsi-europe.org/national-nodes/ireland
+  logo: ohdsi-ireland.png
 
 - id: moalmanac-ie
   name: Molecular Oncology Almanac Ireland

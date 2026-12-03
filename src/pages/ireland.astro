@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
 import Icon from "../components/Icon.astro";
+import EcoLogo from "../components/EcoLogo.astro";
 import { getEcosystem, ecosystemKindLabel } from "../lib/data";
 import { url } from "../lib/url";
 import { mailto as mail } from "../lib/site";
@@ -17,7 +18,6 @@ const strengths = [
 ---
 <Base title="Ireland's cancer data landscape" description="The registries, programmes, research hubs, infrastructures and communities that a National Cancer Data Node for Ireland would build on.">
   <PageHero
-    eyebrow="Ireland"
     title="Strong foundations to build on"
     lead="Ireland is a small country with a well-connected cancer data community. A National Cancer Data Node would link what already exists, rather than start again."
   />
@@ -39,7 +39,6 @@ const strengths = [
   <section class="section paper-2" aria-labelledby="landscape-title">
     <div class="container">
       <div class="section-head" data-reveal>
-        <p class="eyebrow">The landscape</p>
         <h2 class="h2" id="landscape-title">Who is working on cancer data</h2>
         <p class="muted">
           Being listed here describes Ireland's cancer data landscape. It does not mean an
@@ -50,6 +49,7 @@ const strengths = [
       <ul class="eco" role="list">
         {entries.map((e, i) => (
           <li id={e.id} class="card eco-card" data-reveal style={`--d:${(i % 2) * 100}ms`}>
+            <div class="logo-panel"><EcoLogo entry={e} /></div>
             <div class="eco-head">
               <span class="chip">{ecosystemKindLabel[e.kind]}</span>
               {e.allIsland && <span class="chip chip--green">All-island</span>}
@@ -87,11 +87,12 @@ const strengths = [
   .eco { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); list-style: none; padding: 0; }
   .eco-card { display: flex; flex-direction: column; scroll-margin-top: 6.5rem; }
   .eco-card:target { border-color: var(--orange); box-shadow: 0 0 0 4px rgb(229 126 1 / 0.18); }
+  .logo-panel { margin: calc(-1 * clamp(1.3rem, 1rem + 1vw, 1.9rem)) calc(-1 * clamp(1.3rem, 1rem + 1vw, 1.9rem)) 0.4rem; padding: 1.1rem clamp(1.3rem, 1rem + 1vw, 1.9rem); border-bottom: 1px solid var(--line); border-radius: var(--radius) var(--radius) 0 0; background: #fff; }
   .eco-head { display: flex; flex-wrap: wrap; gap: 0.4rem; }
   .eco-card h3 { font-size: var(--step-2); }
   .abbr { color: var(--ink-2); font-weight: 400; }
   .ncdn { padding: 0.8rem 1rem; border-radius: 12px; background: var(--paper-2); font-size: 0.97rem; }
-  .ncdn-label { display: block; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--lilac-ink); margin-bottom: 0.2rem; }
+  .ncdn-label { display: block; font-weight: 600; color: var(--ink); margin-bottom: 0.15rem; }
   .visit { margin-top: auto !important; padding-top: 0.6rem; display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; }
   .visit :global(svg) { width: 1em; height: 1em; }
 

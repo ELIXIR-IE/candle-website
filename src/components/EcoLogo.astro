@@ -1,0 +1,25 @@
+---
+// An organisation's logo for the Ireland landscape (public/img/logos/eco/),
+// or its name set as a wordmark when it has no logo. Logos come from each
+// organisation's own website and are shown as-is: never recolour them.
+import type { EcosystemEntry } from "../lib/data";
+import { url } from "../lib/url";
+interface Props { entry: EcosystemEntry; size?: "md" | "sm" }
+const { entry, size = "md" } = Astro.props;
+---
+<div class:list={["eco-logo", size]}>
+  {entry.logo ? (
+    <img src={url(`img/logos/eco/${entry.logo}`)} alt={`${entry.name} logo`} loading="lazy" decoding="async" />
+  ) : (
+    <span class="wordmark" aria-hidden="true">{entry.short ?? entry.name}</span>
+  )}
+</div>
+
+<style>
+  .eco-logo { display: flex; align-items: center; height: 5.5rem; }
+  .eco-logo.sm { height: 4rem; }
+  .eco-logo img { max-height: 100%; max-width: min(100%, 24rem); width: auto; height: auto; object-fit: contain; }
+  .eco-logo.sm img { max-width: 100%; }
+  .wordmark { font-weight: 700; font-size: 1.35rem; letter-spacing: -0.02em; line-height: 1.1; color: var(--navy); max-width: 14rem; }
+  .sm .wordmark { font-size: 1.1rem; }
+</style>

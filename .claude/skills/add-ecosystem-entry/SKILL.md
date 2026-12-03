@@ -21,7 +21,13 @@ Entries live in `src/data/ecosystem.yaml`. They appear as cards on
   copy consistent with it.
 - **Verified links only.** Open the website before adding it. If unsure,
   leave `website` out; the card still renders.
-- **No logos.** Cards are text-only on purpose (no permission questions).
+- **Logos from the source only.** Take the logo from the organisation's own
+  website (header image, inline SVG or app bundle), never from a search
+  result, and never redraw or recolour it. Prefer SVG; trim padding from
+  PNGs and keep them under about 480×240 px. Save it as
+  `public/img/logos/eco/<id>.<ext>` and set `logo:`. No logo? Leave `logo`
+  out and the card shows the name as a wordmark. Check any SVG for
+  `<script>` before committing.
 
 ## Fields
 
@@ -35,6 +41,7 @@ Entries live in `src/data/ecosystem.yaml`. They appear as cards on
   ncdn: >-
     Optional: which NCDN function(s) it relates to, in plain words.
   website: https://verified.example/ # optional, https only
+  logo: irish-cancer-biobank.svg     # optional, file in public/img/logos/eco/
   all_island: true                   # optional: spans the Republic and Northern Ireland
 ```
 
@@ -44,4 +51,4 @@ A new `kind` needs adding in two places in `src/lib/data.ts`:
 ## Check
 
 Build (see `verify-site`), then open `/ireland/#<id>`: the card should be
-highlighted. Check the home page tiles still sit in even rows.
+highlighted and the logo sharp and readable. Check the home page tiles still sit in even rows.

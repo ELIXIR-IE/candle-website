@@ -19,10 +19,10 @@ that recommendation.
 | Home | Hero, key numbers, the five NCDN functions, why ELIXIR Ireland, landscape, get involved, next event and latest news | all |
 | What is an NCDN? | UNCAN.eu and the EHDS, the five functions in full, the four ways to set up a node | `functions.yaml` |
 | Ireland | Strengths and the organisations a node would build on | `ecosystem.yaml` |
-| ELIXIR Ireland | The host: who we are, the team, member institutes, how ELIXIR Ireland and this site are run, in ELIXIR Ireland's colours | |
+| ELIXIR Ireland | The host: who we are, the team, member institutes, how ELIXIR Ireland is governed, in ELIXIR Ireland's colours | |
 | CANDLE | The EU project and Ireland's part in it, in CANDLE's own colours | |
 | Get involved | Ways to contribute, for the ELIXIR Ireland cancer community | `functions.yaml` |
-| Resources | Featured report, then a filterable, searchable library: reports, CANDLE Ireland outputs, standards, tools, training | `resources.yaml` |
+| Resources | A searchable list with filters by kind: reports, CANDLE Ireland outputs, standards, tools, training | `resources.yaml` |
 | News | Picture cards, newest first, nine a page (`/news/page/2/` on); items with a `body` get their own page | `news.yaml` |
 | Events | Upcoming cancer data events in Ireland, then past events nine a page (`/events/past/2/` on), as picture cards | `events.yaml` |
 

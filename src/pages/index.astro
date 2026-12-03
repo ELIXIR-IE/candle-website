@@ -88,7 +88,7 @@ const audiences = [
 
   <!-- ── Why Ireland / ELIXIR ───────────────────────────────────────── -->
   <!-- In ELIXIR Ireland's colours and motif, as on the ELIXIR Ireland page. -->
-  <section class="section ei-band">
+  <section class="section ei-band ei-surface">
     <ElixirTrail class="ei-trail" />
     <div class="container split split--wide-left">
       <div class="stack" data-reveal>
@@ -111,7 +111,7 @@ const audiences = [
           <span>Meet the ELIXIR Ireland team <Icon name="arrow" /></span>
         </a>
         <div class="btn-row">
-          <a class="btn btn-primary ei-btn" href={url("elixir-ireland")}>About ELIXIR Ireland <Icon name="arrow" /></a>
+          <a class="btn btn-ei" href={url("elixir-ireland")}>About ELIXIR Ireland <Icon name="arrow" /></a>
           <a class="btn btn-ghost" href="https://doi.org/10.2777/8011798">Read the recommendations <Icon name="external" /></a>
         </div>
       </div>
@@ -245,30 +245,23 @@ const audiences = [
 
   /* Quote */
   /* ELIXIR Ireland band */
-  .ei-band {
-    position: relative; overflow: hidden; isolation: isolate; color: #fff;
-    background:
-      radial-gradient(45% 55% at 90% 15%, rgb(244 121 32 / 0.2), transparent 70%),
-      linear-gradient(160deg, #045a8a 0%, #034a73 35%, #023452 70%, #01243a 100%);
-  }
-  .ei-band :global(.ei-trail) { position: absolute; right: -5%; top: -14%; width: min(34vw, 460px); z-index: -1; opacity: 0.35; }
+  .ei-band { position: relative; overflow: hidden; isolation: isolate; }
+  .ei-band :global(.ei-trail) { position: absolute; right: -5%; top: -14%; width: min(34vw, 460px); z-index: -1; opacity: 0.45; }
   .ei-band .h2 { color: #fff; }
-  .ei-band .lead { color: #d7e6f2; }
+  .ei-band .lead { color: #d3e2ee; }
   .ei-logo { width: clamp(130px, 8rem + 3vw, 180px); height: auto; }
-  .ei-text { color: #c9dbe9; }
-  .ei-btn { background: linear-gradient(135deg, #ff9a45, #f47920); }
-  .ei-band .btn-ghost { border-color: rgb(255 255 255 / 0.45); color: #fff !important; background: transparent; }
+  .ei-text { color: #c3d5e3; }
   .team-strip { display: inline-flex; align-items: center; gap: 0.9rem; color: #fff !important; text-decoration: none; font-weight: 600; }
   .team-strip > span:last-child { display: inline-flex; align-items: center; gap: 0.4rem; }
   .team-strip :global(svg) { width: 1em; height: 1em; transition: transform 0.25s var(--ease); }
   .team-strip:hover :global(svg) { transform: translateX(3px); }
   .faces { display: flex; }
-  .faces img { width: 2.6rem; height: 2.6rem; border-radius: 50%; object-fit: cover; border: 2px solid #f47920; background: #fff; }
+  .faces img { width: 2.6rem; height: 2.6rem; border-radius: 50%; object-fit: cover; border: 2px solid var(--ei-navy); background: #fff; }
   .faces img + img { margin-left: -0.7rem; }
   .ei-band .quote { background: rgb(255 255 255 / 0.07); border-color: rgb(255 255 255 / 0.18); }
-  .ei-band .quote .q-mark { color: #f47920; }
-  .ei-band .quote blockquote strong { color: #ffa45c; }
-  .ei-band .quote figcaption { color: #b9d0e2; }
+  .ei-band .quote .q-mark { color: var(--ei-orange); opacity: 0.35; }
+  .ei-band .quote blockquote strong { color: #fff; }
+  .ei-band .quote figcaption { color: #a9c1d4; }
   .quote { padding: clamp(1.8rem, 1.2rem + 2vw, 2.8rem); }
   .q-mark { position: absolute; top: -0.3rem; left: 1.2rem; font-size: 7rem; line-height: 1; color: var(--orange-300); opacity: 0.5; font-family: Georgia, serif; }
   .quote blockquote { font-size: var(--step-2); line-height: 1.3; font-weight: 350; margin-top: 1.5rem; }

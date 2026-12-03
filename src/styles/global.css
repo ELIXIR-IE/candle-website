@@ -28,6 +28,15 @@
   --green-300: #b5dbaf;
   --green-ink: #2f6b27;
 
+  /* ELIXIR Ireland, for its own sections only (ELIXIR Ireland page, home
+     band). Taken from ELIXIR-IE/elixir-ireland.github.io assets/css/styles.css.
+     Navy text on the orange passes AA (4.7:1); white on it does not. */
+  --ei-navy: #023452;
+  --ei-blue: #034a73;
+  --ei-orange: #f47920;
+  --ei-mist: #e7f3f8;
+  --ei-line: #c9d4dd;
+
   /* Surfaces and text */
   --paper: #fbf9fd;
   --paper-2: #f3eff8;
@@ -183,6 +192,16 @@ a:hover { text-decoration-thickness: 2px; }
 .night .btn-ghost { border-color: rgb(220 192 227 / 0.45); color: var(--night-text) !important; background: rgb(255 255 255 / 0.04); backdrop-filter: blur(6px); }
 .btn-ghost:hover { transform: translateY(-2px); background: rgb(175 125 185 / 0.12); }
 .btn-row { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+
+/* ELIXIR Ireland surface and button: calm navy, orange kept for the action. */
+.ei-surface {
+  color: #fff;
+  background: radial-gradient(70% 90% at 85% 0%, rgb(3 74 115 / 0.95), transparent 70%), var(--ei-navy);
+}
+.btn-ei { background: var(--ei-orange); color: var(--ei-navy) !important; box-shadow: none; }
+.btn-ei:hover { transform: translateY(-2px); background: #ff8a3a; }
+.ei-surface .btn-ghost { border-color: rgb(255 255 255 / 0.4); color: #fff !important; background: transparent; }
+.ei-surface .btn-ghost:hover { background: rgb(255 255 255 / 0.08); }
 
 /* ── Cards ────────────────────────────────────────────────────────────── */
 

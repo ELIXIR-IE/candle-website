@@ -7,10 +7,10 @@ import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import ElixirTrail from "../components/ElixirTrail.astro";
 import { url } from "../lib/url";
-import { site, mailto } from "../lib/site";
+import { site } from "../lib/site";
 
 const facts = [
-  { value: "11", label: "Member institutes across Ireland" },
+  { value: "10", label: "Member institutes across Ireland" },
   { value: "UL", label: "University of Limerick, the lead institute" },
   { value: "23", label: "ELIXIR Member States" },
   { value: "250+", label: "Research organisations in ELIXIR" },
@@ -34,9 +34,7 @@ const team = [
   { name: "Maria Doyle", role: "Training Coordinator", org: "University of Limerick", photo: "maria-doyle" },
   { name: "Anmol Kiran", role: "Technical Coordinator", org: "University College Cork", photo: "anmol-kiran" },
   { name: "Lars Jermiin", role: "Research Data Management Coordinator", org: "University of Galway", photo: "lars-jermiin" },
-  { name: "Metin Yazar", role: "ELIXIR STEERS", org: "University College Dublin", photo: null },
 ];
-const initials = (n: string) => n.split(" ").map((p) => p[0]).slice(0, 2).join("");
 
 const members = [
   { name: "University of Limerick", logo: "ul.jpg", lead: true },
@@ -57,29 +55,22 @@ const governance = [
   { icon: "landmark", title: "ELIXIR Europe Board", text: "Ireland sits on the board of ELIXIR, an intergovernmental organisation, through Research Ireland and the Department of Further and Higher Education, Research, Innovation and Science." },
   { icon: "node", title: "Part of ELIXIR", text: "ELIXIR has coordinated life science data resources across Europe since 2013. ELIXIR Ireland is its national node." },
 ];
-
-const thisSite = [
-  { icon: "people", text: "Built and maintained by ELIXIR Ireland. Content decisions: Aedín Culhane, Head of Node. Site maintenance: Gavin Farrell, Node Coordinator." },
-  { icon: "doc", text: "Every statement comes from a public source, linked on the page. Draft documents are never published." },
-  { icon: "code", text: "The code and content are open on GitHub, with every change reviewed and checked before it goes live." },
-  { icon: "secure", text: "No cookies, analytics or tracking, and no third-party embeds." },
-];
 ---
 <Base title="ELIXIR Ireland" description="ELIXIR Ireland, Ireland's node of the European life science data infrastructure, hosts NCDN Ireland. Who we are, what we bring and how we work.">
   <!-- Hero in ELIXIR Ireland's colours, with its orange trail of dots. -->
-  <section class="ei-hero">
+  <section class="ei-hero ei-surface">
     <ElixirTrail class="trail" />
     <div class="container ei-grid">
       <div class="ei-copy">
         <img class="ei-logo" src={url("img/logos/elixir-ireland-white.png")} alt="ELIXIR Ireland" width="344" height="237" />
         <h1 class="display">Ireland's node of ELIXIR, and host of NCDN Ireland</h1>
         <p class="lead">
-          ELIXIR Ireland brings together eleven Irish research institutions in ELIXIR, the European
+          ELIXIR Ireland brings together ten Irish research institutions in ELIXIR, the European
           infrastructure for life science data. It provides data management, analysis tools and
           training, and connects Irish researchers to resources across Europe.
         </p>
         <div class="btn-row">
-          <a class="btn btn-primary ei-btn" href={site.host.url}>Visit elixir-ireland.ie <Icon name="external" /></a>
+          <a class="btn btn-ei" href={site.host.url}>Visit elixir-ireland.ie <Icon name="external" /></a>
           <a class="btn btn-ghost" href="#team">Meet the team</a>
         </div>
       </div>
@@ -135,11 +126,7 @@ const thisSite = [
       <ul class="team" role="list">
         {team.map((p, i) => (
           <li class="person" data-reveal style={`--d:${(i % 4) * 80}ms`}>
-            {p.photo ? (
-              <img src={url(`img/elixir/people/${p.photo}.webp`)} alt="" width="320" height="320" loading="lazy" />
-            ) : (
-              <span class="avatar" aria-hidden="true">{initials(p.name)}</span>
-            )}
+            <img src={url(`img/elixir/people/${p.photo}.webp`)} alt="" width="320" height="320" loading="lazy" />
             <h3>{p.name}</h3>
             <p class="role">{p.role}</p>
             <p class="org small">{p.org}</p>
@@ -153,7 +140,7 @@ const thisSite = [
     <div class="container">
       <div class="section-head" data-reveal>
         <h2 class="h2">Member institutes</h2>
-        <p class="muted">Eleven institutions make up ELIXIR Ireland. The University of Limerick leads the node.</p>
+        <p class="muted">Ten institutions make up ELIXIR Ireland, with ICHEC counted together with the University of Galway. The University of Limerick leads the node.</p>
       </div>
       <ul class="members" role="list">
         {members.map((m, i) => (
@@ -169,134 +156,87 @@ const thisSite = [
     </div>
   </section>
 
-  <section class="section ei-night" id="trust">
-    <div class="container trust">
-      <div data-reveal>
-        <h2 class="h2">How ELIXIR Ireland is governed</h2>
-        <ul class="gov" role="list">
-          {governance.map((g) => (
-            <li>
-              <span class="ei-tile"><Icon name={g.icon} /></span>
-              <div><h3>{g.title}</h3><p>{g.text}</p></div>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div class="site-card" data-reveal style="--d:150ms">
-        <h2 class="h3">How this website is run</h2>
-        <ul role="list">
-          {thisSite.map((t) => <li><Icon name={t.icon} /><span>{t.text}</span></li>)}
-        </ul>
-        <a class="btn btn-ghost" href={site.repo}>Source on GitHub <Icon name="github" /></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="ei-cta">
-    <div class="container cta-row" data-reveal>
-      <div>
-        <h2 class="h2">Work with ELIXIR Ireland</h2>
-        <p class="lead">Join the node through your institute, take part in training, or tell us about your cancer data work.</p>
-      </div>
-      <div class="btn-row">
-        <a class="btn btn-light" href="https://elixir-ireland.ie/participate/">Participate <Icon name="external" /></a>
-        <a class="btn btn-outline-light" href={mailto("NCDN Ireland: ELIXIR Ireland")}>Email us <Icon name="mail" /></a>
-      </div>
+  <section class="section ei-night ei-surface" id="governance">
+    <div class="container">
+      <h2 class="h2" data-reveal>How ELIXIR Ireland is governed</h2>
+      <ul class="gov" role="list">
+        {governance.map((g, i) => (
+          <li data-reveal style={`--d:${i * 90}ms`}>
+            <span class="ei-tile"><Icon name={g.icon} /></span>
+            <div><h3>{g.title}</h3><p>{g.text}</p></div>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 </Base>
 
 <style>
-  .ei-hero, .ei-facts, .ei-night, .ei-cta { --ei-blue: #023452; --ei-blue-2: #034a73; --ei-orange: #f47920; }
+  /* ELIXIR Ireland's palette (tokens --ei-* in global.css): navy and blue
+     surfaces, a pale blue for tiles and lines, orange only for the main
+     action, the logo and the trail motif. Light sections keep the site's
+     own paper backgrounds so the page sits inside NCDN Ireland. */
 
   /* Hero */
-  .ei-hero {
-    position: relative; overflow: hidden; isolation: isolate; color: #fff;
-    background:
-      radial-gradient(50% 60% at 85% 20%, rgb(244 121 32 / 0.22), transparent 70%),
-      linear-gradient(160deg, #045a8a 0%, #034a73 35%, #023452 70%, #01243a 100%);
-    padding-block: clamp(3rem, 2rem + 4vw, 5.5rem);
-  }
-  .ei-hero :global(.trail) { position: absolute; right: -4%; top: -6%; width: min(46vw, 620px); z-index: -1; opacity: 0.55; }
+  .ei-hero { position: relative; overflow: hidden; isolation: isolate; padding-block: clamp(3rem, 2rem + 4vw, 5.5rem); }
+  .ei-hero :global(.trail) { position: absolute; right: -4%; top: -6%; width: min(46vw, 620px); z-index: -1; opacity: 0.45; }
   .ei-grid { display: grid; gap: 2.5rem; align-items: center; }
   @media (min-width: 960px) { .ei-grid { grid-template-columns: 1.05fr 1fr; } }
   .ei-copy > * + * { margin-top: 1.2rem; }
   .ei-logo { width: clamp(150px, 9rem + 4vw, 210px); height: auto; }
-  .ei-hero h1 { font-size: clamp(2.1rem, 1.5rem + 2.6vw, 3.6rem); line-height: 1.05; max-width: 18ch; }
-  .ei-hero .lead { color: #d7e6f2; max-width: 38rem; }
+  .ei-hero h1 { font-size: clamp(2.1rem, 1.5rem + 2.6vw, 3.6rem); line-height: 1.05; max-width: 18ch; color: #fff; }
+  .ei-hero .lead { color: #d3e2ee; max-width: 38rem; }
   .ei-hero .btn-row { margin-top: 1.8rem; }
-  .ei-btn { background: var(--ei-orange); box-shadow: 0 12px 30px -12px rgb(244 121 32 / 0.9); }
-  .ei-hero .btn-ghost { border-color: rgb(255 255 255 / 0.45); color: #fff !important; }
   .ei-photo { margin: 0; }
   .ei-photo img {
-    width: 100%; height: auto; border-radius: 22px; display: block;
-    box-shadow: 0 0 0 6px rgb(244 121 32 / 0.85), 0 30px 60px -25px rgb(0 0 0 / 0.7);
+    width: 100%; height: auto; border-radius: 18px; display: block;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.2), 0 30px 60px -28px rgb(0 0 0 / 0.65);
   }
-  .ei-photo figcaption { margin-top: 1rem; font-size: var(--step--1); color: #b9d0e2; }
+  .ei-photo figcaption { margin-top: 0.9rem; font-size: var(--step--1); color: #a9c1d4; }
 
   /* Facts */
   .ei-facts { background: #fff; border-bottom: 1px solid var(--line); padding-block: clamp(2.2rem, 1.6rem + 2vw, 3.2rem); }
   .facts { display: grid; gap: 1.6rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); list-style: none; padding: 0; }
-  .facts li { display: grid; gap: 0.35rem; padding-left: 1rem; border-left: 3px solid var(--ei-orange); color: var(--ink-2); }
-  .value { font-size: var(--step-3); font-weight: 700; line-height: 1; letter-spacing: -0.03em; color: var(--ei-blue); }
+  .facts li { display: grid; gap: 0.35rem; padding-left: 1rem; border-left: 2px solid var(--ei-line); color: var(--ink-2); }
+  .value { font-size: var(--step-3); font-weight: 700; line-height: 1; letter-spacing: -0.03em; color: var(--ei-navy); }
   .src { margin-top: 1.4rem; color: var(--ink-2); }
 
   /* What it brings */
   .src-link { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; margin-top: 0.4rem; }
   .src-link :global(svg) { width: 1em; height: 1em; }
   .brings { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); list-style: none; padding: 0; }
-  .ei-tile {
-    flex: none; display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border-radius: 14px; color: #fff;
-    background: linear-gradient(140deg, #f47920, #ffa45c);
-    box-shadow: 0 10px 22px -12px #f47920, inset 0 1px 0 rgb(255 255 255 / 0.3);
-  }
-  .ei-tile :global(svg) { width: 1.45rem; height: 1.45rem; stroke-width: 1.8; }
+  .ei-tile { flex: none; display: grid; place-items: center; width: 2.8rem; height: 2.8rem; border-radius: 12px; color: var(--ei-blue); background: var(--ei-mist); }
+  .ei-tile :global(svg) { width: 1.4rem; height: 1.4rem; stroke-width: 1.8; }
 
   /* Team */
   .team { display: grid; gap: 1.4rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); list-style: none; padding: 0; }
-  .person { text-align: center; padding: 1.6rem 1.2rem 1.4rem; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); box-shadow: 0 12px 32px -22px rgb(16 18 58 / 0.3); }
-  .person img, .avatar {
+  @media (min-width: 1000px) { .team { grid-template-columns: repeat(4, 1fr); } }
+  .person { text-align: center; padding: 1.6rem 1.2rem 1.4rem; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); box-shadow: 0 12px 32px -24px rgb(2 52 82 / 0.35); }
+  .person img {
     width: 7.5rem; height: 7.5rem; border-radius: 50%; object-fit: cover; margin: 0 auto 1rem; display: block;
-    box-shadow: 0 0 0 4px #fff, 0 0 0 7px #f47920;
+    box-shadow: 0 0 0 4px #fff, 0 0 0 5px var(--ei-line);
   }
-  .avatar { display: grid; place-items: center; font-weight: 700; font-size: 2rem; color: #fff; background: linear-gradient(140deg, #034a73, #023452); }
   .person h3 { font-size: 1.12rem; }
-  .role { margin-top: 0.25rem; font-weight: 600; color: #034a73; line-height: 1.3; }
+  .role { margin-top: 0.25rem; font-weight: 600; color: var(--ei-blue); line-height: 1.3; }
   .org { margin-top: 0.25rem; color: var(--ink-2); }
 
   /* Members */
   .members { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); list-style: none; padding: 0; }
   .member { display: flex; align-items: center; gap: 1rem; padding: 0.9rem 1.1rem; border-radius: 14px; background: #fff; border: 1px solid var(--line); }
-  .member.lead { border-color: #f47920; box-shadow: 0 0 0 3px rgb(244 121 32 / 0.15); }
+  .member.lead { border-color: var(--ei-blue); }
   .m-logo { flex: none; display: grid; place-items: center; width: 3.6rem; height: 3.6rem; }
   .m-logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
   .m-name { font-weight: 600; line-height: 1.3; color: var(--ink); }
   .m-text { display: grid; gap: 0.35rem; justify-items: start; }
-  .lead-tag { font-size: 0.75rem; font-weight: 700; padding: 0.25rem 0.6rem; border-radius: 999px; background: #fff0e4; color: #9a4f00; }
+  .lead-tag { font-size: 0.75rem; font-weight: 700; padding: 0.25rem 0.6rem; border-radius: 999px; background: var(--ei-mist); color: var(--ei-navy); }
 
-  /* Governance and this site */
-  .ei-night { background: linear-gradient(170deg, #034a73, #023452 60%, #01243a); color: #fff; }
+  /* Governance */
   .ei-night .h2, .ei-night h3 { color: #fff; }
-  .trust { display: grid; gap: 2.5rem; align-items: start; }
-  @media (min-width: 960px) { .trust { grid-template-columns: 1.2fr 1fr; } }
-  .gov { list-style: none; padding: 0; margin-top: 1.8rem; display: grid; gap: 1.4rem; }
+  .gov { list-style: none; padding: 0; margin-top: 1.8rem; display: grid; gap: 1.4rem 2.2rem; }
+  @media (min-width: 900px) { .gov { grid-template-columns: repeat(3, 1fr); } }
   .gov li { display: flex; gap: 1rem; align-items: flex-start; }
   .gov h3 { font-size: 1.1rem; }
-  .gov p { margin-top: 0.3rem; color: #c9dbe9; }
-  .site-card { padding: clamp(1.5rem, 1rem + 1.5vw, 2.2rem); border-radius: var(--radius); background: rgb(255 255 255 / 0.07); border: 1px solid rgb(255 255 255 / 0.16); }
-  .site-card ul { list-style: none; padding: 0; margin-top: 1.2rem; display: grid; gap: 1rem; }
-  .site-card li { display: flex; gap: 0.8rem; align-items: flex-start; color: #d7e6f2; }
-  .site-card li :global(svg) { flex: none; width: 1.3rem; height: 1.3rem; margin-top: 0.15rem; color: #ffa45c; }
-  .site-card .btn { margin-top: 1.6rem; border-color: rgb(255 255 255 / 0.45); color: #fff !important; }
+  .gov p { margin-top: 0.3rem; color: #c3d5e3; }
+  .ei-night .ei-tile { color: #fff; background: rgb(255 255 255 / 0.1); }
 
-  /* CTA band in ELIXIR orange */
-  .ei-cta { background: linear-gradient(120deg, #f47920, #e56a10); color: #1d0e00; padding-block: clamp(3rem, 2rem + 3vw, 4.5rem); }
-  .cta-row { display: flex; flex-wrap: wrap; gap: 1.6rem 2rem; align-items: center; justify-content: space-between; }
-  .cta-row > div > * + * { margin-top: 0.7rem; }
-  .ei-cta .h2 { color: #1d0e00; }
-  .ei-cta .lead { color: #2b1500; max-width: 36rem; }
-  .btn-light { background: #fff; color: #023452 !important; }
-  .btn-light:hover { transform: translateY(-2px); }
-  .btn-outline-light { border: 2px solid #1d0e00; color: #1d0e00 !important; background: transparent; }
-  .btn-outline-light:hover { transform: translateY(-2px); background: rgb(255 255 255 / 0.15); }
 </style>

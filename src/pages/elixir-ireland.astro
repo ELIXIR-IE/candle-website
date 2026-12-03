@@ -90,7 +90,6 @@ const governance = [
           <li data-reveal style={`--d:${i * 80}ms`}><span class="value">{f.value}</span><span>{f.label}</span></li>
         ))}
       </ul>
-      <p class="small src">Source: <a href="https://elixir-ireland.ie/about/">About ELIXIR Ireland</a>.</p>
     </div>
   </section>
 
@@ -205,9 +204,8 @@ const governance = [
   /* Facts */
   .ei-facts { background: #fff; border-bottom: 1px solid var(--line); padding-block: clamp(2.2rem, 1.6rem + 2vw, 3.2rem); }
   .facts { display: grid; gap: 1.6rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); list-style: none; padding: 0; }
-  .facts li { display: grid; gap: 0.35rem; padding-left: 1rem; border-left: 2px solid var(--ei-line); color: var(--ink-2); }
+  .facts li { display: grid; gap: 0.35rem; align-content: start; padding-left: 1rem; border-left: 2px solid var(--ei-line); color: var(--ink-2); }
   .value { font-size: var(--step-3); font-weight: 700; line-height: 1; letter-spacing: -0.03em; color: var(--ei-navy); }
-  .src { margin-top: 1.4rem; color: var(--ink-2); }
 
   /* What it brings */
   .src-link { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; margin-top: 0.4rem; }
@@ -263,6 +261,6 @@ const governance = [
   .gov-head { display: flex; align-items: center; gap: 0.85rem; }
   .gov h3 { font-size: var(--step-1); line-height: 1.25; }
   .gov p { margin-top: 0.8rem; color: #c3d5e3; line-height: 1.6; }
-  .ei-night .ei-tile { color: #fff; background: rgb(255 255 255 / 0.1); }
+  .ei-night .ei-tile { color: var(--ei-navy); background: var(--ei-orange); }
 
 </style>

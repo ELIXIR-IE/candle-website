@@ -68,8 +68,9 @@ project (Horizon Europe grant 101214368).
 
 Plain **Astro 7** static site, no UI framework. Node >= 22.12. Interactivity
 is a few vanilla `<script>` blocks (mobile menu, scroll reveal, and the
-interactive touches listed under "Interactive touches"). The hero map is
-drawn in SVG and CSS; its script only adds the pointer layer.
+interactive touches listed under "Interactive touches"). The hero map
+is pure SVG and CSS, with no script: a pointer layer was tried and
+removed at Gavin Farrell's request (December 2026). Do not add one back.
 
 ```
 src/
@@ -142,13 +143,9 @@ complete without JavaScript, nothing runs under reduced motion, pointer
 effects run only for a mouse (`finePointer()`), and every frame loop stops
 when its springs settle.
 
-- **Hero map** (`IrelandMap.astro`): lights wobble on springs in the
-  pointer's wake and the links stay attached. Hovering a light names its
-  city. Clicking or tapping one sends a signal link by link across the
-  island and out to Europe. Sending one from all seven orange lights lights
-  the whole network for a few seconds.
-- **Logo** (`Mark.astro`): a node with five points, one per NCDN function.
-  Hovering lights the points in turn; a quick pointer pass spins the ring.
+- **Logo** (`Mark.astro`): the cancer awareness ribbon drawn as a data
+  network, chosen by Gavin Farrell from a set of options (December 2026).
+  Hovering lights its nodes in turn, CSS only. Do not redraw it unasked.
 - **Page banners** (`PageHero.astro`): the constellation drifts against the
   pointer and the nearest point brightens.
 - **404**: one unlinked light; hovering or focusing the home button draws

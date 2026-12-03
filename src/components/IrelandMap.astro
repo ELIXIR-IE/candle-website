@@ -1,0 +1,159 @@
+---
+// Hero illustration: the island of Ireland as a network of lights.
+// Outline from src/data/ireland-outline.json (Natural Earth, regenerate with
+// scripts/ireland-outline.mjs). Pure SVG + CSS animation, no script; all
+// motion stops under prefers-reduced-motion.
+//
+// Orange lights: cities with cancer centres (the NCCP designated centres are
+// in Dublin, Cork, Galway, Limerick and Waterford; Belfast and Derry host
+// Northern Ireland's cancer centres). Small lilac lights are decorative.
+import outline from "../data/ireland-outline.json";
+
+type XY = [number, number];
+const c = outline.cities as unknown as Record<string, XY>;
+const major = ["Dublin", "Cork", "Galway", "Limerick", "Waterford", "Belfast", "Derry"];
+const minor = Object.keys(c).filter((n) => !major.includes(n));
+
+const pairs: [string, string][] = [
+  // all-island ring
+  ["Derry", "Belfast"], ["Belfast", "Dublin"], ["Dublin", "Waterford"], ["Waterford", "Cork"],
+  ["Cork", "Limerick"], ["Limerick", "Galway"], ["Galway", "Sligo"], ["Sligo", "Derry"],
+  // through the midlands
+  ["Dublin", "Athlone"], ["Athlone", "Galway"], ["Athlone", "Limerick"], ["Dublin", "Kilkenny"],
+  ["Kilkenny", "Waterford"], ["Dublin", "Drogheda"], ["Drogheda", "Belfast"], ["Cavan", "Dublin"],
+  ["Cavan", "Sligo"], ["Letterkenny", "Derry"], ["Castlebar", "Galway"], ["Castlebar", "Sligo"],
+  ["Tralee", "Limerick"], ["Tralee", "Cork"], ["Kilkenny", "Limerick"],
+];
+
+// Gentle curves between nodes look more organic than straight lines.
+function curve([x1, y1]: XY, [x2, y2]: XY, bend = 0.12): string {
+  const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+  const dx = x2 - x1, dy = y2 - y1;
+  return `M${x1} ${y1}Q${(mx - dy * bend).toFixed(1)} ${(my + dx * bend).toFixed(1)} ${x2} ${y2}`;
+}
+const links = pairs.map(([a, b], i) => ({ d: curve(c[a], c[b], i % 2 ? 0.1 : -0.1), i }));
+
+// Links reaching out to Europe (beyond the right-hand edge).
+const W = 470, H = 410;
+const europe = [
+  { from: "Belfast", to: [W + 30, 60] as XY },
+  { from: "Dublin", to: [W + 30, 200] as XY },
+  { from: "Waterford", to: [W + 30, 330] as XY },
+].map((e, i) => {
+  const [x1, y1] = c[e.from], [x2, y2] = e.to;
+  return { d: `M${x1} ${y1}C${x1 + 80} ${y1 - 30 + i * 20} ${x2 - 110} ${y2 + 20 - i * 15} ${x2} ${y2}`, i };
+});
+
+// Deterministic "stars" so the build output is stable.
+let seed = 7;
+const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const stars = Array.from({ length: 46 }, () => ({ x: +(rnd() * W).toFixed(1), y: +(rnd() * H).toFixed(1), r: +(0.4 + rnd() * 0.9).toFixed(2), d: +(rnd() * 6).toFixed(2) }));
+---
+<figure class="map">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="map-title map-desc" preserveAspectRatio="xMidYMid meet">
+    <title id="map-title">The island of Ireland as a network of lights</title>
+    <desc id="map-desc">Glowing points mark the cities with cancer centres, from Cork to Derry. Lines link them across the island, and three lines reach east towards Europe.</desc>
+    <defs>
+      <radialGradient id="node-glow">
+        <stop offset="0" stop-color="#ffd29a" stop-opacity="0.95" />
+        <stop offset="0.35" stop-color="#e57e01" stop-opacity="0.5" />
+        <stop offset="1" stop-color="#e57e01" stop-opacity="0" />
+      </radialGradient>
+      <radialGradient id="land-fill" cx="0.6" cy="0.45" r="0.7">
+        <stop offset="0" stop-color="#1b2296" stop-opacity="0.55" />
+        <stop offset="1" stop-color="#000674" stop-opacity="0.15" />
+      </radialGradient>
+      <linearGradient id="eu-line" x1="0" x2="1">
+        <stop offset="0" stop-color="#ffb057" stop-opacity="0.8" />
+        <stop offset="1" stop-color="#af7db9" stop-opacity="0" />
+      </linearGradient>
+    </defs>
+
+    <g class="stars" aria-hidden="true">
+      {stars.map((s) => <circle cx={s.x} cy={s.y} r={s.r} style={`--tw:${s.d}s`} />)}
+    </g>
+
+    <path class="land" d={outline.d} fill="url(#land-fill)" />
+    <path class="coast" d={outline.d} pathLength="1" />
+
+    <g class="links">
+      {links.map((l) => <path d={l.d} pathLength="1" style={`--i:${l.i}`} />)}
+    </g>
+    <g class="flow">
+      {links.map((l) => <path d={l.d} pathLength="1" style={`--i:${l.i}`} />)}
+    </g>
+
+    <g class="europe">
+      {europe.map((e) => <path d={e.d} pathLength="1" stroke="url(#eu-line)" style={`--i:${e.i}`} />)}
+      {europe.map((e) => <path class="eu-flow" d={e.d} pathLength="1" style={`--i:${e.i}`} />)}
+    </g>
+    <text class="eu-label" x={W - 6} y={H / 2 - 20} text-anchor="end">Europe</text>
+    <text class="eu-sub" x={W - 6} y={H / 2 - 4} text-anchor="end">UNCAN.eu network</text>
+
+    <g class="minor">
+      {minor.map((n, i) => <circle cx={c[n][0]} cy={c[n][1]} r="2.4" style={`--i:${i}`} />)}
+    </g>
+    <g class="major">
+      {major.map((n, i) => (
+        <g style={`--i:${i}`} transform={`translate(${c[n][0]} ${c[n][1]})`}>
+          <circle class="halo" r="16" fill="url(#node-glow)" />
+          <circle class="core" r="4.2" />
+        </g>
+      ))}
+    </g>
+  </svg>
+  <figcaption class="visually-hidden">Illustration only. Orange lights mark cities with cancer centres.</figcaption>
+</figure>
+
+<style>
+  .map { position: relative; width: 100%; max-width: 640px; margin-inline: auto; }
+  .map svg { width: 100%; height: auto; overflow: visible; }
+
+  .stars circle { fill: #dcc0e3; opacity: 0.35; animation: twinkle 5s ease-in-out infinite; animation-delay: calc(var(--tw) * -1); }
+
+  .land { opacity: 0; animation: fade 2.4s 0.9s var(--ease) forwards; }
+  .coast {
+    fill: none; stroke: #af7db9; stroke-width: 1.1; stroke-linejoin: round;
+    stroke-dasharray: 1; stroke-dashoffset: 1;
+    filter: drop-shadow(0 0 4px rgb(175 125 185 / 0.6));
+    animation: draw 3.2s 0.1s var(--ease) forwards;
+  }
+
+  .links path {
+    fill: none; stroke: #dcc0e3; stroke-opacity: 0.32; stroke-width: 0.8;
+    stroke-dasharray: 1; stroke-dashoffset: 1;
+    animation: draw 1.6s var(--ease) forwards; animation-delay: calc(1.6s + var(--i) * 70ms);
+  }
+  .flow path {
+    fill: none; stroke: #ffd29a; stroke-width: 1.5; stroke-linecap: round;
+    stroke-dasharray: 0.05 0.95; stroke-dashoffset: 1; opacity: 0;
+    animation: flow 4.5s linear infinite, appear 0.6s forwards;
+    animation-delay: calc(var(--i) * -0.37s), calc(3.4s + var(--i) * 40ms);
+  }
+
+  .europe path { fill: none; stroke-width: 1.1; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2.2s var(--ease) forwards; animation-delay: calc(3s + var(--i) * 200ms); }
+  .europe .eu-flow { stroke: #ffb057; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 0.04 0.96; opacity: 0; animation: flow 3.6s linear infinite, appear 0.6s forwards; animation-delay: calc(var(--i) * -1.2s), 4.6s; }
+  .eu-label, .eu-sub { opacity: 0; animation: fade 1.2s 4.4s forwards; font-family: var(--font); }
+  .eu-label { fill: #ffb057; font-size: 15px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+  .eu-sub { fill: #b9bde6; font-size: 10.5px; letter-spacing: 0.04em; }
+
+  .minor circle { fill: #af7db9; opacity: 0; animation: appear 0.8s forwards; animation-delay: calc(2.2s + var(--i) * 90ms); }
+
+  .major > g { opacity: 0; animation: appear 0.9s forwards; animation-delay: calc(1.2s + var(--i) * 160ms); }
+  .major .core { fill: #fff2df; stroke: #e57e01; stroke-width: 1.6; }
+  .major .halo { transform-box: fill-box; transform-origin: center; animation: pulse 3.2s ease-in-out infinite; animation-delay: calc(var(--i) * -0.45s); }
+
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes flow { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes appear { to { opacity: 1; } }
+  @keyframes fade { to { opacity: 1; } }
+  @keyframes pulse { 0%, 100% { transform: scale(0.75); opacity: 0.75; } 50% { transform: scale(1.25); opacity: 1; } }
+  @keyframes twinkle { 0%, 100% { opacity: 0.15; } 50% { opacity: 0.6; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .land, .eu-label, .eu-sub, .minor circle, .major > g { opacity: 1; animation: none; }
+    .coast, .links path, .europe path { stroke-dashoffset: 0; animation: none; }
+    .flow path, .europe .eu-flow { display: none; }
+    .major .halo, .stars circle { animation: none; }
+  }
+</style>

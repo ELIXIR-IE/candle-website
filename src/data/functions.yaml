@@ -1,0 +1,71 @@
+# The five functions proposed for every National Cancer Data Node, from
+# section 2.3.1 of the eCancer Working Group Recommendations (European
+# Commission, DG RTD, February 2026, doi:10.2777/8011798).
+#
+# title / detail: keep close to the report's wording. Do not add functions
+#   that are not in the report.
+# ask: what people in Ireland could contribute towards that function. This is
+#   our wording and may be edited freely.
+# icon: one of quality, secure, catalogue, variables, people
+#   (drawn in src/components/Icon.astro).
+
+- id: data-quality
+  title: Improve the quality of cancer data at source
+  short: Data quality at source
+  icon: quality
+  detail: >-
+    Coordinate, support and advise national cancer data holders: help with
+    data standardisation and quality assurance, support compliance with the
+    EHDS and GDPR, and guide data holders in making their datasets FAIR and
+    interoperable, for example through common data models.
+  ask: >-
+    Share data quality checks, ETL pipelines and common data model
+    experience (such as OMOP) from hospitals, registries and research groups.
+
+- id: secure-analysis
+  title: Provide tools for analysis in secure processing environments
+  short: Tools for secure analysis
+  icon: secure
+  detail: >-
+    Help develop, and guide users on, tools and software for federated
+    analysis of cancer datasets that can be installed in EHDS-compliant
+    secure processing environments (SPEs).
+  ask: >-
+    Contribute open, well-tested analysis software, workflows and federated
+    methods that could run inside a secure processing environment.
+
+- id: metadata-catalogue
+  title: Ensure every cancer dataset has a metadata record
+  short: Findable datasets
+  icon: catalogue
+  detail: >-
+    Support researchers and data holders in describing their datasets with
+    metadata that meets the standard of the EU dataset catalogue
+    (HealthDCAT-AP), so Irish cancer datasets are findable through national
+    catalogues and HealthData@EU.
+  ask: >-
+    Tell us about cancer datasets you hold or use, so they can be described
+    and found, without moving any data.
+
+- id: common-variables
+  title: Advise on common variables for cancer datasets
+  short: Common variables
+  icon: variables
+  detail: >-
+    Use direct contact with data holders to help identify and define common
+    variables for cancer datasets, feeding harmonised European guidance and
+    any EHDS minimum specifications for high-impact datasets.
+  ask: >-
+    Bring clinical, registry, genomics and imaging expertise to agree which
+    variables matter and how they should be recorded.
+
+- id: capacity-building
+  title: Build capacity at national level
+  short: Capacity building
+  icon: people
+  detail: >-
+    Facilitate national dialogue, the exchange of ideas and project results,
+    and networking among researchers, data holders and other data users.
+  ask: >-
+    Join meetings, run or attend training, and connect your team with
+    others working on cancer data across the island.

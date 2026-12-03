@@ -1,0 +1,56 @@
+---
+// The five NCDN functions (src/data/functions.yaml).
+// variant="cards": compact numbered cards. variant="detail": full text and
+// the "how you can help" line, used on the About page.
+import Icon from "./Icon.astro";
+import { getFunctions } from "../lib/data";
+interface Props { variant?: "cards" | "detail" }
+const { variant = "cards" } = Astro.props;
+const fns = getFunctions();
+---
+{variant === "cards" ? (
+  <ol class="fn-cards" role="list">
+    {fns.map((f, i) => (
+      <li class="card card--lift" data-reveal style={`--d:${i * 90}ms`}>
+        <div class="fn-top">
+          <span class="icon-disc"><Icon name={f.icon} /></span>
+          <span class="num" aria-hidden="true">0{i + 1}</span>
+        </div>
+        <h3>{f.short}</h3>
+        <p class="muted">{f.title}.</p>
+      </li>
+    ))}
+  </ol>
+) : (
+  <ol class="fn-detail" role="list">
+    {fns.map((f, i) => (
+      <li id={f.id} data-reveal>
+        <div class="rail" aria-hidden="true"><span>0{i + 1}</span></div>
+        <div class="body">
+          <h3 class="h3"><span class="icon-disc"><Icon name={f.icon} /></span>{f.title}</h3>
+          <p>{f.detail}</p>
+          <p class="ask"><strong>How you can help:</strong> {f.ask}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+)}
+
+<style>
+  .fn-cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr)); list-style: none; padding: 0; }
+  .fn-top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .num { font-size: 2.4rem; font-weight: 700; line-height: 1; letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 1px var(--accent-2); opacity: 0.7; }
+  .fn-cards h3 { margin-top: 1.4rem; }
+
+  .fn-detail { list-style: none; padding: 0; display: grid; gap: 0; }
+  .fn-detail li { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1.2rem; }
+  .rail { position: relative; display: flex; justify-content: center; }
+  .rail::before { content: ""; position: absolute; top: 0; bottom: 0; width: 2px; background: linear-gradient(var(--lilac), rgb(175 125 185 / 0.15)); }
+  .fn-detail li:last-child .rail::before { bottom: 50%; }
+  .rail span { position: relative; display: grid; place-items: center; width: 3.2rem; height: 3.2rem; border-radius: 50%; background: var(--paper); border: 2px solid var(--lilac); font-weight: 700; color: var(--lilac-ink); }
+  .body { padding-bottom: 2.6rem; }
+  .body > * + * { margin-top: 0.8rem; }
+  .body h3 { display: flex; align-items: center; gap: 0.9rem; }
+  .ask { padding: 0.9rem 1.1rem; border-radius: 12px; background: #fff3e4; border-left: 3px solid var(--orange); }
+  @media (max-width: 560px) { .fn-detail li { grid-template-columns: 2.6rem 1fr; gap: 0.8rem; } .rail span { width: 2.4rem; height: 2.4rem; font-size: 0.85rem; } .body h3 .icon-disc { display: none; } }
+</style>

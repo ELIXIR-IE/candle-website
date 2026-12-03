@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you reuse this website or its code, please cite it as below."
+title: "NCDN Ireland website: working towards a National Cancer Data Node for Ireland"
+type: software
+authors:
+  - name: "ELIXIR Ireland"
+license: CC-BY-4.0
+repository-code: "https://github.com/ELIXIR-IE/candle-website"
+url: "https://elixir-ie.github.io/candle-website/"
+version: 0.1.0
+date-released: 2026-12-03
+keywords:
+  - National Cancer Data Node
+  - cancer data
+  - European Health Data Space
+  - CANDLE
+  - ELIXIR Ireland
+  - Astro

@@ -1,0 +1,23 @@
+# Local live-reloading dev server, no local Node install required.
+#
+#   docker compose up --build
+#
+# Then open http://localhost:4321/. Edits under src/ or public/ show live.
+# Ctrl+C or `docker compose down` to stop.
+services:
+  site:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "4321:4321"
+    volumes:
+      - .:/app
+      - site_node_modules:/app/node_modules
+    working_dir: /app
+    # A stale .astro/dev.json left by a container that did not shut down
+    # cleanly can make `astro dev` kill its own server on start. Remove it.
+    command: sh -c "rm -f .astro/dev.json && npm run dev -- --host 0.0.0.0"
+
+volumes:
+  site_node_modules:

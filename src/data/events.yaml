@@ -1,0 +1,15 @@
+# Events, soonest first (sorted by date at build time). Past events move to
+# a "Past events" list automatically.
+#
+# Fields
+#   id        unique, lowercase-hyphenated
+#   date      YYYY-MM-DD (first day)
+#   end_date  YYYY-MM-DD, or leave out for one-day events
+#   title     event name
+#   location  "Online", or venue and city
+#   summary   one or two sentences
+#   url       https link for details or registration, or leave out
+#
+# Use the add-news-or-event skill (.claude/skills/) to add an event.
+# The list is empty until the first event is confirmed.
+[]

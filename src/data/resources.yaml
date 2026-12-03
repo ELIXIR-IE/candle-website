@@ -1,0 +1,127 @@
+# Reading and tools, shown on the Resources page grouped by kind.
+#
+# Fields
+#   id       unique, lowercase-hyphenated
+#   title    as published
+#   kind     policy | output | standard | tool | training
+#   source   who published it
+#   year     year of publication, or leave out
+#   summary  one or two sentences: why it matters for an NCDN
+#   url      https link you have opened and checked (prefer a DOI link)
+#
+# Only list material that is already public. Draft documents and slides
+# shared inside the project are not resources until they are published
+# (for example on Zenodo).
+
+- id: ecancer-recommendations
+  title: "The eCancer Working Group Recommendations: implementing the UNCAN.eu network and the European Cancer Patient Digital Centre"
+  kind: policy
+  source: European Commission, DG Research and Innovation
+  year: 2026
+  summary: >-
+    Proposes the network of National Cancer Data Nodes, their five
+    functions and how they could align with the EHDS. Lists the ELIXIR-IE
+    node as the favoured candidate organisation for Ireland.
+  url: https://doi.org/10.2777/8011798
+
+- id: ehds-regulation
+  title: "Regulation (EU) 2025/327 on the European Health Data Space"
+  kind: policy
+  source: European Union
+  year: 2025
+  summary: >-
+    The EHDS regulation, which sets the rules for the secondary use of
+    health data that National Cancer Data Nodes are designed to support.
+  url: https://eur-lex.europa.eu/eli/reg/2025/327/oj
+
+- id: ncri-projections
+  title: Cancer incidence projections for Ireland 2020–2045
+  kind: policy
+  source: National Cancer Registry Ireland
+  year: 2019
+  summary: >-
+    Projects how the number of cancers diagnosed in Ireland will grow,
+    mainly as the population ages.
+  url: https://www.ncri.ie/en/reports-publications/reports/cancer-incidence-projections-for-ireland-2020-2045
+
+- id: clinical-trials-blueprint
+  title: "Transforming Ireland's Clinical Trials Landscape: a blueprint for implementation"
+  kind: policy
+  source: National Clinical Trials Oversight Group, Department of Health
+  year: 2025
+  summary: >-
+    The national plan for clinical trials, whose priorities depend on
+    better access to high-quality clinical data.
+  url: https://assets.gov.ie/static/documents/9ba19a09/DOH_National_Clinical_Trials_Oversight_Group_Final_Report_V4.pdf
+
+- id: candle-in-ireland
+  title: CANDLE in Ireland
+  kind: output
+  source: Aedín Culhane, University of Limerick (Zenodo)
+  year: 2026
+  summary: >-
+    A short overview of Ireland's contribution to the CANDLE project.
+  url: https://doi.org/10.5281/zenodo.18347510
+
+- id: candle-ncdn-poster
+  title: "CANDLE: National Cancer Data Nodes (NCDN) development"
+  kind: output
+  source: Aedín Culhane, University of Limerick (Zenodo)
+  year: 2026
+  summary: >-
+    Poster on developing National Cancer Data Nodes to strengthen Ireland's
+    cancer data infrastructure, aligned with the EHDS.
+  url: https://zenodo.org/records/20539720
+
+- id: candle-zenodo
+  title: CANDLE community on Zenodo
+  kind: output
+  source: CANDLE consortium
+  summary: >-
+    Deliverables, posters and presentations from across the CANDLE project.
+  url: https://zenodo.org/communities/candle-project/
+
+- id: healthdcat-ap
+  title: HealthDCAT-AP
+  kind: standard
+  source: HealthData@EU
+  summary: >-
+    The metadata standard for describing health datasets in the EU dataset
+    catalogue. Every cancer dataset should have a record that meets it.
+  url: https://healthdcat-ap.github.io/
+
+- id: omop-cdm
+  title: OMOP Common Data Model
+  kind: standard
+  source: OHDSI
+  summary: >-
+    A common data model that lets the same analysis run on clinical data from
+    different hospitals and countries.
+  url: https://ohdsi.github.io/CommonDataModel/
+
+- id: gdi
+  title: Genomic Data Infrastructure (1+Million Genomes)
+  kind: standard
+  source: GDI project
+  summary: >-
+    The European infrastructure for federated access to genomic and related
+    clinical data under the 1+Million Genomes initiative.
+  url: https://gdi.onemilliongenomes.eu/
+
+- id: moalmanac-ie
+  title: Molecular Oncology Almanac Ireland
+  kind: tool
+  source: Molecular Oncology Almanac
+  summary: >-
+    Look up the clinical relevance of cancer gene variants, programmatically
+    or in the browser.
+  url: https://ie.moalmanac.org/
+
+- id: rdmkit
+  title: RDMkit
+  kind: training
+  source: ELIXIR
+  summary: >-
+    Practical, community-written guidance on managing life science research
+    data, including human and health data.
+  url: https://rdmkit.elixir-europe.org/

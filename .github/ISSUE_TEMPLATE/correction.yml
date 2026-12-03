@@ -1,0 +1,20 @@
+name: Report a problem or correction
+description: Something on the site is wrong, out of date or broken.
+title: "[Fix] "
+labels:
+  - fix
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The address of the page, or its name.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong?
+      description: What the page says or does, and what it should say or do. Include a source for factual corrections.
+    validations:
+      required: true

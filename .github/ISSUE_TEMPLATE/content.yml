@@ -1,0 +1,35 @@
+name: Suggest content
+description: Suggest news, an event, a resource or an organisation for the NCDN Ireland website.
+title: "[Content] "
+labels:
+  - content
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping. Only suggest material that is already public, and include a link we can check.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What are you suggesting?
+      options:
+        - News item
+        - Event
+        - Resource (report, standard, tool, training)
+        - Organisation for the Ireland page
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      description: Public https link (a DOI is best for reports and outputs).
+      placeholder: https://
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Title, date and location (for events), and one or two sentences on why it matters for cancer data in Ireland.
+    validations:
+      required: true

@@ -1,0 +1,78 @@
+---
+import Mark from "./Mark.astro";
+import Icon from "./Icon.astro";
+import { site, nav, cta, mailto } from "../lib/site";
+import { url } from "../lib/url";
+const year = new Date().getFullYear();
+---
+<footer class="site-footer night">
+  <div class="container">
+    <div class="top">
+      <div class="about">
+        <a class="brand" href={url("")}>
+          <Mark size={44} />
+          <span><b>NCDN Ireland</b><br /><span class="muted small">National Cancer Data Node</span></span>
+        </a>
+        <p class="muted">{site.status}</p>
+        <p class="links-inline">
+          <a href={mailto()}><Icon name="mail" /> {site.contact.email}</a>
+          <a href={site.repo}><Icon name="github" /> Source on GitHub</a>
+        </p>
+      </div>
+
+      <nav aria-label="Footer">
+        <h2 class="col-title">Explore</h2>
+        <ul role="list">
+          {[...nav, cta].map((n) => <li><a href={url(n.slug)}>{n.label}</a></li>)}
+        </ul>
+      </nav>
+
+      <div>
+        <h2 class="col-title">Hosted by</h2>
+        <a class="host" href={site.host.url}>
+          <img src={url("img/logos/elixir-ie-mark.png")} alt="" width="44" height="44" loading="lazy" />
+          <span>ELIXIR Ireland</span>
+        </a>
+        <h2 class="col-title">With</h2>
+        <a class="candle" href={site.candle.url}>
+          <img src={url("img/logos/candle-white.svg")} alt="CANDLE, National Cancer Data Node Developers" width="150" height="45" loading="lazy" />
+        </a>
+      </div>
+    </div>
+
+    <div class="funding">
+      <img src={url("img/logos/eu-funded-neg.svg")} alt="Funded by the European Union" width="220" height="47" loading="lazy" />
+      <p class="small muted">{site.funding}</p>
+    </div>
+
+    <div class="bottom small muted">
+      <span>© {year} ELIXIR Ireland. Text and code CC BY 4.0, except third-party logos.</span>
+      <span>No cookies, no tracking.</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { padding-block: clamp(3rem, 2rem + 4vw, 5rem) 2rem; border-top: 1px solid var(--night-line); }
+  .top { display: grid; gap: 2.5rem; grid-template-columns: 1fr; }
+  @media (min-width: 820px) { .top { grid-template-columns: 1.6fr 1fr 1fr; } }
+  .about > * + * { margin-top: 1rem; }
+  .about p { max-width: 34rem; }
+  .brand { display: inline-flex; align-items: center; gap: 0.8rem; color: var(--night-text) !important; text-decoration: none; line-height: 1.25; }
+  .brand b { font-size: 1.15rem; }
+  .links-inline { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; }
+  .links-inline a { display: inline-flex; align-items: center; gap: 0.45rem; }
+  .links-inline :global(svg) { width: 1.1rem; height: 1.1rem; }
+  .col-title { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--night-text-2); font-weight: 600; margin-bottom: 0.9rem; }
+  .col-title:not(:first-child) { margin-top: 1.6rem; }
+  nav li + li { margin-top: 0.45rem; }
+  nav a { text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+  .host { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--night-text) !important; text-decoration: none; font-weight: 600; }
+  .host img { width: 44px; height: 44px; margin: -6px; }
+  .candle img { width: 150px; height: auto; }
+  .funding { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--night-line); display: grid; gap: 1.2rem; align-items: center; }
+  @media (min-width: 820px) { .funding { grid-template-columns: auto 1fr; gap: 2rem; } }
+  .funding img { width: 220px; height: auto; }
+  .bottom { margin-top: 2rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; }
+</style>

@@ -1,0 +1,108 @@
+---
+import Mark from "./Mark.astro";
+import Icon from "./Icon.astro";
+import { site, nav, cta } from "../lib/site";
+import { url, isCurrent } from "../lib/url";
+const path = Astro.url.pathname;
+---
+<header class="site-header" data-header>
+  <div class="container bar">
+    <a class="brand" href={url("")} aria-label={`${site.name}, home`}>
+      <Mark size={38} />
+      <span class="brand-text">
+        <span class="brand-name">NCDN <b>Ireland</b></span>
+        <span class="brand-sub">National Cancer Data Node</span>
+      </span>
+    </a>
+
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-btn>
+      <span class="visually-hidden">Menu</span>
+      <Icon name="menu" class="i-open" />
+      <Icon name="close" class="i-close" />
+    </button>
+
+    <nav id="site-nav" class="nav" aria-label="Main">
+      <ul role="list">
+        {nav.map((n) => (
+          <li><a href={url(n.slug)} aria-current={isCurrent(n.slug, path) ? "page" : undefined}>{n.label}</a></li>
+        ))}
+      </ul>
+      <a class="btn btn-primary nav-cta" href={url(cta.slug)} aria-current={isCurrent(cta.slug, path) ? "page" : undefined}>{cta.label}</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>("[data-header]");
+  const btn = document.querySelector<HTMLButtonElement>("[data-menu-btn]");
+  if (header) {
+    const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+  btn?.addEventListener("click", () => {
+    const open = btn.getAttribute("aria-expanded") !== "true";
+    btn.setAttribute("aria-expanded", String(open));
+    header?.classList.toggle("open", open);
+    document.body.style.overflow = open ? "hidden" : "";
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && header?.classList.contains("open")) btn?.click();
+  });
+</script>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    color: var(--night-text);
+    background: rgb(2 3 28 / 0.94);
+    backdrop-filter: saturate(160%) blur(14px);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    border-bottom: 1px solid transparent;
+    transition: background 0.3s, border-color 0.3s;
+  }
+  .site-header.scrolled { background: rgb(2 3 28 / 0.9); border-bottom-color: var(--night-line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.6rem; }
+
+  .brand { display: inline-flex; align-items: center; gap: 0.7rem; color: inherit; text-decoration: none; }
+  .brand-text { display: grid; line-height: 1.1; }
+  .brand-name { font-size: 1.22rem; font-weight: 500; letter-spacing: -0.01em; }
+  .brand-name b { font-weight: 700; color: var(--orange-300); }
+  .brand-sub { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--night-text-2); }
+
+  .nav ul { display: flex; gap: 0.25rem; }
+  .nav { display: flex; align-items: center; gap: 1rem; }
+  .nav ul a {
+    display: block; padding: 0.5rem 0.8rem; border-radius: 999px;
+    color: var(--night-text); text-decoration: none; font-size: 0.98rem; font-weight: 450;
+    transition: background 0.2s, color 0.2s;
+  }
+  .nav ul a:hover { background: rgb(255 255 255 / 0.07); }
+  .nav ul a[aria-current="page"] { color: var(--orange-300); background: rgb(229 126 1 / 0.1); }
+  .nav-cta { padding: 0.65rem 1.1rem; font-size: 0.95rem; }
+
+  .menu-btn { display: none; background: none; border: 1px solid var(--night-line); border-radius: 12px; padding: 0.5rem; cursor: pointer; }
+  .menu-btn :global(svg) { width: 1.4rem; height: 1.4rem; }
+  .menu-btn :global(.i-close), .open .menu-btn :global(.i-open) { display: none; }
+  .open .menu-btn :global(.i-close) { display: block; }
+
+  @media (max-width: 1020px) {
+    /* backdrop-filter would make the header the containing block for the
+       fixed menu panel, clipping it; use a solid bar on small screens. */
+    .site-header, .site-header.scrolled { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--navy-950); }
+    .menu-btn { display: inline-grid; }
+    .nav {
+      position: fixed; inset: 4.6rem 0 0 0; height: calc(100dvh - 4.6rem);
+      flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 1.5rem;
+      padding: 2rem var(--gutter);
+      background: var(--navy-950);
+      opacity: 0; visibility: hidden; transform: translateY(-8px);
+      transition: opacity 0.25s, transform 0.25s, visibility 0s 0.25s;
+    }
+    .open .nav { opacity: 1; visibility: visible; transform: none; transition: opacity 0.25s, transform 0.25s; }
+    .nav ul { flex-direction: column; gap: 0.25rem; }
+    .nav ul a { font-size: 1.35rem; padding: 0.8rem 0.4rem; border-radius: 10px; }
+    .nav-cta { align-self: flex-start; font-size: 1.1rem; }
+  }
+  @media (max-width: 420px) { .brand-sub { display: none; } }
+</style>

@@ -1,0 +1,44 @@
+# News, newest first on the page (sorted by date at build time).
+#
+# Fields
+#   id       unique, lowercase-hyphenated
+#   date     YYYY-MM-DD
+#   title    headline
+#   summary  one to three sentences
+#   url      https link to the full story, or leave out
+#
+# Use the add-news-or-event skill (.claude/skills/) to add an item.
+
+- id: site-launch
+  date: 2026-12-03
+  title: NCDN Ireland website launched
+  summary: >-
+    A first home for Ireland's work towards a National Cancer Data Node,
+    hosted by ELIXIR Ireland. More content will follow as the community
+    grows.
+
+- id: candle-ncdn-poster
+  date: 2026-06-04
+  title: "Poster: developing National Cancer Data Nodes in Ireland"
+  summary: >-
+    A poster on CANDLE and the development of National Cancer Data Nodes to
+    strengthen Ireland's cancer data infrastructure is now on Zenodo.
+  url: https://zenodo.org/records/20539720
+
+- id: ecancer-recommendations
+  date: 2026-02-10
+  title: eCancer recommendations name ELIXIR Ireland for Ireland's cancer data node
+  summary: >-
+    The European Commission published the eCancer Working Group
+    recommendations for a European network of National Cancer Data Nodes.
+    The report lists the ELIXIR-IE node as the favoured candidate
+    organisation for Ireland.
+  url: https://doi.org/10.2777/8011798
+
+- id: candle-in-ireland
+  date: 2026-01-23
+  title: CANDLE in Ireland overview published
+  summary: >-
+    A short overview of Ireland's contribution to the EU CANDLE project is
+    available on Zenodo.
+  url: https://doi.org/10.5281/zenodo.18347510

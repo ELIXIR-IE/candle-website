@@ -1,0 +1,31 @@
+name: Check pull request
+
+# Builds and type-checks every pull request, so data and link mistakes are
+# caught before they reach main. Nothing is published.
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build at the GitHub Pages sub-path and check internal links
+        run: npm run build
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}
+
+      - name: Type check
+        run: npm run check

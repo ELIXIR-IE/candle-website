@@ -1,0 +1,111 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Icon from "../components/Icon.astro";
+import { url } from "../lib/url";
+
+const facts = [
+  { value: "2025–2028", label: "Three-year Horizon Europe coordination and support action, started June 2025" },
+  { value: "40", label: "Partners from 20 European countries" },
+  { value: "6", label: "European research infrastructures: BBMRI-ERIC, EATRIS, ECRIN, ELIXIR, Euro-BioImaging and EIRENE" },
+  { value: "22", label: "Countries on CANDLE's map of National Cancer Data Node candidates" },
+];
+
+const synergy = [
+  { name: "UNCAN-Connect", text: "Building the UNCAN.eu platform for federated query and analysis of cancer data (2025–2030), which national nodes will connect to.", href: "https://candle-project.eu/synergy-projects/uncan-connect/" },
+  { name: "EU-CIP", text: "Building the European Cancer Information Portal, part of the European Cancer Patient Digital Centre (2025–2028).", href: "https://candle-project.eu/synergy-projects/eu-cip/" },
+  { name: "ECHOS", text: "Setting up national Cancer Mission Hubs for the EU Mission on Cancer. CANDLE links these hubs with the data nodes.", href: "https://candle-project.eu/synergy-projects/echos/" },
+];
+---
+<Base title="CANDLE" description="CANDLE, the EU project helping countries build National Cancer Data Nodes, and Ireland's part in it.">
+  <PageHero
+    eyebrow="The EU project"
+    title="CANDLE: National Cancer Data Node Developers"
+    lead="CANDLE is an EU-funded project that helps countries plan and build their National Cancer Data Nodes, and gives node developers a shared resource kit."
+  >
+    <div class="btn-row">
+      <a class="btn btn-primary" href="https://candle-project.eu/">Visit candle-project.eu <Icon name="external" /></a>
+      <a class="btn btn-ghost" href="https://candle-project.eu/national-cancer-data-nodes/ireland/">Ireland on the CANDLE site <Icon name="external" /></a>
+    </div>
+  </PageHero>
+
+  <section class="section paper">
+    <div class="container">
+      <ul class="facts" role="list">
+        {facts.map((f, i) => (
+          <li data-reveal style={`--d:${i * 90}ms`}>
+            <span class="value">{f.value}</span>
+            <span class="muted">{f.label}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="small muted src">
+        Source: <a href="https://candle-project.eu/about/consortium/">CANDLE consortium</a> and
+        <a href="https://candle-project.eu/national-cancer-data-nodes/">National Cancer Data Nodes</a> pages.
+        Coordinated by Health-RI and Lygature.
+      </p>
+    </div>
+  </section>
+
+  <section class="section paper-2">
+    <div class="container split">
+      <div class="stack" data-reveal>
+        <p class="eyebrow">Ireland in CANDLE</p>
+        <h2 class="h2">An all-island partner, hosted with ELIXIR Ireland</h2>
+        <p class="lead">
+          Ireland's CANDLE partner is the University of Limerick's All-Island eHealth Hub for Cancer.
+          The work is led by Prof. Aedín Culhane, Professor of Cancer Genomics at the University of
+          Limerick and Head of Node of ELIXIR Ireland.
+        </p>
+        <p class="muted">
+          Through CANDLE, Ireland's cancer data community can learn from other countries building
+          their nodes, use the CANDLE resource kit, and take part in European communities of practice.
+        </p>
+      </div>
+      <div class="card ireland-card" data-reveal style="--d:150ms">
+        <img src={url("img/logos/candle.svg")} alt="CANDLE" width="220" height="66" />
+        <ul role="list" class="links">
+          <li><a href="https://doi.org/10.5281/zenodo.18347510"><Icon name="doc" /> CANDLE in Ireland (Zenodo)</a></li>
+          <li><a href="https://zenodo.org/records/20539720"><Icon name="doc" /> NCDN development poster (Zenodo)</a></li>
+          <li><a href="https://www.ehealth4cancer.ie/"><Icon name="external" /> All-Island eHealth Hub for Cancer</a></li>
+          <li><a href="https://elixir-ireland.ie/"><Icon name="external" /> ELIXIR Ireland</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section night aurora">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Working together</p>
+        <h2 class="h2">Synergy projects</h2>
+      </div>
+      <ul class="grid grid-3" role="list">
+        {synergy.map((s, i) => (
+          <li data-reveal style={`--d:${i * 90}ms`}>
+            <a class="card syn" href={s.href}>
+              <h3>{s.name} <Icon name="external" /></h3>
+              <p class="muted">{s.text}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .facts { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+  .facts li { display: grid; gap: 0.5rem; align-content: start; }
+  .value { font-size: var(--step-3); font-weight: 650; letter-spacing: -0.03em; line-height: 1; color: var(--navy); }
+  .src { margin-top: 2rem; }
+  .stack > * + * { margin-top: 1.1rem; }
+  .ireland-card { padding: 2rem; }
+  .ireland-card img { width: 220px; height: auto; margin-bottom: 1.4rem; }
+  .links li + li { margin-top: 0.7rem; }
+  .links a { display: inline-flex; gap: 0.6rem; align-items: center; font-weight: 500; }
+  .links :global(svg) { width: 1.2rem; height: 1.2rem; flex: none; }
+  .syn { height: 100%; }
+  .syn h3 { display: flex; align-items: center; gap: 0.5rem; }
+  .syn h3 :global(svg) { width: 1rem; height: 1rem; opacity: 0.7; }
+</style>

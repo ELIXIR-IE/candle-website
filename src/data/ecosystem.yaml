@@ -1,0 +1,111 @@
+# Organisations and initiatives in Ireland's cancer data landscape, shown on
+# the Ireland page. Being listed describes the landscape; it does not mean an
+# organisation endorses or has joined NCDN Ireland. Do not write it that way.
+#
+# Fields
+#   id          unique, lowercase-hyphenated
+#   name        full name
+#   short       abbreviation, or leave out
+#   kind        registry | programme | research | infrastructure |
+#               community | standards | tool
+#   summary     one or two sentences on what it is (facts you can source)
+#   ncdn        optional: how it relates to an NCDN's functions
+#   website     https URL you have opened and checked. Never guess one:
+#               leave the field out if unsure.
+#   all_island  true if it spans the Republic and Northern Ireland
+
+- id: ncri
+  name: National Cancer Registry Ireland
+  short: NCRI
+  kind: registry
+  summary: >-
+    Ireland's national cancer registry, recording cancers diagnosed across
+    the whole population, with data from 1994 onwards.
+  ncdn: >-
+    Long experience of data quality at source and of processing complex,
+    heterogeneous health data.
+  website: https://www.ncri.ie/
+
+- id: nicr
+  name: Northern Ireland Cancer Registry
+  short: NICR
+  kind: registry
+  summary: >-
+    The population-based cancer registry for Northern Ireland, based at
+    Queen's University Belfast.
+  ncdn: >-
+    A partner for all-island cancer data, aligned with both EU and UK
+    frameworks.
+  website: https://www.qub.ac.uk/research-centres/nicr/
+  all_island: true
+
+- id: nccp
+  name: National Cancer Control Programme
+  short: NCCP
+  kind: programme
+  summary: >-
+    The HSE programme that leads national cancer services, including the
+    designated cancer centres for adults and children.
+  ncdn: >-
+    Clinical leadership, national cancer information systems and links to
+    the cancer centres that hold much of the data.
+  website: https://www.hse.ie/eng/services/list/5/cancer/
+
+- id: hiqa
+  name: Health Information and Quality Authority
+  short: HIQA
+  kind: standards
+  summary: >-
+    The independent authority that sets health information standards and
+    gives guidance on health data in Ireland.
+  ncdn: >-
+    National guidance on data standards and on the secondary use of health
+    data.
+  website: https://www.hiqa.ie/
+
+- id: elixir-ireland
+  name: ELIXIR Ireland
+  kind: infrastructure
+  summary: >-
+    The Irish node of ELIXIR, the European research infrastructure for life
+    science data, bringing together universities and research institutes.
+  ncdn: >-
+    Named for Ireland in the eCancer recommendations. Brings data standards,
+    quality research software, training and secure data processing
+    expertise.
+  website: https://elixir-ireland.ie/
+
+- id: ehealth-hub
+  name: All-Island eHealth Hub for Cancer
+  kind: research
+  summary: >-
+    A University of Limerick-led all-island hub for cancer data, digital
+    health and the European Health Data Space, with Queen's University
+    Belfast. Ireland's partner in CANDLE.
+  ncdn: >-
+    Data quality at source studies, common data model work and cancer
+    metadata standards.
+  website: https://www.ehealth4cancer.ie/
+  all_island: true
+
+- id: ohdsi-ireland
+  name: OHDSI Ireland
+  kind: community
+  summary: >-
+    The Irish node of OHDSI, the open-science community behind the OMOP
+    common data model, with a monthly seminar series.
+  ncdn: >-
+    Harmonising clinical data to a common data model so studies can run
+    across sites.
+  website: https://ohdsi-europe.org/national-nodes/ireland
+
+- id: moalmanac-ie
+  name: Molecular Oncology Almanac Ireland
+  kind: tool
+  summary: >-
+    A knowledge base and tools for interpreting cancer gene variants against
+    regulatory approvals, including those relevant in Ireland and Europe.
+  ncdn: >-
+    An example of an open tool for precision oncology that an NCDN could
+    help others reuse.
+  website: https://ie.moalmanac.org/

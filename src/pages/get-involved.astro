@@ -1,0 +1,110 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Icon from "../components/Icon.astro";
+import { getFunctions } from "../lib/data";
+import { site, mailto } from "../lib/site";
+import { url } from "../lib/url";
+
+const fns = getFunctions();
+
+const ways = [
+  { icon: "mail", title: "Join the conversation", text: "Email us to be added to the NCDN Ireland contact list. We will share meetings, news and calls for input.", cta: "Email us", href: mailto("NCDN Ireland: please add me") },
+  { icon: "catalogue", title: "Tell us about your data", text: "Hold or use cancer data? Tell us what it is and what would help. Only a description: no data changes hands.", cta: "Describe a dataset", href: mailto("NCDN Ireland: a cancer dataset") },
+  { icon: "code", title: "Share a tool or resource", text: "Built a pipeline, standard mapping, training course or tool others could reuse? Suggest it for the Resources page.", cta: "Suggest on GitHub", href: `${site.repo}/issues/new/choose` },
+  { icon: "calendar", title: "Come to an event", text: "We will list meetings, webinars and training as they are confirmed.", cta: "See events", href: url("news#events") },
+];
+
+const who = [
+  "Clinicians, nurses and cancer centre staff",
+  "Registry and hospital data teams",
+  "Biobanks and pathology, imaging and genomics labs",
+  "Bioinformaticians, statisticians and software developers",
+  "Data stewards and research data managers",
+  "Patients, survivors, carers and patient organisations",
+  "Policymakers and health service planners",
+  "Members of ELIXIR Ireland working on human or health data",
+];
+---
+<Base title="Get involved" description="How the cancer data community in Ireland can shape and contribute to a National Cancer Data Node.">
+  <PageHero
+    eyebrow="Get involved"
+    title="Help shape Ireland's cancer data node"
+    lead="We are starting with the cancer data community in and around ELIXIR Ireland: people who understand the data, the tools and the needs. Tell us what you need from a national node, and what you could bring to it."
+  />
+
+  <section class="section paper">
+    <div class="container">
+      <ul class="grid grid-4 ways" role="list">
+        {ways.map((w, i) => (
+          <li class="card" data-reveal style={`--d:${i * 90}ms`}>
+            <span class="icon-disc"><Icon name={w.icon} /></span>
+            <h2 class="h3">{w.title}</h2>
+            <p class="muted">{w.text}</p>
+            <a class="go" href={w.href}>{w.cta} <Icon name="arrow" /></a>
+          </li>
+        ))}
+      </ul>
+      <p class="small muted form-note">A short sign-up form is coming. Until then, email <a href={mailto()}>{site.contact.email}</a> with "NCDN Ireland" in the subject.</p>
+    </div>
+  </section>
+
+  <section class="section paper-2">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">What a node needs</p>
+        <h2 class="h2">Five functions, five ways to help</h2>
+        <p class="muted">Each of the functions proposed for National Cancer Data Nodes needs people in Ireland behind it.</p>
+      </div>
+      <ol class="needs" role="list">
+        {fns.map((f, i) => (
+          <li data-reveal style={`--d:${i * 70}ms`}>
+            <span class="n" aria-hidden="true">0{i + 1}</span>
+            <div>
+              <h3>{f.short}</h3>
+              <p class="muted">{f.ask}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p class="more" data-reveal><a href={url("about#functions")}>Read the five functions in full <Icon name="arrow" /></a></p>
+    </div>
+  </section>
+
+  <section class="section night aurora">
+    <div class="container split">
+      <div class="stack" data-reveal>
+        <p class="eyebrow">Who we want to hear from</p>
+        <h2 class="h2">If your work touches cancer data, you belong here</h2>
+        <p class="lead">From the clinic to the command line. You do not need to be a data expert, and you do not need to be in an ELIXIR Ireland member institution.</p>
+        <a class="btn btn-primary" href={mailto("NCDN Ireland: please add me")}>Get in touch <Icon name="mail" /></a>
+      </div>
+      <ul class="who" role="list" data-reveal style="--d:150ms">
+        {who.map((w) => <li><span class="tick" aria-hidden="true"></span>{w}</li>)}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ways .card { display: flex; flex-direction: column; }
+  .ways h2 { margin-top: 1rem; }
+  .go { margin-top: auto !important; padding-top: 0.8rem; display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; }
+  .go :global(svg) { width: 1.05em; height: 1.05em; transition: transform 0.2s; }
+  .go:hover :global(svg) { transform: translateX(3px); }
+  .form-note { margin-top: 1.8rem; }
+
+  .needs { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); list-style: none; padding: 0; }
+  .needs li { display: flex; gap: 1rem; align-items: flex-start; padding: 1.3rem; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); }
+  .n { flex: none; font-weight: 700; font-size: 1.5rem; line-height: 1; background: linear-gradient(135deg, var(--orange), var(--lilac-ink)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .needs h3 { font-size: var(--step-1); margin-bottom: 0.3rem; }
+  .more { margin-top: 2rem; }
+  .more a { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; }
+  .more :global(svg) { width: 1.1em; height: 1.1em; }
+
+  .stack > * + * { margin-top: 1.1rem; }
+  .stack .btn { margin-top: 1.6rem; }
+  .who { display: grid; gap: 0.8rem; }
+  .who li { display: flex; gap: 0.8rem; align-items: center; padding: 0.85rem 1.1rem; border-radius: 12px; background: rgb(255 255 255 / 0.05); border: 1px solid var(--night-line); }
+  .tick { flex: none; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--orange-300); box-shadow: 0 0 12px var(--orange); }
+</style>

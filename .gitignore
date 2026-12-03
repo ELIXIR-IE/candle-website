@@ -1,0 +1,19 @@
+# Source material: never commit (unpublished drafts and slide decks)
+*.pptx
+*.ppt
+*.docx
+*.pdf
+
+# Build output and dependencies
+node_modules/
+dist/
+.astro/
+
+# Local
+.DS_Store
+.env
+.env.*
+*.log
+
+# Claude Code local settings (skills in .claude/skills/ ARE committed)
+.claude/settings.local.json

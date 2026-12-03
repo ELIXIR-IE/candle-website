@@ -11,6 +11,9 @@ const layers = [
   { icon: "hospital", title: "Data holders and users", text: "Registries, hospitals, biobanks and research groups who collect cancer data, and the researchers, clinicians and policymakers who need it." },
 ];
 
+// One palette colour per option, in order A to D.
+const tones = ["t-orange", "t-lilac", "t-green", "t-blue"];
+
 const options = [
   { title: "Stand-alone body", text: "Works outside the EHDS data flows. This is the most flexible option, separate from the shared EU legal and technical infrastructure." },
   { title: "Health data intermediation entity", text: "Prepares, curates and securely transfers data for data holders once the health data access body has issued a permit." },
@@ -75,7 +78,7 @@ const options = [
       </div>
       <ul class="opts" role="list">
         {options.map((o, i) => (
-          <li class="card" data-reveal style={`--d:${i * 90}ms`}>
+          <li class:list={["card opt", tones[i]]} data-reveal style={`--d:${i * 90}ms`}>
             <div class="card-head">
               <span class="opt-num" aria-hidden="true">{String.fromCharCode(65 + i)}</span>
               <h3><span class="visually-hidden">Option {String.fromCharCode(65 + i)}: </span>{o.title}</h3>
@@ -111,7 +114,15 @@ const options = [
 
   /* Two by two, so each title has room beside its letter. */
   .opts { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); list-style: none; padding: 0; }
-  .opt-num { flex: none; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; font-weight: 700; color: var(--navy-950); background: linear-gradient(135deg, var(--orange-300), var(--lilac-200)); }
+  /* Each option has its own palette colour (--c) on the letter, a top bar
+     and the border, so the four read as different at a glance. */
+  .opt { overflow: hidden; border-color: color-mix(in srgb, var(--c) 40%, transparent); }
+  .opt::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--c); }
+  .opt.t-orange { --c: var(--orange-300); }
+  .opt.t-lilac { --c: var(--lilac-200); }
+  .opt.t-green { --c: var(--green-300); }
+  .opt.t-blue { --c: #a9b0ff; }
+  .opt-num { flex: none; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; font-weight: 700; color: var(--navy-950); background: var(--c); }
   .night .card h3 { margin-top: 1rem; }
   .after { margin-top: 1.8rem; }
 

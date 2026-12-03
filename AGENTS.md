@@ -198,10 +198,29 @@ container left root-owned files. Remove them with a throwaway container:
 GitHub Pages actions. Pages source must be set to "GitHub Actions".
 `.github/workflows/check.yml` builds and type-checks every pull request.
 
-Moving to a custom domain: add `public/CNAME` containing the domain, set the
-custom domain under Settings, Pages, and update the URL in `README.md`,
-`CITATION.cff` and this file. `SITE_URL` and `BASE_PATH` come from
-`actions/configure-pages`, so no code change is needed.
+Custom domain: the planned address is `ncdn.elixir-ireland.ie`, a CNAME
+record to `elixir-ie.github.io` in ELIXIR Ireland's DNS (Blacknight). Set the
+domain under Settings, Pages (or `gh api -X PUT repos/ELIXIR-IE/candle-website/pages -f cname=...`),
+re-run the deploy workflow so links are rebuilt for the new address, then
+enforce HTTPS once the certificate is issued. No `public/CNAME` file is
+needed: GitHub ignores it for Actions deployments. `SITE_URL` and
+`BASE_PATH` come from `actions/configure-pages`, so no code change is
+needed. Update the URL in `README.md`, `CITATION.cff`, this file and
+`public/img/news/site-launch.svg`.
+
+### Search engines
+
+- Each page sets its own `title` and `description` on `<Base>`; keep them
+  unique and specific. Pass `noindex` for pages that should stay out of
+  search results (the 404 page does).
+- `src/pages/robots.txt.ts` writes `robots.txt` with the live sitemap URL;
+  `@astrojs/sitemap` builds the sitemap (404 page excluded in
+  `astro.config.mjs`).
+- The home page carries schema.org JSON-LD (the site, published by ELIXIR
+  Ireland), in `Base.astro`. Add only facts that are already on the site.
+- Icons: `favicon.svg` is the source. `favicon.ico` (16/32/48),
+  `favicon-96x96.png`, `icon-192.png` and `icon-512.png` are rendered from
+  it; re-render them if the logo changes. `site.webmanifest` lists them.
 
 ## Guardrails
 

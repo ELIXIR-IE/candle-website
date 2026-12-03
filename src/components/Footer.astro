@@ -59,7 +59,8 @@ const year = new Date().getFullYear();
   .site-footer { padding-block: clamp(2.2rem, 1.6rem + 2vw, 3.2rem) 1.6rem; border-top: 1px solid var(--night-line); }
   .top { display: grid; gap: 2rem; grid-template-columns: 1fr; }
   @media (min-width: 720px) { .top { grid-template-columns: 1fr 1fr; } .about { grid-column: 1 / -1; } }
-  @media (min-width: 1100px) { .top { grid-template-columns: 1.5fr auto 1fr; gap: 3.5rem; } .about { grid-column: auto; } .partners { justify-self: end; } }
+  /* Wide: the three blocks spread across the row with equal gaps between them. */
+  @media (min-width: 1100px) { .top { display: flex; justify-content: space-between; gap: 3rem; } .about { flex: 0 1 30rem; } }
   .about > * + * { margin-top: 0.75rem; }
   .about p { max-width: 34rem; }
   .brand { display: inline-flex; align-items: center; gap: 0.75rem; color: var(--night-text) !important; text-decoration: none; line-height: 1.25; }

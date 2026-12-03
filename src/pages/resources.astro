@@ -22,7 +22,6 @@ const kindMeta: Record<ResourceKind, { icon: string; text: string }> = {
 const all = getResources();
 const groups = RESOURCE_KINDS.map((k) => ({ kind: k, label: resourceKindLabel[k], items: all.filter((r) => r.kind === k), ...kindMeta[k] })).filter((g) => g.items.length);
 const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
-const count = (n: number) => `${n} ${n === 1 ? "resource" : "resources"}`;
 ---
 <Base title="Resources" description="Reports, standards, tools and training relevant to building a National Cancer Data Node in Ireland.">
   <PageHero
@@ -56,7 +55,7 @@ const count = (n: number) => `${n} ${n === 1 ? "resource" : "resources"}`;
           <header class="g-head">
             <span class="icon-disc"><Icon name={g.icon} /></span>
             <div>
-              <h2 id={`${g.kind}-h`}>{g.label} <span class="chip">{count(g.items.length)}</span></h2>
+              <h2 id={`${g.kind}-h`}>{g.label}</h2>
               <p>{g.text}</p>
             </div>
           </header>
@@ -184,7 +183,6 @@ const count = (n: number) => `${n} ${n === 1 ? "resource" : "resources"}`;
   .group + .group { border-top: 1px solid var(--line); }
   .g-head { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.3rem; }
   .g-head h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.7rem; font-size: var(--step-2); line-height: 1.2; }
-  .g-head h2 .chip { font-size: 0.8rem; }
   .g-head p { margin-top: 0.3rem; color: var(--ink-2); }
 
   .rows { list-style: none; padding: 0; margin: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }

@@ -1,14 +1,19 @@
 ---
-// Dark banner at the top of every inner page.
-interface Props { title: string; lead?: string }
-const { title, lead } = Astro.props;
+// Dark banner at the top of every inner page. The constellation drifts a
+// little against the pointer and the nearest point brightens (script below).
+// `lost` (the 404 page) adds one unlinked light; hovering or focusing a
+// button in the banner draws its link to the rest.
+interface Props { title: string; lead?: string; lost?: boolean }
+const { title, lead, lost = false } = Astro.props;
 ---
-<section class="page-hero night aurora">
+<section class:list={["page-hero night aurora", { lost }]}>
   <svg class="mesh" viewBox="0 0 600 300" aria-hidden="true" preserveAspectRatio="xMaxYMid slice">
     <g stroke="#af7db9" stroke-opacity="0.25" fill="none">
       <path d="M380 60L470 120L560 70M470 120L450 210L540 250M450 210L360 180L380 60M360 180L300 260" />
     </g>
-    <g fill="#ffb057">
+    {lost && <path class="lost-link" d="M226 128Q300 70 380 60" pathLength="1" fill="none" stroke="#ffb057" stroke-width="1.4" stroke-linecap="round" />}
+    {lost && <circle class="lost-light" cx="226" cy="128" r="4" fill="#fff2df" stroke="#e57e01" stroke-width="1.5" />}
+    <g class="pts" fill="#ffb057">
       <circle cx="380" cy="60" r="3" /><circle cx="470" cy="120" r="4" /><circle cx="560" cy="70" r="2.5" />
       <circle cx="450" cy="210" r="3.5" /><circle cx="540" cy="250" r="2.5" /><circle cx="360" cy="180" r="2.5" /><circle cx="300" cy="260" r="2" />
     </g>
@@ -28,4 +33,41 @@ const { title, lead } = Astro.props;
   .inner .lead { max-width: 44rem; }
   .mesh { position: absolute; inset: 0 0 0 auto; width: min(60%, 720px); height: 100%; opacity: 0.75; pointer-events: none; }
   @media (max-width: 700px) { .mesh { opacity: 0.3; } }
+
+  .mesh { translate: calc(var(--mx, 0) * -16px) calc(var(--my, 0) * -10px); transition: translate 0.9s var(--ease); }
+  .pts circle { transform-box: fill-box; transform-origin: center; transition: transform 0.5s var(--ease), fill 0.5s var(--ease); }
+  .pts :global(circle.near) { transform: scale(1.9); fill: #fff2df; }
+
+  .lost-link { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.9s var(--ease); }
+  .lost-light { transform-box: fill-box; transform-origin: center; animation: dl-lone 2.8s ease-in-out infinite; }
+  .lost:has(:global(.btn:hover), :global(.btn:focus-visible)) .lost-link { stroke-dashoffset: 0; }
+  .lost:has(:global(.btn:hover), :global(.btn:focus-visible)) .lost-light { animation: none; }
+  @keyframes dl-lone { 0%, 100% { opacity: 0.45; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1.15); } }
+  @media (prefers-reduced-motion: reduce) { .lost-light { animation: none; } }
 </style>
+
+<script>
+  import { prefersStill, finePointer } from "../lib/motion";
+
+  const hero = document.querySelector<HTMLElement>(".page-hero");
+  const mesh = hero?.querySelector<SVGSVGElement>(".mesh");
+  if (hero && mesh && !prefersStill() && finePointer()) {
+    const pts = [...mesh.querySelectorAll<SVGCircleElement>(".pts circle")];
+    let x = 0, y = 0, queued = false, near: SVGCircleElement | null = null;
+    const paint = () => {
+      queued = false;
+      const r = hero.getBoundingClientRect();
+      mesh.style.setProperty("--mx", ((x - r.left) / r.width - 0.5).toFixed(3));
+      mesh.style.setProperty("--my", ((y - r.top) / r.height - 0.5).toFixed(3));
+      let best: SVGCircleElement | null = null, bd = 90;
+      for (const c of pts) {
+        const b = c.getBoundingClientRect();
+        const d = Math.hypot(b.left + b.width / 2 - x, b.top + b.height / 2 - y);
+        if (d < bd) { bd = d; best = c; }
+      }
+      if (best !== near) { near?.classList.remove("near"); best?.classList.add("near"); near = best; }
+    };
+    hero.addEventListener("pointermove", (e) => { x = e.clientX; y = e.clientY; if (!queued) { queued = true; requestAnimationFrame(paint); } }, { passive: true });
+    hero.addEventListener("pointerleave", () => { mesh.style.setProperty("--mx", "0"); mesh.style.setProperty("--my", "0"); near?.classList.remove("near"); near = null; }, { passive: true });
+  }
+</script>

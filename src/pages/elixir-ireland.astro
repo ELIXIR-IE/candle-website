@@ -12,7 +12,7 @@ import { site } from "../lib/site";
 const facts = [
   { value: "10", label: "Member institutes across Ireland" },
   { value: "UL", label: "University of Limerick, the lead institute" },
-  { value: "23", label: "ELIXIR Member States" },
+  { value: "24", label: "ELIXIR Member States" },
   { value: "250+", label: "Research organisations in ELIXIR" },
 ];
 
@@ -23,7 +23,7 @@ const brings = [
   { icon: "variables", title: "Health data standards", text: "Takes part in OHDSI, GA4GH and the Research Data Alliance, where shared models for health and genomic data are agreed." },
   { icon: "quality", title: "FAIR data management", text: "Guides researchers on data management plans and FAIR data, drawing on ELIXIR's RDMkit and the Research Software Quality Kit." },
   { icon: "people", title: "Training", text: "Runs workshops and courses in computational biology, with on-demand training listed on ELIXIR's TeSS portal." },
-  { icon: "globe", title: "European links", text: "Connects Irish researchers to the ELIXIR Hub and nodes in 23 member states, and works with EOSC Ireland on open science infrastructure." },
+  { icon: "globe", title: "European links", text: "Connects Irish researchers to the ELIXIR Hub and nodes in 24 Member States, and works with EOSC Ireland on open science infrastructure." },
 ];
 
 // Emails as published on elixir-ireland.ie/about.
@@ -102,7 +102,7 @@ const governance = [
           the favoured organisation for Ireland's National Cancer Data Node. These are the parts of
           ELIXIR Ireland's work a node would build on.
         </p>
-        <a class="src-link" href={site.statusSource}>Read the recommendations <Icon name="external" /></a>
+        <a class="arrow-link src-link" href={site.statusSource}>Read the recommendations <Icon name="external" /></a>
       </div>
       <ul class="brings" role="list">
         {brings.map((b, i) => (
@@ -176,6 +176,16 @@ const governance = [
       </ul>
     </div>
   </section>
+
+  <section class="section paper">
+    <div class="container closing" data-reveal>
+      <div>
+        <h2 class="h2">Work with us on Ireland's node</h2>
+        <p class="lead">Tell us what you need from a National Cancer Data Node and what you can contribute.</p>
+      </div>
+      <a class="btn btn-primary" href={url("get-involved")}>Get involved <Icon name="arrow" /></a>
+    </div>
+  </section>
 </Base>
 
 <style>
@@ -208,15 +218,15 @@ const governance = [
   .value { font-size: var(--step-3); font-weight: 700; line-height: 1; letter-spacing: -0.03em; color: var(--ei-navy); }
 
   /* What it brings */
-  .src-link { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; margin-top: 0.4rem; }
-  .src-link :global(svg) { width: 1em; height: 1em; }
+  .src-link { margin-top: 0.4rem; }
   .brings { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); list-style: none; padding: 0; }
   .ei-tile { flex: none; display: grid; place-items: center; width: 2.8rem; height: 2.8rem; border-radius: 12px; color: var(--ei-blue); background: var(--ei-mist); }
   .ei-tile :global(svg) { width: 1.4rem; height: 1.4rem; stroke-width: 1.8; }
 
   /* Team */
   .team { display: grid; gap: 1.4rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); list-style: none; padding: 0; }
-  @media (min-width: 1000px) { .team { grid-template-columns: repeat(4, 1fr); } }
+  /* Wide: four across, with the last row centred. */
+  @media (min-width: 1000px) { .team { display: flex; flex-wrap: wrap; justify-content: center; } .person { flex: 0 0 calc((100% - 3 * 1.4rem) / 4); } }
   .person { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 1.6rem 1.2rem 1.4rem; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); box-shadow: 0 12px 32px -24px rgb(2 52 82 / 0.35); }
   .person img {
     width: 7.5rem; height: 7.5rem; border-radius: 50%; object-fit: cover; margin: 0 auto 1rem; display: block;
@@ -224,14 +234,13 @@ const governance = [
   }
   .person h3 { font-size: 1.12rem; }
   .role { margin-top: 0.25rem; font-weight: 600; color: var(--ei-blue); line-height: 1.3; }
-  .org { margin-top: 0.25rem; color: var(--ink-2); }
   /* Email: a round icon button at the foot of each card. */
   .mail {
     margin-top: auto; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%;
     color: var(--ei-blue); background: var(--ei-mist); border: 1px solid var(--ei-line);
     transition: background 0.2s, color 0.2s, transform 0.2s;
   }
-  .org { margin-bottom: 1rem; }
+  .org { margin-top: 0.25rem; margin-bottom: 1rem; color: var(--ink-2); }
   .mail :global(svg) { width: 1.2rem; height: 1.2rem; }
   .mail:hover, .mail:focus-visible { background: var(--ei-blue); color: #fff; transform: translateY(-2px); }
 

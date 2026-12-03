@@ -79,10 +79,10 @@ const shown = page === 1 ? [...upcoming, ...past] : past;
   )}
 
   <section class="section night aurora">
-    <div class="container more" data-reveal>
+    <div class="container closing" data-reveal>
       <div>
         <h2 class="h2">List your event</h2>
-        <p class="lead">Running a cancer data meeting, workshop or webinar in Ireland? Send us the details and a link.</p>
+        <p class="lead">Send us the details and a link for a cancer data meeting, workshop or webinar in Ireland.</p>
       </div>
       <a class="btn btn-primary" href={mailto("NCDN Ireland: event")}>Email us <Icon name="mail" /></a>
     </div>
@@ -93,7 +93,4 @@ const shown = page === 1 ? [...upcoming, ...past] : past;
   .head { margin-bottom: 1.8rem; }
   .feed { display: grid; gap: 1.6rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); list-style: none; padding: 0; }
   .feed.solo { grid-template-columns: 1fr; }
-  .more { display: flex; flex-wrap: wrap; gap: 1.6rem 2rem; align-items: center; justify-content: space-between; }
-  .more > div > * + * { margin-top: 0.8rem; }
-  .more .lead { max-width: 36rem; }
 </style>

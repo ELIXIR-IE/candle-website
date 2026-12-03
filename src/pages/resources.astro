@@ -39,10 +39,10 @@ const count = (n: number) => `${n} ${n === 1 ? "resource" : "resources"}`;
           <span class="visually-hidden">Search resources</span>
           <input id="res-search" type="search" placeholder="Search resources" autocomplete="off" data-search />
         </label>
-        <ul class="filters" role="list" aria-label="Show">
-          <li><a href="#library-top" class="filter" data-filter="all" aria-pressed="true">All <b>{all.length}</b></a></li>
+        <ul class="filters" role="list" aria-label="Filter by kind">
+          <li><a href="#library-top" class="filter" data-filter="all" aria-current="true">All <b>{all.length}</b></a></li>
           {groups.map((g) => (
-            <li><a href={`#${g.kind}`} class="filter" data-filter={g.kind} aria-pressed="false"><Icon name={g.icon} />{g.label} <b>{g.items.length}</b></a></li>
+            <li><a href={`#${g.kind}`} class="filter" data-filter={g.kind}><Icon name={g.icon} />{g.label} <b>{g.items.length}</b></a></li>
           ))}
         </ul>
         <p class="visually-hidden" role="status" data-status></p>
@@ -126,7 +126,7 @@ const count = (n: number) => `${n} ${n === 1 ? "resource" : "resources"}`;
         band++;
       }
     }
-    filters.forEach((f) => f.setAttribute("aria-pressed", String(f.dataset.filter === kind)));
+    filters.forEach((f) => { if (f.dataset.filter === kind) f.setAttribute("aria-current", "true"); else f.removeAttribute("aria-current"); });
     if (empty) empty.hidden = shown > 0;
     if (status) status.textContent = `Showing ${shown} ${shown === 1 ? "resource" : "resources"}`;
   }
@@ -136,7 +136,7 @@ const count = (n: number) => `${n} ${n === 1 ? "resource" : "resources"}`;
     history.replaceState(null, "", kind === "all" ? location.pathname : `#${kind}`);
     apply();
     const top = document.getElementById("library-top");
-    if (top && top.getBoundingClientRect().top < 0) top.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (top && top.getBoundingClientRect().top < 0) top.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
   }
 
   filters.forEach((f) => f.addEventListener("click", (e) => { e.preventDefault(); choose(f.dataset.filter ?? "all"); }));
@@ -162,7 +162,7 @@ const count = (n: number) => `${n} ${n === 1 ? "resource" : "resources"}`;
   .bar .search { order: 2; flex: 1 1 13rem; }
   .search { display: none; align-items: center; gap: 0.6rem; padding: 0 0.9rem; border-radius: 12px; background: var(--paper); border: 1px solid var(--line); min-width: 0; }
   :global(.js) .search { display: flex; }
-  .search:focus-within { border-color: var(--navy); box-shadow: 0 0 0 3px rgb(0 6 116 / 0.12); }
+  .search:focus-within { border-color: var(--navy); box-shadow: 0 0 0 3px rgb(0 6 116 / 0.35); }
   .search :global(svg) { width: 1.1rem; height: 1.1rem; color: var(--ink-2); flex: none; }
   .search input { flex: 1; width: 100%; min-width: 0; border: 0; background: transparent; padding: 0.65rem 0; font: inherit; color: var(--ink); outline: none; }
 
@@ -176,8 +176,8 @@ const count = (n: number) => `${n} ${n === 1 ? "resource" : "resources"}`;
   .filter :global(svg) { width: 1.05rem; height: 1.05rem; color: var(--lilac-ink); }
   .filter b { font-weight: 600; color: var(--ink-2); font-size: 0.85rem; }
   .filter:hover { border-color: var(--navy); }
-  .filter[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
-  .filter[aria-pressed="true"] :global(svg), .filter[aria-pressed="true"] b { color: #fff; }
+  .filter[aria-current="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .filter[aria-current="true"] :global(svg), .filter[aria-current="true"] b { color: #fff; }
 
   /* Groups: each kind is a band, with its own heading and list. */
   .group { padding-block: clamp(2.4rem, 1.8rem + 2.4vw, 3.6rem); scroll-margin-top: 9rem; }

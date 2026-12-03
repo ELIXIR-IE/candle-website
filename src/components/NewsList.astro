@@ -46,7 +46,7 @@ const href = (n: number) => (n === 1 ? url("news") : url(`news/page/${n}`)) + "#
   </section>
 
   <section class="section paper-2">
-    <div class="container more" data-reveal>
+    <div class="container closing" data-reveal>
       <div>
         <h2 class="h2">Share your news</h2>
         <p class="lead">Send us cancer data news from Ireland: reports, results, funding calls or new resources.</p>
@@ -63,7 +63,4 @@ const href = (n: number) => (n === 1 ? url("news") : url(`news/page/${n}`)) + "#
 <style>
   .lead-item { margin-bottom: 1.6rem; }
   .feed { display: grid; gap: 1.6rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); list-style: none; padding: 0; }
-  .more { display: flex; flex-wrap: wrap; gap: 1.6rem 2rem; align-items: center; justify-content: space-between; }
-  .more > div > * + * { margin-top: 0.8rem; }
-  .more .lead { max-width: 36rem; }
 </style>

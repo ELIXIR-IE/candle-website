@@ -10,7 +10,7 @@ export const site = {
 
   // Ireland's standing, from the European Commission's eCancer Working Group
   // recommendations (2026, section 2.3.3: "Specific organisations are
-  // favoured in some countries ... Ireland: ELIXIR-IE node"). Shown by
+  // favoured in some countries ... Ireland: ELIXIR-IE node"). Shown
   // in the footer. Keep the report's word, "favoured".
   status:
     "The European Commission's eCancer Working Group lists the ELIXIR-IE node as the favoured organisation for Ireland's National Cancer Data Node.",

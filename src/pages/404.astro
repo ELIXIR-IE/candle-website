@@ -2,12 +2,21 @@
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
 import Icon from "../components/Icon.astro";
+import { nav } from "../lib/site";
 import { url } from "../lib/url";
 ---
-<Base title="Page not found">
-  <PageHero title="Page not found" lead="The page may have moved, or the address may be mistyped.">
+<Base title="Page not found" description="This page is not on the NCDN Ireland website. Links to the home page and the main sections.">
+  <PageHero lost title="Page not found" lead="The page may have moved, or the address may be mistyped.">
     <div class="btn-row">
       <a class="btn btn-primary" href={url("")}>Go to the home page <Icon name="arrow" /></a>
     </div>
+    <ul class="sections" role="list">
+      {nav.map((n) => <li><a href={url(n.slug)}>{n.label}</a></li>)}
+    </ul>
   </PageHero>
 </Base>
+
+<style>
+  .sections { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; margin-top: 1.8rem; }
+  .sections a { font-weight: 500; }
+</style>

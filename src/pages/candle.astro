@@ -92,7 +92,7 @@ const synergy = [
           <li><a href="https://doi.org/10.5281/zenodo.18347510"><Icon name="doc" /> CANDLE in Ireland (Zenodo)</a></li>
           <li><a href="https://zenodo.org/records/20539720"><Icon name="doc" /> NCDN development poster (Zenodo)</a></li>
           <li><a href="https://www.ehealth4cancer.ie/"><Icon name="external" /> All-Island eHealth Hub for Cancer</a></li>
-          <li><a href="https://elixir-ireland.ie/"><Icon name="external" /> ELIXIR Ireland</a></li>
+          <li><a href={url("elixir-ireland")}><Icon name="arrow" /> ELIXIR Ireland</a></li>
         </ul>
       </div>
     </div>
@@ -102,6 +102,7 @@ const synergy = [
     <div class="container">
       <div class="section-head" data-reveal>
         <h2 class="h2">Synergy projects</h2>
+        <p class="lead">The EU projects that CANDLE works alongside.</p>
       </div>
       <ul class="grid grid-3" role="list">
         {synergy.map((s, i) => (
@@ -114,6 +115,16 @@ const synergy = [
           </li>
         ))}
       </ul>
+    </div>
+  </section>
+
+  <section class="section paper">
+    <div class="container closing" data-reveal>
+      <div>
+        <h2 class="h2">Take part from Ireland</h2>
+        <p class="lead">Join the NCDN Ireland contact list for meetings, news and calls for input.</p>
+      </div>
+      <a class="btn btn-primary" href={url("get-involved")}>Get involved <Icon name="arrow" /></a>
     </div>
   </section>
 </Base>
@@ -137,7 +148,8 @@ const synergy = [
   .candle-hero .btn-row { margin-top: 1.8rem; }
   .candle-hero .btn-ghost { border-color: rgb(220 192 227 / 0.5); color: #fff !important; }
   .hero-art { justify-self: center; width: min(100%, 22rem); }
-  @media (max-width: 899.98px) { .hero-art { width: 12rem; order: -1; justify-self: end; margin-bottom: -2rem; opacity: 0.9; } }
+  /* Phones: the ribbon sits behind the top corner, so the title leads. */
+  @media (max-width: 899.98px) { .hero-art { position: absolute; top: 1rem; right: -1.5rem; width: 9rem; opacity: 0.4; z-index: -1; pointer-events: none; } }
 
   /* Lilac band under the hero, as on candle-project.eu. Navy text passes AA. */
   .lilac-band { background: var(--lilac); color: var(--navy-950); }

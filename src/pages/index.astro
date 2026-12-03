@@ -4,6 +4,7 @@ import IrelandMap from "../components/IrelandMap.astro";
 import StatusNote from "../components/StatusNote.astro";
 import Functions from "../components/Functions.astro";
 import Icon from "../components/Icon.astro";
+import EcoLogo from "../components/EcoLogo.astro";
 import { getEcosystem, getNews, ecosystemKindLabel, formatDate } from "../lib/data";
 import { url } from "../lib/url";
 
@@ -29,7 +30,6 @@ const audiences = [
   <section class="hero night aurora">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">National Cancer Data Node · Ireland</p>
         <h1 class="display">
           Connecting Ireland's <span class="glow-text">cancer data</span>, for patients, research and Europe.
         </h1>
@@ -71,7 +71,6 @@ const audiences = [
   <section class="section paper-2">
     <div class="container">
       <div class="section-head" data-reveal>
-        <p class="eyebrow">The idea</p>
         <h2 class="h2">One trusted node per country, linked across Europe</h2>
         <p class="lead">
           A National Cancer Data Node helps the people who hold cancer data improve it, describe it
@@ -89,7 +88,6 @@ const audiences = [
   <section class="section night aurora">
     <div class="container split split--wide-left">
       <div class="stack" data-reveal>
-        <p class="eyebrow">Why ELIXIR Ireland</p>
         <h2 class="h2">Named in Europe's recommendations</h2>
         <p class="lead">
           The European Commission's eCancer Working Group recommendations (February 2026) list a
@@ -120,7 +118,6 @@ const audiences = [
   <section class="section paper">
     <div class="container">
       <div class="section-head" data-reveal>
-        <p class="eyebrow">Building on what is here</p>
         <h2 class="h2">Ireland already has strong foundations</h2>
         <p class="lead">
           A population-wide cancer registry, designated cancer centres, all-island research hubs and
@@ -131,9 +128,9 @@ const audiences = [
         {ecosystem.map((e, i) => (
           <li data-reveal style={`--d:${(i % 4) * 80}ms`}>
             <a class="card" href={url(`ireland#${e.id}`)}>
-              <span class="chip">{ecosystemKindLabel[e.kind]}</span>
+              <EcoLogo entry={e} size="sm" />
               <h3>{e.short ?? e.name}</h3>
-              {e.short && <p class="small muted">{e.name}</p>}
+              <p class="small muted">{e.short ? e.name : ecosystemKindLabel[e.kind]}</p>
             </a>
           </li>
         ))}
@@ -146,7 +143,6 @@ const audiences = [
   <section class="section night aurora cta">
     <div class="container">
       <div class="section-head section-head--center" data-reveal>
-        <p class="eyebrow">Get involved</p>
         <h2 class="h2">A node is only as good as its community</h2>
         <p class="lead">
           We are starting with the cancer data community in and around ELIXIR Ireland. If your work
@@ -173,7 +169,6 @@ const audiences = [
     <div class="container">
       <div class="latest-head" data-reveal>
         <div>
-          <p class="eyebrow">Latest</p>
           <h2 class="h2">News</h2>
         </div>
         <a href={url("news")}>All news and events <Icon name="arrow" /></a>
@@ -252,7 +247,7 @@ const audiences = [
   /* Landscape */
   .eco { grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr)); }
   .eco a { height: 100%; }
-  .eco h3 { margin-top: 0.9rem; }
+  .eco h3 { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
   .note { margin-top: 1.6rem; }
 
   /* CTA */

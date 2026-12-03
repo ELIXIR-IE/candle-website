@@ -15,9 +15,9 @@ Human-readable summary: https://creativecommons.org/licenses/by/4.0/
 **Not covered by this licence:**
 
 - Third-party logos in `public/img/logos/`: the CANDLE logos and the
-  "Funded by the European Union" emblem (from candle-project.eu) and the
-  ELIXIR mark belong to their owners and are used to show funding and
-  affiliation.
+  "Funded by the European Union" emblem (from candle-project.eu), the
+  ELIXIR mark, and the organisation logos in `public/img/logos/eco/` belong
+  to their owners and are used to identify them.
 - The Outfit typeface, installed from npm (Fontsource) under the SIL Open
   Font Licence 1.1.
 - The Ireland outline in `src/data/ireland-outline.json` is derived from

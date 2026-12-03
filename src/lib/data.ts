@@ -61,6 +61,14 @@ function uniqueIds<T extends { id: string }>(items: T[], file: string): T[] {
   return items;
 }
 
+function logoFile(e: Dict, file: string, i: number): string | null {
+  // A file name in public/img/logos/eco/. The post-build link check fails if
+  // the file is missing.
+  const v = opt(e, "logo");
+  if (v && !/^[a-z0-9-]+\.(svg|png|jpg|webp)$/.test(v)) throw new Error(`src/data/${file}, entry ${i + 1}: "logo" must be a file name like ncri.svg in public/img/logos/eco/`);
+  return v;
+}
+
 /* ── Ecosystem: organisations and initiatives in Ireland ─────────────── */
 
 export const ECOSYSTEM_KINDS = ["registry", "programme", "research", "infrastructure", "community", "standards", "tool"] as const;
@@ -83,6 +91,7 @@ export interface EcosystemEntry {
   summary: string;
   ncdn: string | null;
   website: string | null;
+  logo: string | null;
   allIsland: boolean;
 }
 
@@ -97,6 +106,7 @@ export function getEcosystem(): EcosystemEntry[] {
       summary: req(e, "summary", f, i),
       ncdn: opt(e, "ncdn"),
       website: link(e, "website", f, i),
+      logo: logoFile(e, f, i),
       allIsland: e.all_island === true,
     })),
     f,

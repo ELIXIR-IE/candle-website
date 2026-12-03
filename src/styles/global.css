@@ -139,13 +139,6 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* ── Type helpers ─────────────────────────────────────────────────────── */
 
-.eyebrow {
-  display: inline-flex; align-items: center; gap: 0.55rem;
-  font-size: var(--step--1); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
-  color: var(--accent);
-}
-.eyebrow::before { content: ""; width: 1.6rem; height: 2px; border-radius: 2px; background: currentColor; opacity: 0.8; }
-
 .display { font-size: var(--step-4); font-weight: 600; letter-spacing: -0.035em; line-height: 1.02; }
 .h2 { font-size: var(--step-3); }
 .h3 { font-size: var(--step-1); }
@@ -168,7 +161,6 @@ a:hover { text-decoration-thickness: 2px; }
 .section-head { max-width: 46rem; margin-bottom: clamp(2rem, 1.4rem + 2vw, 3.5rem); }
 .section-head > * + * { margin-top: 0.9rem; }
 .section-head--center { margin-inline: auto; text-align: center; }
-.section-head--center .eyebrow { justify-content: center; }
 
 /* ── Buttons ──────────────────────────────────────────────────────────── */
 

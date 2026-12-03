@@ -15,7 +15,7 @@ const upcoming = events.filter((e) => (e.endDate ?? e.date) >= today);
 const past = events.filter((e) => (e.endDate ?? e.date) < today).reverse();
 ---
 <Base title="News and events" description="News and events from NCDN Ireland and the work towards a National Cancer Data Node for Ireland.">
-  <PageHero eyebrow="News & events" title="What is happening" lead="Updates on Ireland's work towards a National Cancer Data Node, and meetings you can join." />
+  <PageHero title="What is happening" lead="Updates on Ireland's work towards a National Cancer Data Node, and meetings you can join." />
 
   <section class="section paper" id="events" aria-labelledby="events-h">
     <div class="container">

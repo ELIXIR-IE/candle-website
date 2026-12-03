@@ -82,21 +82,27 @@ scripts/              check-links.mjs (runs after every build), outline generato
   production builds.
 - **Styling:** reuse the tokens and classes in `global.css` (`.section`,
   `.night`, `.paper`, `.paper-2`, `.card`, `.btn-primary`, `.btn-ghost`,
-  `.chip`, `.eyebrow`, `.grid-*`, `data-reveal`). Page-specific CSS goes in
+  `.chip`, `.grid-*`, `data-reveal`). Page-specific CSS goes in
   that page's `<style>` block. Styles on an element rendered by a child
   component (for example an `<Icon>`) need `:global(...)`.
 - **Colour and contrast:** CANDLE palette (navy `#000674`, lilac `#AF7DB9`,
   orange `#E57E01`, green `#87BA7F`), typeface Outfit (self-hosted via
   Fontsource). On light ("paper") sections never use `--orange` or `--lilac`
   for text: use `--orange-ink` / `--lilac-ink`, which pass WCAG AA.
+- **No eyebrow labels.** Do not put small uppercase kicker text ("— LATEST",
+  "THE IDEA") above headings. It was removed on purpose as a generic
+  template motif. Let the heading do the work.
 - **Motion:** every animation must stop under `prefers-reduced-motion`.
   Content revealed on scroll must stay visible without JavaScript (the
   `.js` class gates it).
 - **No tracking.** No analytics, cookies, external fonts or third-party
   embeds. The footer says so; keep it true.
 - **Logos:** `public/img/logos/` holds the CANDLE and EU logos (from
-  candle-project.eu) and the ELIXIR mark. Third-party logos are not covered
-  by the repo licence. Do not recolour or redraw them.
+  candle-project.eu) and the ELIXIR mark; `public/img/logos/eco/` holds the
+  logos of organisations on the Ireland page, each taken from that
+  organisation's own website (NCCP uses the HSE logo). Third-party logos are
+  not covered by the repo licence. Do not recolour or redraw them. A logo on
+  the Ireland page does not mean endorsement; the page says so.
 
 ## Recurring tasks: use the skills
 

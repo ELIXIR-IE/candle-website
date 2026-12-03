@@ -3,16 +3,11 @@ import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
 import Icon from "../components/Icon.astro";
 import EcoLogo from "../components/EcoLogo.astro";
-import SectionNav from "../components/SectionNav.astro";
 import { getEcosystem, ecosystemKindLabel } from "../lib/data";
 import { url } from "../lib/url";
 import { mailto as mail } from "../lib/site";
 
 const entries = getEcosystem();
-const toc = [
-  { id: "strengths", label: "Ireland's strengths" },
-  { id: "landscape", label: "Who is working on cancer data", children: entries.map((e) => ({ id: e.id, label: e.short ?? e.name })) },
-];
 
 const strengths = [
   { title: "Population-wide registry", text: "The National Cancer Registry Ireland records cancers across the whole population, public and private care alike." },
@@ -27,7 +22,6 @@ const strengths = [
     lead="Ireland has a well-connected cancer data community, from the national cancer registry to all-island research hubs. These are the organisations a National Cancer Data Node would bring together."
   />
 
-  <SectionNav items={toc}>
   <section class="section paper" id="strengths">
     <div class="container">
       <h2 class="h2 strengths-title" data-reveal>Ireland's strengths</h2>
@@ -74,8 +68,6 @@ const strengths = [
     </div>
   </section>
 
-  </SectionNav>
-
   <section class="section night aurora">
     <div class="container cta-row" data-reveal>
       <div>
@@ -93,7 +85,7 @@ const strengths = [
   .strength h3 { margin-bottom: 0.5rem; }
   .strengths-title { margin-bottom: 2rem; }
 
-  .eco { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); list-style: none; padding: 0; }
+  .eco { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); list-style: none; padding: 0; }
   .eco-card { display: flex; flex-direction: column; }
   .eco-card:target { border-color: var(--orange); box-shadow: 0 0 0 4px rgb(229 126 1 / 0.18); }
   .logo-panel { margin: calc(-1 * clamp(1.3rem, 1rem + 1vw, 1.9rem)) calc(-1 * clamp(1.3rem, 1rem + 1vw, 1.9rem)) 0.4rem; padding: 1.1rem clamp(1.3rem, 1rem + 1vw, 1.9rem); border-bottom: 1px solid var(--line); border-radius: var(--radius) var(--radius) 0 0; background: #fff; }

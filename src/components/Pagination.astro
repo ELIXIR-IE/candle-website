@@ -1,0 +1,62 @@
+---
+// Numbered page links with previous and next, for the News and Past events
+// lists. Renders nothing when everything fits on one page.
+import Icon from "./Icon.astro";
+import { pageList } from "../lib/paginate";
+
+interface Props {
+  current: number;
+  total: number;
+  /** Link to page n. */
+  href: (n: number) => string;
+  label: string;
+}
+const { current, total, href, label } = Astro.props;
+---
+{total > 1 && (
+  <nav class="pager" aria-label={label}>
+    {current > 1 ? (
+      <a class="step" href={href(current - 1)} rel="prev"><Icon name="arrow" class="back" /> <span class="lbl">Previous</span></a>
+    ) : (
+      <span class="step off" aria-hidden="true"><Icon name="arrow" class="back" /> <span class="lbl">Previous</span></span>
+    )}
+    <ol role="list">
+      {pageList(current, total).map((n) =>
+        n === null ? (
+          <li class="gap" aria-hidden="true">…</li>
+        ) : n === current ? (
+          <li><a class="num here" href={href(n)} aria-current="page"><span class="visually-hidden">Page </span>{n}</a></li>
+        ) : (
+          <li><a class="num" href={href(n)}><span class="visually-hidden">Page </span>{n}</a></li>
+        ),
+      )}
+    </ol>
+    {current < total ? (
+      <a class="step" href={href(current + 1)} rel="next"><span class="lbl">Next</span> <Icon name="arrow" /></a>
+    ) : (
+      <span class="step off" aria-hidden="true"><span class="lbl">Next</span> <Icon name="arrow" /></span>
+    )}
+  </nav>
+)}
+
+<style>
+  .pager { margin-top: 2.6rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.7rem 1rem; }
+  ol { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; margin: 0; }
+  .num, .step, .gap { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; border-radius: 999px; font-weight: 600; }
+  .num { min-width: 2.75rem; padding-inline: 0.6rem; color: var(--ink); text-decoration: none; background: #fff; border: 1px solid var(--line); transition: border-color 0.2s, background 0.2s, color 0.2s; }
+  .num:hover { border-color: var(--navy); }
+  .num.here { color: #fff; background: var(--navy); border-color: var(--navy); }
+  .gap { min-width: 1.6rem; color: var(--ink-2); }
+  .step { gap: 0.45rem; padding-inline: 1.1rem; color: var(--navy); text-decoration: none; border: 1px solid var(--line); background: #fff; transition: border-color 0.2s; }
+  .step:hover { border-color: var(--navy); }
+  .step.off { color: var(--ink-2); opacity: 0.45; }
+  .step :global(svg) { width: 1.05rem; height: 1.05rem; }
+  .step :global(.back) { transform: scaleX(-1); }
+  /* On a phone, previous and next shrink to arrows; the words stay for screen readers. */
+  @media (max-width: 34rem) {
+    .pager { flex-wrap: nowrap; gap: 0.4rem; }
+    .step { min-width: 2.75rem; padding-inline: 0; }
+    .lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  }
+  @media (prefers-reduced-motion: reduce) { .num, .step { transition: none; } }
+</style>

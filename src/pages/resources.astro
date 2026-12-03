@@ -1,43 +1,110 @@
 ---
+// Resources: a filterable library. Without JavaScript, every resource shows
+// and the category links jump to their sections. With it, the categories
+// filter the list and a search box narrows it by text.
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
 import Icon from "../components/Icon.astro";
-import SectionNav from "../components/SectionNav.astro";
-import { getResources, RESOURCE_KINDS, resourceKindLabel } from "../lib/data";
+import { getResources, RESOURCE_KINDS, resourceKindLabel, type ResourceKind } from "../lib/data";
 import { site } from "../lib/site";
+import { url } from "../lib/url";
+
+// Colour, icon and a one-line description for each kind.
+const kindMeta: Record<ResourceKind, { icon: string; tone: string; text: string }> = {
+  policy: { icon: "doc", tone: "navy", text: "Reports and laws that set the direction for cancer data in Ireland and Europe." },
+  output: { icon: "node", tone: "lilac", text: "Overviews, posters and reports from CANDLE work in Ireland." },
+  standard: { icon: "variables", tone: "green", text: "Shared models and standards that let cancer data be described and combined." },
+  tool: { icon: "code", tone: "orange", text: "Software for working with cancer data." },
+  training: { icon: "people", tone: "teal", text: "Guides and courses on managing and sharing research data." },
+};
 
 const all = getResources();
-const groups = RESOURCE_KINDS.map((k) => ({ kind: k, label: resourceKindLabel[k], items: all.filter((r) => r.kind === k) })).filter((g) => g.items.length);
-const kindIcon: Record<string, string> = { policy: "doc", output: "node", standard: "variables", tool: "code", training: "people" };
-const toc = groups.map((g) => ({ id: g.kind, label: g.label, icon: kindIcon[g.kind] }));
+const featured = all.find((r) => r.id === "ecancer-recommendations");
+const groups = RESOURCE_KINDS.map((k) => ({ kind: k, label: resourceKindLabel[k], items: all.filter((r) => r.kind === k), ...kindMeta[k] })).filter((g) => g.items.length);
+const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
 ---
 <Base title="Resources" description="Reports, standards, tools and training relevant to building a National Cancer Data Node in Ireland.">
   <PageHero
     title="Resources"
-    lead="Key policy documents, CANDLE Ireland outputs, data standards and tools for anyone working on cancer data in Ireland."
-  />
+    lead="Policy documents, CANDLE Ireland outputs, data standards, tools and training for anyone working on cancer data in Ireland."
+  >
+    <ul class="hero-kinds" role="list">
+      {groups.map((g) => (
+        <li class={g.tone}><a href={`#${g.kind}`} data-jump={g.kind}><span class="dot"><Icon name={g.icon} /></span>{g.label}<b>{g.items.length}</b></a></li>
+      ))}
+    </ul>
+  </PageHero>
 
-  <SectionNav items={toc}>
-    {groups.map((g, gi) => (
-      <section class:list={["section section--tight", gi % 2 ? "paper-2" : "paper"]} id={g.kind} aria-labelledby={`${g.kind}-h`}>
-        <div class="container">
-          <h2 class="h2 group-title" id={`${g.kind}-h`} data-reveal>{g.label}</h2>
-          <ul class="res" role="list">
-            {g.items.map((r, i) => (
-              <li data-reveal style={`--d:${(i % 3) * 80}ms`}>
-                <a class="card res-card" href={r.url}>
-                  <span class="meta small">{r.source}{r.year && ` · ${r.year}`}</span>
-                  <h3>{r.title}</h3>
-                  <p class="muted">{r.summary}</p>
-                  <span class="open small">Open <Icon name="external" /></span>
-                </a>
-              </li>
+  {featured && (
+    <section class="feature-wrap paper">
+      <div class="container">
+        <a class="feature" href={featured.url} data-reveal>
+          <span class="f-media"><img src={url("img/news/ecancer-recommendations.svg")} alt="" width="1200" height="675" /></span>
+          <span class="f-text">
+            <span class="f-meta"><Icon name="doc" /> {featured.source} · {featured.year}</span>
+            <span class="f-title">{featured.title}</span>
+            <span class="f-sum">{featured.summary}</span>
+            <span class="f-go">Read the report <Icon name="external" /></span>
+          </span>
+        </a>
+      </div>
+    </section>
+  )}
+
+  <section class="library paper" aria-label="Resource library">
+    <div class="lib-grid">
+      <aside class="rail" aria-label="Filter resources">
+        <div class="rail-inner">
+          <label class="search" for="res-search">
+            <Icon name="catalogue" />
+            <span class="visually-hidden">Search resources</span>
+            <input id="res-search" type="search" placeholder="Search resources" autocomplete="off" data-search />
+          </label>
+          <ul class="filters" role="list">
+            <li><a href="#library-top" class="filter all" data-filter="all" aria-pressed="true"><span class="f-ico"><Icon name="spark" /></span><span>All resources</span><b>{all.length}</b></a></li>
+            {groups.map((g) => (
+              <li><a href={`#${g.kind}`} class:list={["filter", g.tone]} data-filter={g.kind} aria-pressed="false"><span class="f-ico"><Icon name={g.icon} /></span><span>{g.label}</span><b>{g.items.length}</b></a></li>
             ))}
           </ul>
+          <p class="status small" role="status" data-status></p>
         </div>
-      </section>
-    ))}
-  </SectionNav>
+      </aside>
+
+      <div class="lib-main" id="library-top">
+        {groups.map((g) => (
+          <section class:list={["group", g.tone]} id={g.kind} data-group={g.kind} aria-labelledby={`${g.kind}-h`}>
+            <header class="g-head" data-reveal>
+              <span class="g-ico"><Icon name={g.icon} /></span>
+              <div>
+                <h2 id={`${g.kind}-h`}>{g.label} <span class="g-count">{g.items.length}</span></h2>
+                <p>{g.text}</p>
+              </div>
+            </header>
+            <ul class="cards" role="list">
+              {g.items.map((r, i) => (
+                <li class="res" data-reveal data-item data-text={`${r.title} ${r.summary} ${r.source}`.toLowerCase()} style={`--d:${(i % 3) * 70}ms`}>
+                  <div class="r-top">
+                    <span class="r-ico"><Icon name={g.icon} /></span>
+                    {r.year && <span class="r-year">{r.year}</span>}
+                  </div>
+                  <h3><a href={r.url}>{r.title}</a></h3>
+                  <p class="r-sum">{r.summary}</p>
+                  <p class="r-foot small">
+                    <span class="r-src">{r.source}</span>
+                    <span class="r-host" aria-hidden="true">{host(r.url)} <Icon name="external" /></span>
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+        <div class="no-match" hidden data-empty>
+          <span class="g-ico"><Icon name="catalogue" /></span>
+          <p><strong>No resources match your search.</strong> Try a shorter word, or <a href={`${site.repo}/issues/new/choose`}>suggest a resource</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section class="section night aurora">
     <div class="container suggest" data-reveal>
@@ -48,14 +115,191 @@ const toc = groups.map((g) => ({ id: g.kind, label: g.label, icon: kindIcon[g.ki
   </section>
 </Base>
 
+<script>
+  const filters = [...document.querySelectorAll<HTMLAnchorElement>("[data-filter]")];
+  const groups = [...document.querySelectorAll<HTMLElement>("[data-group]")];
+  const search = document.querySelector<HTMLInputElement>("[data-search]");
+  const status = document.querySelector<HTMLElement>("[data-status]");
+  const empty = document.querySelector<HTMLElement>("[data-empty]");
+  let kind = "all";
+
+  function apply() {
+    const q = (search?.value ?? "").trim().toLowerCase();
+    let shown = 0;
+    for (const g of groups) {
+      let inGroup = 0;
+      for (const item of g.querySelectorAll<HTMLElement>("[data-item]")) {
+        const match = !q || (item.dataset.text ?? "").includes(q);
+        item.hidden = !match;
+        if (match) inGroup++;
+      }
+      const visible = (kind === "all" || g.dataset.group === kind) && inGroup > 0;
+      g.hidden = !visible;
+      if (visible) shown += inGroup;
+    }
+    filters.forEach((f) => f.setAttribute("aria-pressed", String(f.dataset.filter === kind)));
+    if (empty) empty.hidden = shown > 0;
+    if (status) status.textContent = `Showing ${shown} ${shown === 1 ? "resource" : "resources"}`;
+  }
+
+  function choose(next: string) {
+    kind = next;
+    history.replaceState(null, "", kind === "all" ? location.pathname : `#${kind}`);
+    apply();
+    const top = document.getElementById("library-top");
+    if (top && top.getBoundingClientRect().top < 0) top.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  filters.forEach((f) => f.addEventListener("click", (e) => { e.preventDefault(); choose(f.dataset.filter ?? "all"); }));
+  // The hero's quick links filter too, then bring the library into view.
+  document.querySelectorAll<HTMLAnchorElement>("[data-jump]").forEach((a) =>
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      choose(a.dataset.jump ?? "all");
+      document.getElementById("library-top")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }),
+  );
+  search?.addEventListener("input", apply);
+
+  // A link such as resources/#standard opens filtered to that kind.
+  const fromHash = location.hash.slice(1);
+  if (groups.some((g) => g.dataset.group === fromHash)) kind = fromHash;
+  apply();
+</script>
+
 <style>
-  .group-title { margin-bottom: 1.8rem; font-size: var(--step-2); }
-  .res { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); list-style: none; padding: 0; }
-  .res-card { height: 100%; display: flex; flex-direction: column; }
-  .res-card h3 { font-size: 1.15rem; line-height: 1.3; }
-  .meta { color: var(--lilac-ink); font-weight: 600; }
-  .open { margin-top: auto !important; padding-top: 0.6rem; display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 600; color: var(--lilac-ink); }
-  .open :global(svg) { width: 1em; height: 1em; }
+  /* Kind colours: --c1 deep, --c2 light, --tint background. */
+  .navy { --c1: #000674; --c2: #5a62e0; --tint: #eceefe; }
+  .lilac { --c1: #6d3a7a; --c2: #c79bd2; --tint: #f5ecf8; }
+  .green { --c1: #2f6b27; --c2: #87ba7f; --tint: #ebf5e9; }
+  .orange { --c1: #9a4f00; --c2: #f0a24a; --tint: #fff2e3; }
+  .teal { --c1: #0b6676; --c2: #5cc1cf; --tint: #e5f5f7; }
+
+  /* Hero: quick links to each kind */
+  .hero-kinds { display: flex; flex-wrap: wrap; gap: 0.6rem; list-style: none; padding: 0; margin-top: 1.8rem !important; }
+  .hero-kinds a {
+    display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.4rem 0.9rem 0.4rem 0.4rem; border-radius: 999px;
+    color: var(--night-text) !important; text-decoration: none; font-weight: 500; font-size: 0.95rem;
+    background: rgb(255 255 255 / 0.06); border: 1px solid var(--night-line); transition: background 0.2s, transform 0.2s;
+  }
+  .hero-kinds a:hover { background: rgb(255 255 255 / 0.12); transform: translateY(-2px); }
+  .hero-kinds .dot { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; color: #fff; background: linear-gradient(140deg, var(--c1), var(--c2)); }
+  .hero-kinds .dot :global(svg) { width: 1rem; height: 1rem; }
+  .hero-kinds b { font-weight: 700; color: var(--orange-300); }
+
+  /* Featured report */
+  .feature-wrap { padding-top: clamp(2.5rem, 2rem + 2vw, 3.5rem); }
+  .feature {
+    display: grid; overflow: hidden; border-radius: 22px; text-decoration: none; color: inherit;
+    background: #fff; border: 1px solid var(--line);
+    box-shadow: 0 1px 2px rgb(16 18 58 / 0.04), 0 24px 50px -30px rgb(16 18 58 / 0.4);
+    transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+  }
+  .feature:hover { transform: translateY(-4px); box-shadow: 0 1px 2px rgb(16 18 58 / 0.04), 0 30px 60px -28px rgb(109 58 122 / 0.45); }
+  @media (min-width: 860px) { .feature { grid-template-columns: 1.1fr 1fr; } }
+  .f-media { display: block; background: #02031c; }
+  .f-media img { width: 100%; height: 100%; object-fit: contain; display: block; transition: transform 0.6s var(--ease); }
+  .feature:hover .f-media img { transform: scale(1.03); }
+  .f-text { display: flex; flex-direction: column; justify-content: center; gap: 0.8rem; padding: clamp(1.5rem, 1rem + 2vw, 2.6rem); }
+  .f-meta { display: inline-flex; align-items: center; gap: 0.45rem; font-size: var(--step--1); font-weight: 600; color: var(--lilac-ink); }
+  .f-meta :global(svg) { width: 1.1em; height: 1.1em; }
+  .f-title { font-size: var(--step-2); font-weight: 650; line-height: 1.2; letter-spacing: -0.02em; color: var(--ink); }
+  .f-sum { color: var(--ink-2); }
+  .f-go { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; color: var(--lilac-ink); }
+  .f-go :global(svg) { width: 1em; height: 1em; }
+
+  /* Library: filter rail at the far left, cards to its right */
+  .library {
+    padding-block: clamp(2.5rem, 2rem + 2vw, 4rem) var(--section);
+    background-image: radial-gradient(rgb(109 58 122 / 0.09) 1px, transparent 1.4px);
+    background-size: 26px 26px;
+  }
+  .lib-grid { width: min(100% - 2 * var(--gutter), 1440px); margin-inline: auto; display: grid; gap: 2rem; }
+  @media (min-width: 1100px) { .lib-grid { grid-template-columns: 15.5rem minmax(0, 1fr); gap: 2.5rem; } }
+
+  .rail-inner { display: grid; gap: 1rem; }
+  @media (min-width: 1100px) {
+    .rail-inner {
+      position: sticky; top: 6.4rem; padding: 1rem; border-radius: var(--radius);
+      background: rgb(255 255 255 / 0.92); border: 1px solid var(--line);
+      box-shadow: 0 14px 32px -24px rgb(16 18 58 / 0.35); backdrop-filter: blur(8px);
+    }
+  }
+  .search { display: none; align-items: center; gap: 0.6rem; padding: 0 0.85rem; border-radius: 12px; background: var(--paper-2); border: 1px solid var(--line); }
+  :global(.js) .search { display: flex; }
+  .search:focus-within { border-color: var(--lilac); box-shadow: 0 0 0 3px rgb(175 125 185 / 0.25); }
+  .search :global(svg) { width: 1.15rem; height: 1.15rem; color: var(--lilac-ink); flex: none; }
+  .rail, .rail-inner, .search, .filters { min-width: 0; }
+  .filter > span:nth-child(2) { min-width: 0; }
+  .search input { flex: 1; width: 100%; min-width: 0; border: 0; background: transparent; padding: 0.7rem 0; font: inherit; color: var(--ink); outline: none; }
+
+  .filters { list-style: none; padding: 0; display: grid; gap: 0.2rem; }
+  .filter {
+    display: flex; align-items: center; gap: 0.65rem; padding: 0.5rem 0.6rem; border-radius: 12px;
+    text-decoration: none; color: var(--ink-2); font-weight: 500; font-size: 0.95rem; line-height: 1.25;
+    transition: background 0.2s, color 0.2s;
+  }
+  .filter.all { --c1: #10123a; --c2: #474a70; --tint: var(--paper-2); }
+  .filter:hover { background: var(--tint); color: var(--ink); }
+  .filter[aria-pressed="true"] { background: var(--tint); color: var(--c1); font-weight: 650; box-shadow: inset 3px 0 0 var(--c2); }
+  .f-ico { flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 10px; color: #fff; background: linear-gradient(140deg, var(--c1), var(--c2)); }
+  .f-ico :global(svg) { width: 1.05rem; height: 1.05rem; }
+  .filter b { margin-left: auto; font-size: 0.8rem; font-weight: 700; min-width: 1.6rem; text-align: center; padding: 0.1rem 0.4rem; border-radius: 999px; background: #fff; border: 1px solid var(--line); color: var(--ink-2); }
+  .status { color: var(--ink-2); padding-left: 0.3rem; }
+  .status:empty { display: none; }
+
+  /* Narrow: search, then a sticky row of chips */
+  @media (max-width: 1099.98px) {
+    .rail-inner { display: contents; }
+    .rail { display: grid; gap: 0.8rem; }
+    .filters { position: sticky; top: 4.6rem; z-index: 20; display: flex; gap: 0.45rem; overflow-x: auto; scrollbar-width: none;
+      margin-inline: calc(-1 * var(--gutter)); padding: 0.6rem var(--gutter); background: rgb(251 249 253 / 0.96); border-block: 1px solid var(--line); }
+    .filters::-webkit-scrollbar { display: none; }
+    .filter { white-space: nowrap; padding: 0.3rem 0.7rem 0.3rem 0.3rem; border-radius: 999px; background: #fff; border: 1px solid var(--line); }
+    .f-ico { width: 1.7rem; height: 1.7rem; border-radius: 50%; }
+  }
+
+  /* Groups */
+  .group + .group { margin-top: clamp(2.5rem, 2rem + 2vw, 3.5rem); }
+  .g-head { display: flex; gap: 1rem; align-items: center; margin-bottom: 1.4rem; }
+  .g-ico { flex: none; display: grid; place-items: center; width: 3.2rem; height: 3.2rem; border-radius: 16px; color: #fff; background: linear-gradient(140deg, var(--c1), var(--c2)); box-shadow: 0 12px 24px -14px var(--c1); }
+  .g-ico :global(svg) { width: 1.6rem; height: 1.6rem; stroke-width: 1.8; }
+  .g-head h2 { font-size: var(--step-2); line-height: 1.15; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+  .g-count { font-size: 0.85rem; font-weight: 700; padding: 0.15rem 0.55rem; border-radius: 999px; background: var(--tint); color: var(--c1); }
+  .g-head p { margin-top: 0.2rem; color: var(--ink-2); }
+
+  /* Cards: the heading link covers the whole card */
+  .cards { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); list-style: none; padding: 0; }
+  .res {
+    position: relative; display: flex; flex-direction: column; gap: 0.7rem; height: 100%;
+    padding: 1.3rem 1.35rem 1.2rem; border-radius: var(--radius); background: #fff; border: 1px solid var(--line);
+    box-shadow: 0 1px 2px rgb(16 18 58 / 0.04), 0 12px 28px -20px rgb(16 18 58 / 0.25);
+    transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s var(--ease);
+    overflow: hidden;
+  }
+  .res::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: linear-gradient(90deg, var(--c1), var(--c2)); transform-origin: left; transform: scaleX(0.25); transition: transform 0.45s var(--ease); }
+  .res:hover, .res:focus-within { transform: translateY(-4px); border-color: var(--c2); box-shadow: 0 1px 2px rgb(16 18 58 / 0.04), 0 24px 44px -24px var(--c1); }
+  .res:hover::before, .res:focus-within::before { transform: scaleX(1); }
+  .r-top { display: flex; align-items: center; justify-content: space-between; }
+  .r-ico { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 12px; color: var(--c1); background: var(--tint); transition: background 0.3s, color 0.3s, transform 0.3s var(--ease); }
+  .r-ico :global(svg) { width: 1.25rem; height: 1.25rem; }
+  .res:hover .r-ico { background: var(--c1); color: #fff; transform: rotate(-6deg); }
+  .r-year { font-size: 0.8rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 999px; background: var(--tint); color: var(--c1); }
+  .res h3 { font-size: 1.1rem; line-height: 1.3; }
+  .res h3 a { color: var(--ink); text-decoration: none; }
+  .res h3 a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+  .res h3 a:focus-visible { outline: none; }
+  .res h3 a:focus-visible::after { outline: 3px solid var(--orange); outline-offset: -3px; border-radius: var(--radius); }
+  .r-sum { color: var(--ink-2); font-size: 0.97rem; }
+  .r-foot { margin-top: auto; padding-top: 0.8rem; border-top: 1px dashed var(--line); display: flex; flex-wrap: wrap; gap: 0.3rem 0.8rem; justify-content: space-between; align-items: center; }
+  .r-src { font-weight: 600; color: var(--c1); }
+  .r-host { display: inline-flex; align-items: center; gap: 0.3rem; color: var(--ink-2); }
+  .r-host :global(svg) { width: 0.95em; height: 0.95em; transition: transform 0.25s var(--ease); }
+  .res:hover .r-host :global(svg) { transform: translate(2px, -2px); }
+
+  .no-match { display: flex; gap: 1rem; align-items: center; padding: 1.4rem; border-radius: var(--radius); background: #fff; border: 1px dashed var(--line); --c1: #6d3a7a; --c2: #c79bd2; }
+  [hidden] { display: none !important; }
+
   .suggest { text-align: center; max-width: 42rem; }
   .suggest > * + * { margin-top: 1rem; }
   .suggest .btn { margin-top: 1.6rem; }

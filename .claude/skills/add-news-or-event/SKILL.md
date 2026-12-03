@@ -105,7 +105,15 @@ Add to `src/data/events.yaml`:
 ```
 
 Events move from "Upcoming" to "Past events" on their own after the end
-date: the deploy workflow rebuilds daily. Write the summary of a past event
+date: the deploy workflow rebuilds daily.
+
+## Pages
+
+Both lists paginate on their own (`src/lib/paginate.ts`): News page 1 shows
+the newest item large plus six cards, later pages nine (`/news/page/2/`);
+Events shows every upcoming event, then past events nine a page
+(`/events/past/2/`). Nothing to do when adding an entry. The ids `page`
+(news) and `past` (events) are reserved for these routes. Write the summary of a past event
 in the past tense.
 
 ## 5. Style

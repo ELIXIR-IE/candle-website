@@ -33,6 +33,7 @@ export const site = {
 export const nav = [
   { slug: "about", label: "What is an NCDN?" },
   { slug: "ireland", label: "Ireland" },
+  { slug: "elixir-ireland", label: "ELIXIR Ireland" },
   { slug: "candle", label: "CANDLE" },
   { slug: "resources", label: "Resources" },
   { slug: "news", label: "News" },

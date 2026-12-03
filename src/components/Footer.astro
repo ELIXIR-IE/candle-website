@@ -10,11 +10,11 @@ const year = new Date().getFullYear();
     <div class="top">
       <div class="about">
         <a class="brand" href={url("")}>
-          <Mark size={44} />
+          <Mark size={40} />
           <span><b>NCDN Ireland</b><br /><span class="muted small">National Cancer Data Node</span></span>
         </a>
-        <p class="muted">{site.status} <a href={site.statusSource}>Read the report</a>.</p>
-        <p class="links-inline">
+        <p class="muted small">{site.status} <a href={site.statusSource}>Read the report</a>.</p>
+        <p class="links-inline small">
           <a href={mailto()}><Icon name="mail" /> {site.contact.email}</a>
           <a href={site.repo}><Icon name="github" /> Source on GitHub</a>
         </p>
@@ -27,50 +27,56 @@ const year = new Date().getFullYear();
         </ul>
       </nav>
 
-      <div>
-        <h2 class="col-title">Hosted by</h2>
-        <a class="host" href={site.host.url}>
-          <img src={url("img/logos/elixir-ireland-white.png")} alt="ELIXIR Ireland" width="344" height="237" loading="lazy" />
-        </a>
-        <h2 class="col-title">With</h2>
-        <a class="candle" href={site.candle.url}>
-          <img src={url("img/logos/candle-white.svg")} alt="CANDLE, National Cancer Data Node Developers" width="150" height="45" loading="lazy" />
-        </a>
+      <div class="partners">
+        <div>
+          <h2 class="col-title">Hosted by</h2>
+          <a class="host" href={site.host.url}>
+            <img src={url("img/logos/elixir-ireland-white.png")} alt="ELIXIR Ireland" width="344" height="237" loading="lazy" />
+          </a>
+        </div>
+        <div>
+          <h2 class="col-title">With</h2>
+          <a class="candle" href={site.candle.url}>
+            <img src={url("img/logos/candle-white.svg")} alt="CANDLE, National Cancer Data Node Developers" width="150" height="45" loading="lazy" />
+          </a>
+        </div>
       </div>
     </div>
 
     <div class="funding">
       <img src={url("img/logos/eu-funded-neg.svg")} alt="Funded by the European Union" width="220" height="47" loading="lazy" />
-      <p class="small muted">{site.funding}</p>
-    </div>
-
-    <div class="bottom small muted">
-      <span>© {year} ELIXIR Ireland. Text and code CC BY 4.0, except third-party logos.</span>
+      <div class="small muted">
+        <p>{site.funding}</p>
+        <p class="copy">© {year} ELIXIR Ireland. Text and code CC BY 4.0, except third-party logos.</p>
+      </div>
     </div>
   </div>
 </footer>
 
 <style>
-  .site-footer { padding-block: clamp(3rem, 2rem + 4vw, 5rem) 2rem; border-top: 1px solid var(--night-line); }
-  .top { display: grid; gap: 2.5rem; grid-template-columns: 1fr; }
-  @media (min-width: 820px) { .top { grid-template-columns: 1.6fr 1fr 1fr; } }
-  .about > * + * { margin-top: 1rem; }
+  /* Kept compact: a short Explore grid, logos side by side, and one band for
+     the EU funding line and copyright. */
+  .site-footer { padding-block: clamp(2.2rem, 1.6rem + 2vw, 3.2rem) 1.6rem; border-top: 1px solid var(--night-line); }
+  .top { display: grid; gap: 2rem; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .top { grid-template-columns: 1fr 1fr; } .about { grid-column: 1 / -1; } }
+  @media (min-width: 1100px) { .top { grid-template-columns: 1.5fr auto auto; gap: 3.5rem; } .about { grid-column: auto; } }
+  .about > * + * { margin-top: 0.75rem; }
   .about p { max-width: 34rem; }
-  .brand { display: inline-flex; align-items: center; gap: 0.8rem; color: var(--night-text) !important; text-decoration: none; line-height: 1.25; }
-  .brand b { font-size: 1.15rem; }
-  .links-inline { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; }
+  .brand { display: inline-flex; align-items: center; gap: 0.75rem; color: var(--night-text) !important; text-decoration: none; line-height: 1.25; }
+  .brand b { font-size: 1.1rem; }
+  .links-inline { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; }
   .links-inline a { display: inline-flex; align-items: center; gap: 0.45rem; }
-  .links-inline :global(svg) { width: 1.1rem; height: 1.1rem; }
-  .col-title { font-size: 1rem; color: var(--night-text); font-weight: 600; margin-bottom: 0.8rem; }
-  .col-title:not(:first-child) { margin-top: 1.6rem; }
-  nav li + li { margin-top: 0.45rem; }
+  .links-inline :global(svg) { width: 1.05rem; height: 1.05rem; }
+  .col-title { font-size: 0.95rem; color: var(--night-text); font-weight: 600; margin-bottom: 0.7rem; }
+  nav ul { display: grid; grid-template-columns: repeat(2, max-content); gap: 0.45rem 2rem; list-style: none; padding: 0; }
   nav a { text-decoration: none; }
   nav a:hover { text-decoration: underline; }
-  .host { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--night-text) !important; text-decoration: none; font-weight: 600; }
-  .host img { width: auto; height: 4.2rem; }
-  .candle img { width: 150px; height: auto; }
-  .funding { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--night-line); display: grid; gap: 1.2rem; align-items: center; }
+  .partners { display: flex; flex-wrap: wrap; gap: 1.2rem 2.2rem; align-items: flex-start; }
+  .host, .candle { display: flex; align-items: center; min-height: 3.4rem; }
+  .host img { width: auto; height: 3.4rem; }
+  .candle img { width: 140px; height: auto; }
+  .funding { margin-top: 2rem; padding-top: 1.4rem; border-top: 1px solid var(--night-line); display: grid; gap: 1rem; align-items: center; }
   @media (min-width: 820px) { .funding { grid-template-columns: auto 1fr; gap: 2rem; } }
-  .funding img { width: 220px; height: auto; }
-  .bottom { margin-top: 2rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; }
+  .funding img { width: 190px; height: auto; }
+  .funding p + p { margin-top: 0.3rem; }
 </style>

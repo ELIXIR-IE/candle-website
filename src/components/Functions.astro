@@ -38,10 +38,16 @@ const fns = getFunctions();
 
 <style>
   .fn-cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr)); list-style: none; padding: 0; }
-  .fn-cards .card { padding-top: 2.6rem; }
-  .num { position: absolute; top: 0.9rem; right: 1.1rem; font-size: 1.6rem; font-weight: 700; line-height: 1; letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 1px var(--accent-2); opacity: 0.7; }
-  .fn-cards .card-head { align-items: flex-start; }
-  .fn-cards .card-head h3 { font-size: 1.12rem; padding-top: 0.35rem; }
+  /* Centred cards: a solid step number, then icon and title, then text. */
+  .fn-cards .card { text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .num {
+    display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%;
+    font-size: 0.95rem; font-weight: 700; line-height: 1; color: #fff;
+    background: linear-gradient(135deg, var(--orange), var(--lilac-ink));
+    box-shadow: 0 8px 18px -10px var(--orange);
+  }
+  .fn-cards .card-head { flex-direction: column; gap: 0.7rem; margin-top: 1rem; }
+  .fn-cards .card-head h3 { font-size: 1.12rem; }
 
   .fn-detail { list-style: none; padding: 0; display: grid; gap: 0; }
   .fn-detail li { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1.2rem; }

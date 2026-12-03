@@ -1,0 +1,11 @@
+---
+// ELIXIR Ireland's motif: the trail of growing orange dots from its logo,
+// drawn as a sweeping arc. Decorative; position it from the parent.
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+const dots: [number, number, number][] = [[120, 470, 4], [190, 400, 6], [255, 330, 8], [325, 255, 11], [400, 180, 15], [480, 115, 20], [555, 62, 26]];
+---
+<svg class:list={["elixir-trail", cls]} viewBox="0 0 600 600" aria-hidden="true" focusable="false">
+  <path d="M40 560 C 180 420, 300 260, 560 60" fill="none" stroke="#f47920" stroke-opacity="0.35" stroke-width="2" />
+  {dots.map(([x, y, r]) => <circle cx={x} cy={y} r={r} fill="#f47920" />)}
+</svg>

@@ -1,0 +1,302 @@
+---
+// ELIXIR Ireland: who hosts NCDN Ireland. Styled in ELIXIR Ireland's own
+// colours (deep blue #023452 / #034A73 and orange #F47920), as the CANDLE
+// page uses CANDLE's. Facts, people and logos come from elixir-ireland.ie
+// and its repo, ELIXIR-IE/elixir-ireland.github.io.
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import ElixirTrail from "../components/ElixirTrail.astro";
+import { url } from "../lib/url";
+import { site, mailto } from "../lib/site";
+
+const facts = [
+  { value: "11", label: "Member institutes across Ireland" },
+  { value: "UL", label: "University of Limerick, the lead institute" },
+  { value: "23", label: "ELIXIR Member States" },
+  { value: "250+", label: "Research organisations in ELIXIR" },
+];
+
+// What ELIXIR Ireland brings to a National Cancer Data Node.
+const brings = [
+  { icon: "secure", title: "Sensitive health data", text: "Runs GDI Ireland, the Irish node of the Genomic Data Infrastructure, for secure access to genomic and related health data across Europe. Co-funded by the Health Research Board." },
+  { icon: "hospital", title: "Cancer data", text: "Leads Ireland's part in CANDLE, the EU project for National Cancer Data Node developers, through the University of Limerick." },
+  { icon: "variables", title: "Health data standards", text: "Takes part in OHDSI, GA4GH and the Research Data Alliance, where shared models for health and genomic data are agreed." },
+  { icon: "quality", title: "FAIR data management", text: "Guides researchers on data management plans and FAIR data, drawing on ELIXIR's RDMkit and the Research Software Quality Kit." },
+  { icon: "people", title: "Training", text: "Runs workshops and courses in computational biology, with on-demand training listed on ELIXIR's TeSS portal." },
+  { icon: "globe", title: "European links", text: "Connects Irish researchers to the ELIXIR Hub and nodes in 23 member states, and works with EOSC Ireland on open science infrastructure." },
+];
+
+const team = [
+  { name: "Aedín Culhane", role: "Head of Node", org: "University of Limerick", photo: "aedin-culhane" },
+  { name: "Pilib Ó Broin", role: "Deputy Head of Node", org: "University of Galway", photo: "pilib-o-broin" },
+  { name: "Laura Whelan", role: "Deputy Head of Node", org: "RCSI", photo: "laura-whelan" },
+  { name: "Gavin Farrell", role: "Node Coordinator", org: "University of Limerick", photo: "gavin-farrell" },
+  { name: "Maria Doyle", role: "Training Coordinator", org: "University of Limerick", photo: "maria-doyle" },
+  { name: "Anmol Kiran", role: "Technical Coordinator", org: "University College Cork", photo: "anmol-kiran" },
+  { name: "Lars Jermiin", role: "Research Data Management Coordinator", org: "University of Galway", photo: "lars-jermiin" },
+  { name: "Metin Yazar", role: "ELIXIR STEERS", org: "University College Dublin", photo: null },
+];
+const initials = (n: string) => n.split(" ").map((p) => p[0]).slice(0, 2).join("");
+
+const members = [
+  { name: "University of Limerick", logo: "ul.jpg", lead: true },
+  { name: "Dublin City University", logo: "dcu.png" },
+  { name: "Irish Centre for High-End Computing", logo: "ichec.jpg" },
+  { name: "Munster Technological University", logo: "mtu.png" },
+  { name: "Royal College of Surgeons in Ireland", logo: "rcsi.jpg" },
+  { name: "South East Technological University", logo: "setu.svg" },
+  { name: "Technological University Dublin", logo: "tud.svg" },
+  { name: "Trinity College Dublin", logo: "tcd.png" },
+  { name: "University College Cork", logo: "ucc.jpg" },
+  { name: "University College Dublin", logo: "ucd.png" },
+  { name: "University of Galway", logo: "galway.png" },
+];
+
+const governance = [
+  { icon: "people", title: "Management Board", text: "A representative from each member institute sets ELIXIR Ireland's direction and keeps it aligned with national and European goals." },
+  { icon: "landmark", title: "ELIXIR Europe Board", text: "Ireland sits on the board of ELIXIR, an intergovernmental organisation, through Research Ireland and the Department of Further and Higher Education, Research, Innovation and Science." },
+  { icon: "node", title: "Part of ELIXIR", text: "ELIXIR has coordinated life science data resources across Europe since 2013. ELIXIR Ireland is its national node." },
+];
+
+const thisSite = [
+  { icon: "people", text: "Built and maintained by ELIXIR Ireland. Content decisions: Aedín Culhane, Head of Node. Site maintenance: Gavin Farrell, Node Coordinator." },
+  { icon: "doc", text: "Every statement comes from a public source, linked on the page. Draft documents are never published." },
+  { icon: "code", text: "The code and content are open on GitHub, with every change reviewed and checked before it goes live." },
+  { icon: "secure", text: "No cookies, analytics or tracking, and no third-party embeds." },
+];
+---
+<Base title="ELIXIR Ireland" description="ELIXIR Ireland, Ireland's node of the European life science data infrastructure, hosts NCDN Ireland. Who we are, what we bring and how we work.">
+  <!-- Hero in ELIXIR Ireland's colours, with its orange trail of dots. -->
+  <section class="ei-hero">
+    <ElixirTrail class="trail" />
+    <div class="container ei-grid">
+      <div class="ei-copy">
+        <img class="ei-logo" src={url("img/logos/elixir-ireland-white.png")} alt="ELIXIR Ireland" width="344" height="237" />
+        <h1 class="display">Ireland's node of ELIXIR, and host of NCDN Ireland</h1>
+        <p class="lead">
+          ELIXIR Ireland brings together eleven Irish research institutions in ELIXIR, the European
+          infrastructure for life science data. It provides data management, analysis tools and
+          training, and connects Irish researchers to resources across Europe.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary ei-btn" href={site.host.url}>Visit elixir-ireland.ie <Icon name="external" /></a>
+          <a class="btn btn-ghost" href="#team">Meet the team</a>
+        </div>
+      </div>
+      <figure class="ei-photo">
+        <img src={url("img/elixir/team-ahm-2026.webp")} alt="Members of the ELIXIR Ireland team standing together in front of posters at the ELIXIR Europe All-Hands Meeting 2026." width="1600" height="1104" />
+        <figcaption>The ELIXIR Ireland team at the ELIXIR Europe All-Hands Meeting 2026.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="ei-facts" aria-label="ELIXIR Ireland in numbers">
+    <div class="container">
+      <ul class="facts" role="list">
+        {facts.map((f, i) => (
+          <li data-reveal style={`--d:${i * 80}ms`}><span class="value">{f.value}</span><span>{f.label}</span></li>
+        ))}
+      </ul>
+      <p class="small src">Source: <a href="https://elixir-ireland.ie/about/">About ELIXIR Ireland</a>.</p>
+    </div>
+  </section>
+
+  <section class="section paper" id="ncdn">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <h2 class="h2">What ELIXIR Ireland brings to a cancer data node</h2>
+        <p class="lead">
+          The European Commission's eCancer Working Group recommendations list the ELIXIR-IE node as
+          the favoured organisation for Ireland's National Cancer Data Node. These are the parts of
+          ELIXIR Ireland's work a node would build on.
+        </p>
+        <a class="src-link" href={site.statusSource}>Read the recommendations <Icon name="external" /></a>
+      </div>
+      <ul class="brings" role="list">
+        {brings.map((b, i) => (
+          <li class="card" data-reveal style={`--d:${(i % 3) * 90}ms`}>
+            <div class="card-head">
+              <span class="ei-tile"><Icon name={b.icon} /></span>
+              <h3>{b.title}</h3>
+            </div>
+            <p class="muted">{b.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section paper-2" id="team">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <h2 class="h2">The ELIXIR Ireland team</h2>
+        <p class="muted">The people who run the node, from member institutes across Ireland.</p>
+      </div>
+      <ul class="team" role="list">
+        {team.map((p, i) => (
+          <li class="person" data-reveal style={`--d:${(i % 4) * 80}ms`}>
+            {p.photo ? (
+              <img src={url(`img/elixir/people/${p.photo}.webp`)} alt="" width="320" height="320" loading="lazy" />
+            ) : (
+              <span class="avatar" aria-hidden="true">{initials(p.name)}</span>
+            )}
+            <h3>{p.name}</h3>
+            <p class="role">{p.role}</p>
+            <p class="org small">{p.org}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section paper" id="members">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <h2 class="h2">Member institutes</h2>
+        <p class="muted">Eleven institutions make up ELIXIR Ireland. The University of Limerick leads the node.</p>
+      </div>
+      <ul class="members" role="list">
+        {members.map((m, i) => (
+          <li class:list={["member", { lead: m.lead }]} data-reveal style={`--d:${(i % 4) * 60}ms`}>
+            <span class="m-logo"><img src={url(`img/elixir/members/${m.logo}`)} alt="" loading="lazy" /></span>
+            <span class="m-text">
+              <span class="m-name">{m.name}</span>
+              {m.lead && <span class="lead-tag">Lead institute</span>}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section ei-night" id="trust">
+    <div class="container trust">
+      <div data-reveal>
+        <h2 class="h2">How ELIXIR Ireland is governed</h2>
+        <ul class="gov" role="list">
+          {governance.map((g) => (
+            <li>
+              <span class="ei-tile"><Icon name={g.icon} /></span>
+              <div><h3>{g.title}</h3><p>{g.text}</p></div>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="site-card" data-reveal style="--d:150ms">
+        <h2 class="h3">How this website is run</h2>
+        <ul role="list">
+          {thisSite.map((t) => <li><Icon name={t.icon} /><span>{t.text}</span></li>)}
+        </ul>
+        <a class="btn btn-ghost" href={site.repo}>Source on GitHub <Icon name="github" /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ei-cta">
+    <div class="container cta-row" data-reveal>
+      <div>
+        <h2 class="h2">Work with ELIXIR Ireland</h2>
+        <p class="lead">Join the node through your institute, take part in training, or tell us about your cancer data work.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-light" href="https://elixir-ireland.ie/participate/">Participate <Icon name="external" /></a>
+        <a class="btn btn-outline-light" href={mailto("NCDN Ireland: ELIXIR Ireland")}>Email us <Icon name="mail" /></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ei-hero, .ei-facts, .ei-night, .ei-cta { --ei-blue: #023452; --ei-blue-2: #034a73; --ei-orange: #f47920; }
+
+  /* Hero */
+  .ei-hero {
+    position: relative; overflow: hidden; isolation: isolate; color: #fff;
+    background:
+      radial-gradient(50% 60% at 85% 20%, rgb(244 121 32 / 0.22), transparent 70%),
+      linear-gradient(160deg, #045a8a 0%, #034a73 35%, #023452 70%, #01243a 100%);
+    padding-block: clamp(3rem, 2rem + 4vw, 5.5rem);
+  }
+  .ei-hero :global(.trail) { position: absolute; right: -4%; top: -6%; width: min(46vw, 620px); z-index: -1; opacity: 0.55; }
+  .ei-grid { display: grid; gap: 2.5rem; align-items: center; }
+  @media (min-width: 960px) { .ei-grid { grid-template-columns: 1.05fr 1fr; } }
+  .ei-copy > * + * { margin-top: 1.2rem; }
+  .ei-logo { width: clamp(150px, 9rem + 4vw, 210px); height: auto; }
+  .ei-hero h1 { font-size: clamp(2.1rem, 1.5rem + 2.6vw, 3.6rem); line-height: 1.05; max-width: 18ch; }
+  .ei-hero .lead { color: #d7e6f2; max-width: 38rem; }
+  .ei-hero .btn-row { margin-top: 1.8rem; }
+  .ei-btn { background: var(--ei-orange); box-shadow: 0 12px 30px -12px rgb(244 121 32 / 0.9); }
+  .ei-hero .btn-ghost { border-color: rgb(255 255 255 / 0.45); color: #fff !important; }
+  .ei-photo { margin: 0; }
+  .ei-photo img {
+    width: 100%; height: auto; border-radius: 22px; display: block;
+    box-shadow: 0 0 0 6px rgb(244 121 32 / 0.85), 0 30px 60px -25px rgb(0 0 0 / 0.7);
+  }
+  .ei-photo figcaption { margin-top: 1rem; font-size: var(--step--1); color: #b9d0e2; }
+
+  /* Facts */
+  .ei-facts { background: #fff; border-bottom: 1px solid var(--line); padding-block: clamp(2.2rem, 1.6rem + 2vw, 3.2rem); }
+  .facts { display: grid; gap: 1.6rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); list-style: none; padding: 0; }
+  .facts li { display: grid; gap: 0.35rem; padding-left: 1rem; border-left: 3px solid var(--ei-orange); color: var(--ink-2); }
+  .value { font-size: var(--step-3); font-weight: 700; line-height: 1; letter-spacing: -0.03em; color: var(--ei-blue); }
+  .src { margin-top: 1.4rem; color: var(--ink-2); }
+
+  /* What it brings */
+  .src-link { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; margin-top: 0.4rem; }
+  .src-link :global(svg) { width: 1em; height: 1em; }
+  .brings { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); list-style: none; padding: 0; }
+  .ei-tile {
+    flex: none; display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border-radius: 14px; color: #fff;
+    background: linear-gradient(140deg, #f47920, #ffa45c);
+    box-shadow: 0 10px 22px -12px #f47920, inset 0 1px 0 rgb(255 255 255 / 0.3);
+  }
+  .ei-tile :global(svg) { width: 1.45rem; height: 1.45rem; stroke-width: 1.8; }
+
+  /* Team */
+  .team { display: grid; gap: 1.4rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); list-style: none; padding: 0; }
+  .person { text-align: center; padding: 1.6rem 1.2rem 1.4rem; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); box-shadow: 0 12px 32px -22px rgb(16 18 58 / 0.3); }
+  .person img, .avatar {
+    width: 7.5rem; height: 7.5rem; border-radius: 50%; object-fit: cover; margin: 0 auto 1rem; display: block;
+    box-shadow: 0 0 0 4px #fff, 0 0 0 7px #f47920;
+  }
+  .avatar { display: grid; place-items: center; font-weight: 700; font-size: 2rem; color: #fff; background: linear-gradient(140deg, #034a73, #023452); }
+  .person h3 { font-size: 1.12rem; }
+  .role { margin-top: 0.25rem; font-weight: 600; color: #034a73; line-height: 1.3; }
+  .org { margin-top: 0.25rem; color: var(--ink-2); }
+
+  /* Members */
+  .members { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); list-style: none; padding: 0; }
+  .member { display: flex; align-items: center; gap: 1rem; padding: 0.9rem 1.1rem; border-radius: 14px; background: #fff; border: 1px solid var(--line); }
+  .member.lead { border-color: #f47920; box-shadow: 0 0 0 3px rgb(244 121 32 / 0.15); }
+  .m-logo { flex: none; display: grid; place-items: center; width: 3.6rem; height: 3.6rem; }
+  .m-logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .m-name { font-weight: 600; line-height: 1.3; color: var(--ink); }
+  .m-text { display: grid; gap: 0.35rem; justify-items: start; }
+  .lead-tag { font-size: 0.75rem; font-weight: 700; padding: 0.25rem 0.6rem; border-radius: 999px; background: #fff0e4; color: #9a4f00; }
+
+  /* Governance and this site */
+  .ei-night { background: linear-gradient(170deg, #034a73, #023452 60%, #01243a); color: #fff; }
+  .ei-night .h2, .ei-night h3 { color: #fff; }
+  .trust { display: grid; gap: 2.5rem; align-items: start; }
+  @media (min-width: 960px) { .trust { grid-template-columns: 1.2fr 1fr; } }
+  .gov { list-style: none; padding: 0; margin-top: 1.8rem; display: grid; gap: 1.4rem; }
+  .gov li { display: flex; gap: 1rem; align-items: flex-start; }
+  .gov h3 { font-size: 1.1rem; }
+  .gov p { margin-top: 0.3rem; color: #c9dbe9; }
+  .site-card { padding: clamp(1.5rem, 1rem + 1.5vw, 2.2rem); border-radius: var(--radius); background: rgb(255 255 255 / 0.07); border: 1px solid rgb(255 255 255 / 0.16); }
+  .site-card ul { list-style: none; padding: 0; margin-top: 1.2rem; display: grid; gap: 1rem; }
+  .site-card li { display: flex; gap: 0.8rem; align-items: flex-start; color: #d7e6f2; }
+  .site-card li :global(svg) { flex: none; width: 1.3rem; height: 1.3rem; margin-top: 0.15rem; color: #ffa45c; }
+  .site-card .btn { margin-top: 1.6rem; border-color: rgb(255 255 255 / 0.45); color: #fff !important; }
+
+  /* CTA band in ELIXIR orange */
+  .ei-cta { background: linear-gradient(120deg, #f47920, #e56a10); color: #1d0e00; padding-block: clamp(3rem, 2rem + 3vw, 4.5rem); }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 1.6rem 2rem; align-items: center; justify-content: space-between; }
+  .cta-row > div > * + * { margin-top: 0.7rem; }
+  .ei-cta .h2 { color: #1d0e00; }
+  .ei-cta .lead { color: #2b1500; max-width: 36rem; }
+  .btn-light { background: #fff; color: #023452 !important; }
+  .btn-light:hover { transform: translateY(-2px); }
+  .btn-outline-light { border: 2px solid #1d0e00; color: #1d0e00 !important; background: transparent; }
+  .btn-outline-light:hover { transform: translateY(-2px); background: rgb(255 255 255 / 0.15); }
+</style>

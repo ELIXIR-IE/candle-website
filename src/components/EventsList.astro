@@ -1,0 +1,99 @@
+---
+// One page of the Events list. Page 1 is /events/: every upcoming event, then
+// the nine most recent past events. Older past events are on /events/past/2/
+// and on, nine each. See src/lib/paginate.ts.
+import Base from "../layouts/Base.astro";
+import PageHero from "./PageHero.astro";
+import FeedCard from "./FeedCard.astro";
+import ImageCredits from "./ImageCredits.astro";
+import EmptyState from "./EmptyState.astro";
+import Pagination from "./Pagination.astro";
+import Icon from "./Icon.astro";
+import { getEvents, isUpcoming } from "../lib/data";
+import { paginate } from "../lib/paginate";
+import { mailto } from "../lib/site";
+import { url } from "../lib/url";
+
+interface Props { page: number }
+const { page } = Astro.props;
+
+const events = getEvents();
+const upcoming = events.filter(isUpcoming);
+const pastPages = paginate(events.filter((e) => !isUpcoming(e)).reverse());
+const total = pastPages.length;
+const past = pastPages[page - 1];
+const href = (n: number) => (n === 1 ? url("events") : url(`events/past/${n}`)) + "#past";
+const shown = page === 1 ? [...upcoming, ...past] : past;
+---
+<Base
+  title={page === 1 ? "Events" : `Past events, page ${page} of ${total}`}
+  description="Cancer data events in Ireland: forums, symposia, workshops and webinars for the island of Ireland's cancer data community."
+>
+  <PageHero
+    title={page === 1 ? "Events" : "Past events"}
+    lead={page === 1
+      ? "Cancer data meetings, forums and training across the island of Ireland, and NCDN Ireland events as they are confirmed."
+      : `Earlier cancer data events on the island of Ireland, page ${page} of ${total}.`}
+  >
+    {page > 1 && <a class="btn btn-ghost" href={url("events")}>Upcoming events <Icon name="arrow" /></a>}
+  </PageHero>
+
+  {page === 1 && (
+    <section class="section paper" id="upcoming" aria-labelledby="upcoming-h">
+      <div class="container">
+        <h2 class="h2 head" id="upcoming-h" data-reveal>Upcoming</h2>
+        {upcoming.length ? (
+          <ul class:list={["feed", { solo: upcoming.length === 1 }]} role="list">
+            {upcoming.map((e, i) => (
+              <li data-reveal style={`--d:${(i % 3) * 90}ms`}>
+                <FeedCard item={e} event layout={upcoming.length === 1 ? "wide" : "stack"} />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <EmptyState icon="calendar" title="No upcoming events listed">
+            New events will appear here once they are confirmed. To list a cancer data event in
+            Ireland, <a href={mailto("NCDN Ireland: event")}>email us</a>.
+          </EmptyState>
+        )}
+        {past.length === 0 && <ImageCredits items={shown} />}
+      </div>
+    </section>
+  )}
+
+  {past.length > 0 && (
+    <section class:list={["section", page === 1 ? "paper-2" : "paper"]} id="past" aria-labelledby="past-h">
+      <div class="container">
+        <h2 class="h2 head" id="past-h" data-reveal>
+          {page === 1 ? "Past events" : `Page ${page} of ${total}`}
+        </h2>
+        <ul class="feed" role="list">
+          {past.map((e, i) => (
+            <li data-reveal style={`--d:${(i % 3) * 90}ms`}><FeedCard item={e} event /></li>
+          ))}
+        </ul>
+        <Pagination current={page} total={total} href={href} label="Past event pages" />
+        <ImageCredits items={shown} />
+      </div>
+    </section>
+  )}
+
+  <section class="section night aurora">
+    <div class="container more" data-reveal>
+      <div>
+        <h2 class="h2">List your event</h2>
+        <p class="lead">Running a cancer data meeting, workshop or webinar in Ireland? Send us the details and a link.</p>
+      </div>
+      <a class="btn btn-primary" href={mailto("NCDN Ireland: event")}>Email us <Icon name="mail" /></a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .head { margin-bottom: 1.8rem; }
+  .feed { display: grid; gap: 1.6rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); list-style: none; padding: 0; }
+  .feed.solo { grid-template-columns: 1fr; }
+  .more { display: flex; flex-wrap: wrap; gap: 1.6rem 2rem; align-items: center; justify-content: space-between; }
+  .more > div > * + * { margin-top: 0.8rem; }
+  .more .lead { max-width: 36rem; }
+</style>

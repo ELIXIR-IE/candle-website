@@ -177,8 +177,10 @@ custom domain under Settings, Pages, and update the URL in `README.md`,
 
 ## Guardrails
 
-- Keep it small. Pages: Home, What is an NCDN?, Ireland, CANDLE, Get
-  involved, Resources, News, Events. Discuss before adding or removing one,
+- Keep it small. Pages: Home, What is an NCDN?, Ireland, ELIXIR Ireland,
+  CANDLE, Get involved, Resources, News, Events. News and Past events are
+  paginated, nine cards a page (`src/lib/paginate.ts`), so neither list
+  grows into an endless scroll. Discuss before adding or removing a page,
   and update `nav` in `src/lib/site.ts` when you do.
 - Do not add a UI framework, CSS framework, CMS or analytics.
 - Do not commit `dist/`, `node_modules/`, `.astro/`, or any PDF, slide deck

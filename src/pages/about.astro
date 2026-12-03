@@ -3,7 +3,6 @@ import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
 import Functions from "../components/Functions.astro";
 import Icon from "../components/Icon.astro";
-import { getFunctions } from "../lib/data";
 import { url } from "../lib/url";
 
 const layers = [
@@ -110,7 +109,7 @@ const options = [
 
   .opt-num { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; font-weight: 700; color: var(--navy-950); background: linear-gradient(135deg, var(--orange-300), var(--lilac-200)); }
   .night .card h3 { margin-top: 1rem; }
-  .after { margin-top: 1.8rem; max-width: 50rem; }
+  .after { margin-top: 1.8rem; }
 
   .narrow-cta { text-align: center; max-width: 44rem; }
   .narrow-cta > * + * { margin-top: 1rem; }

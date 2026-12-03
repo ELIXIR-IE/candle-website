@@ -1,0 +1,13 @@
+---
+// News pages 2 and on. Page 1 is news/index.astro.
+import NewsList from "../../../components/NewsList.astro";
+import { getNews } from "../../../lib/data";
+import { paginate, NEWS_FIRST_PAGE } from "../../../lib/paginate";
+
+export function getStaticPaths() {
+  const total = paginate(getNews(), NEWS_FIRST_PAGE).length;
+  return Array.from({ length: total - 1 }, (_, i) => ({ params: { page: String(i + 2) }, props: { page: i + 2 } }));
+}
+const { page } = Astro.props as { page: number };
+---
+<NewsList page={page} />

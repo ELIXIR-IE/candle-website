@@ -52,9 +52,12 @@ function oneOf<T extends string>(e: Dict, key: string, allowed: readonly T[], fi
   return v as T;
 }
 
-function uniqueIds<T extends { id: string }>(items: T[], file: string): T[] {
+function uniqueIds<T extends { id: string }>(items: T[], file: string, reserved?: string): T[] {
   const seen = new Set<string>();
   for (const it of items) {
+    // News and events pages are listed under news/page/2/ and events/past/2/,
+    // so an item cannot take that folder's name as its id.
+    if (it.id === reserved) throw new Error(`src/data/${file}: the id "${reserved}" is reserved for page numbers`);
     if (seen.has(it.id)) throw new Error(`src/data/${file}: duplicate id "${it.id}"`);
     seen.add(it.id);
   }
@@ -199,6 +202,7 @@ export function getNews(): NewsItem[] {
       body: body(e),
     })),
     f,
+    "page",
   ).sort((a, b) => b.date.localeCompare(a.date));
 }
 
@@ -229,6 +233,7 @@ export function getEvents(): EventItem[] {
       body: body(e),
     })),
     f,
+    "past",
   ).sort((a, b) => a.date.localeCompare(b.date));
 }
 

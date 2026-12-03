@@ -19,9 +19,6 @@ const kindMeta: Record<ResourceKind, { icon: string; text: string }> = {
   training: { icon: "people", text: "Guides and courses on managing and sharing research data." },
 };
 
-// The one document to read first, marked in its list.
-const KEY = "ecancer-recommendations";
-
 const all = getResources();
 const groups = RESOURCE_KINDS.map((k) => ({ kind: k, label: resourceKindLabel[k], items: all.filter((r) => r.kind === k), ...kindMeta[k] })).filter((g) => g.items.length);
 const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
@@ -33,13 +30,14 @@ const count = (n: number) => `${n} ${n === 1 ? "resource" : "resources"}`;
     lead="Policy documents, CANDLE Ireland outputs, data standards, tools and training for anyone working on cancer data in Ireland."
   />
 
-  <section class="section paper library" aria-label="Resource library">
-    <div class="container">
-      <div class="toolbar" id="library-top">
+  <div class="library">
+    <!-- Search and filters stay under the header while the list scrolls. -->
+    <div class="toolbar" id="library-top">
+      <div class="container bar">
         <label class="search" for="res-search">
           <Icon name="catalogue" />
           <span class="visually-hidden">Search resources</span>
-          <input id="res-search" type="search" placeholder="Search by title, topic or publisher" autocomplete="off" data-search />
+          <input id="res-search" type="search" placeholder="Search resources" autocomplete="off" data-search />
         </label>
         <ul class="filters" role="list" aria-label="Show">
           <li><a href="#library-top" class="filter" data-filter="all" aria-pressed="true">All <b>{all.length}</b></a></li>
@@ -47,20 +45,25 @@ const count = (n: number) => `${n} ${n === 1 ? "resource" : "resources"}`;
             <li><a href={`#${g.kind}`} class="filter" data-filter={g.kind} aria-pressed="false"><Icon name={g.icon} />{g.label} <b>{g.items.length}</b></a></li>
           ))}
         </ul>
-        <p class="status small" role="status" data-status></p>
+        <p class="visually-hidden" role="status" data-status></p>
       </div>
+    </div>
 
-      {groups.map((g) => (
-        <section class="group" id={g.kind} data-group={g.kind} aria-labelledby={`${g.kind}-h`}>
+    <!-- One band per kind, alternating paper and paper-2 as on other pages. -->
+    {groups.map((g, gi) => (
+      <section class:list={["group", gi % 2 ? "paper-2" : "paper"]} id={g.kind} data-group={g.kind} aria-labelledby={`${g.kind}-h`}>
+        <div class="container">
           <header class="g-head">
-            <h2 id={`${g.kind}-h`}><Icon name={g.icon} />{g.label}</h2>
-            <p>{g.text} <span class="g-count">{count(g.items.length)}</span></p>
+            <span class="icon-disc"><Icon name={g.icon} /></span>
+            <div>
+              <h2 id={`${g.kind}-h`}>{g.label} <span class="chip">{count(g.items.length)}</span></h2>
+              <p>{g.text}</p>
+            </div>
           </header>
           <ul class="rows" role="list">
             {g.items.map((r) => (
               <li class="row" data-item data-text={`${r.title} ${r.summary} ${r.source}`.toLowerCase()}>
                 <div class="r-main">
-                  {r.id === KEY && <span class="key">Start here</span>}
                   <h3><a href={r.url}>{r.title}</a></h3>
                   <p class="r-sum">{r.summary}</p>
                 </div>
@@ -74,14 +77,16 @@ const count = (n: number) => `${n} ${n === 1 ? "resource" : "resources"}`;
               </li>
             ))}
           </ul>
-        </section>
-      ))}
-      <p class="no-match" hidden data-empty>
+        </div>
+      </section>
+    ))}
+    <div class="paper no-match-wrap" hidden data-empty>
+      <p class="container no-match">
         <strong>No resources match your search.</strong> Try a shorter word, or
         <a href={`${site.repo}/issues/new/choose`}>suggest a resource</a>.
       </p>
     </div>
-  </section>
+  </div>
 
   <section class="section night aurora">
     <div class="container suggest" data-reveal>
@@ -103,6 +108,7 @@ const count = (n: number) => `${n} ${n === 1 ? "resource" : "resources"}`;
   function apply() {
     const q = (search?.value ?? "").trim().toLowerCase();
     let shown = 0;
+    let band = 0;
     for (const g of groups) {
       let inGroup = 0;
       for (const item of g.querySelectorAll<HTMLElement>("[data-item]")) {
@@ -112,7 +118,13 @@ const count = (n: number) => `${n} ${n === 1 ? "resource" : "resources"}`;
       }
       const visible = (kind === "all" || g.dataset.group === kind) && inGroup > 0;
       g.hidden = !visible;
-      if (visible) shown += inGroup;
+      if (visible) {
+        shown += inGroup;
+        // Keep the bands alternating among the groups still shown.
+        g.classList.toggle("paper", band % 2 === 0);
+        g.classList.toggle("paper-2", band % 2 === 1);
+        band++;
+      }
     }
     filters.forEach((f) => f.setAttribute("aria-pressed", String(f.dataset.filter === kind)));
     if (empty) empty.hidden = shown > 0;
@@ -137,52 +149,49 @@ const count = (n: number) => `${n} ${n === 1 ? "resource" : "resources"}`;
 </script>
 
 <style>
-  .library { padding-top: clamp(2rem, 1.5rem + 2vw, 3rem); }
-  .library .container { max-width: 1120px; }
-
-  /* Toolbar: search and filters, held under the header while scrolling. */
+  /* Toolbar: a full-width strip, held under the header while scrolling. */
   .toolbar {
-    position: sticky; top: 4.7rem; z-index: 20; display: grid; gap: 0.8rem;
-    margin-inline: calc(-1 * var(--gutter)); padding: 0.9rem var(--gutter);
-    background: rgb(251 249 253 / 0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+    position: sticky; top: 4.6rem; z-index: 20;
+    background: rgb(255 255 255 / 0.96); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line); box-shadow: 0 10px 24px -22px rgb(16 18 58 / 0.5);
   }
-  @media (min-width: 900px) { .toolbar { margin-inline: 0; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: var(--radius); background: rgb(255 255 255 / 0.96); } }
-  .search { display: none; align-items: center; gap: 0.6rem; padding: 0 0.9rem; border-radius: 12px; background: #fff; border: 1px solid var(--line); min-width: 0; }
+  /* Filters at their natural width; search takes the rest of the row, or
+     drops to its own row when there is no room. */
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem 1rem; padding-block: 0.9rem; }
+  .bar .filters { flex: 0 1 auto; }
+  .bar .search { order: 2; flex: 1 1 13rem; }
+  .search { display: none; align-items: center; gap: 0.6rem; padding: 0 0.9rem; border-radius: 12px; background: var(--paper); border: 1px solid var(--line); min-width: 0; }
   :global(.js) .search { display: flex; }
   .search:focus-within { border-color: var(--navy); box-shadow: 0 0 0 3px rgb(0 6 116 / 0.12); }
   .search :global(svg) { width: 1.1rem; height: 1.1rem; color: var(--ink-2); flex: none; }
-  .search input { flex: 1; width: 100%; min-width: 0; border: 0; background: transparent; padding: 0.7rem 0; font: inherit; color: var(--ink); outline: none; }
+  .search input { flex: 1; width: 100%; min-width: 0; border: 0; background: transparent; padding: 0.65rem 0; font: inherit; color: var(--ink); outline: none; }
 
-  .filters { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .filters { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; min-width: 0; }
   @media (max-width: 699.98px) { .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .filters::-webkit-scrollbar { display: none; } }
   .filter {
-    display: inline-flex; align-items: center; gap: 0.45rem; white-space: nowrap; min-height: 2.5rem; padding: 0.35rem 0.85rem;
-    border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); text-decoration: none; font-weight: 500; font-size: 0.95rem;
+    display: inline-flex; align-items: center; gap: 0.45rem; white-space: nowrap; min-height: 2.4rem; padding: 0.3rem 0.7rem;
+    border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); text-decoration: none; font-weight: 500; font-size: 0.9rem;
     transition: border-color 0.2s, background 0.2s, color 0.2s;
   }
-  .filter :global(svg) { width: 1.05rem; height: 1.05rem; color: var(--navy); }
+  .filter :global(svg) { width: 1.05rem; height: 1.05rem; color: var(--lilac-ink); }
   .filter b { font-weight: 600; color: var(--ink-2); font-size: 0.85rem; }
   .filter:hover { border-color: var(--navy); }
   .filter[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
   .filter[aria-pressed="true"] :global(svg), .filter[aria-pressed="true"] b { color: #fff; }
-  .status { color: var(--ink-2); margin: 0; }
-  .status:empty { display: none; }
 
-  /* Groups: heading with a plain icon, then one list of rows. */
-  .group { margin-top: clamp(2.2rem, 1.8rem + 1.6vw, 3rem); scroll-margin-top: 12rem; }
-  .g-head { margin-bottom: 1rem; }
-  .g-head h2 { display: flex; align-items: center; gap: 0.6rem; font-size: var(--step-2); line-height: 1.2; }
-  .g-head h2 :global(svg) { width: 1.5rem; height: 1.5rem; color: var(--navy); flex: none; }
+  /* Groups: each kind is a band, with its own heading and list. */
+  .group { padding-block: clamp(2.4rem, 1.8rem + 2.4vw, 3.6rem); scroll-margin-top: 9rem; }
+  .group + .group { border-top: 1px solid var(--line); }
+  .g-head { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.3rem; }
+  .g-head h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.7rem; font-size: var(--step-2); line-height: 1.2; }
+  .g-head h2 .chip { font-size: 0.8rem; }
   .g-head p { margin-top: 0.3rem; color: var(--ink-2); }
-  .g-count { white-space: nowrap; color: var(--ink-2); font-weight: 600; }
-  .g-count::before { content: "· "; font-weight: 400; }
 
   .rows { list-style: none; padding: 0; margin: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
   .row { position: relative; display: grid; gap: 0.6rem 2rem; padding: 1.2rem 1.4rem; transition: background 0.2s; }
   .row + .row { border-top: 1px solid var(--line); }
   @media (min-width: 860px) { .row { grid-template-columns: minmax(0, 1fr) 15rem; align-items: start; } }
   .row:hover { background: var(--paper); }
-  .key { display: inline-block; margin-bottom: 0.4rem; padding: 0.1rem 0.55rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700; color: var(--orange-ink); background: #fff0de; }
   .row h3 { font-size: 1.1rem; line-height: 1.35; }
   .row h3 a { color: var(--ink); text-decoration: none; }
   .row h3 a::after { content: ""; position: absolute; inset: 0; }
@@ -196,7 +205,8 @@ const count = (n: number) => `${n} ${n === 1 ? "resource" : "resources"}`;
   .r-host { display: inline-flex; align-items: center; gap: 0.3rem; }
   .r-host :global(svg) { width: 0.95em; height: 0.95em; }
 
-  .no-match { margin-top: 2rem; padding: 1.3rem 1.4rem; border-radius: var(--radius); background: #fff; border: 1px dashed var(--line); }
+  .no-match-wrap { padding-block: 2.5rem; }
+  .no-match { padding: 1.3rem 1.4rem; border-radius: var(--radius); background: #fff; border: 1px dashed var(--line); }
   [hidden] { display: none !important; }
 
   .suggest { text-align: center; max-width: 42rem; }

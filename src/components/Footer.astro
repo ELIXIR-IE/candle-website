@@ -56,7 +56,9 @@ const year = new Date().getFullYear();
 <style>
   /* Kept compact: a short Explore grid, logos side by side, and one band for
      the EU funding line and copyright. */
-  .site-footer { padding-block: clamp(2.2rem, 1.6rem + 2vw, 3.2rem) 1.6rem; border-top: 1px solid var(--night-line); }
+  .site-footer { padding-block: clamp(2.2rem, 1.6rem + 2vw, 3.2rem) 1.6rem; position: relative; }
+  /* A lit edge, so the footer reads as separate when it follows a dark band. */
+  .site-footer::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: linear-gradient(90deg, transparent, var(--lilac) 25%, var(--orange-300) 50%, var(--lilac) 75%, transparent); opacity: 0.7; }
   .top { display: grid; gap: 2rem; grid-template-columns: 1fr; }
   @media (min-width: 720px) { .top { grid-template-columns: 1fr 1fr; } .about { grid-column: 1 / -1; } }
   /* Wide: the three blocks spread across the row with equal gaps between them. */

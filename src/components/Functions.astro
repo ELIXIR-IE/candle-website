@@ -11,7 +11,7 @@ const fns = getFunctions();
 {variant === "cards" ? (
   <ol class="fn-cards" role="list">
     {fns.map((f, i) => (
-      <li class="card card--lift" data-reveal style={`--d:${i * 90}ms`}>
+      <li class="card" data-reveal style={`--d:${i * 90}ms`}>
         <span class="num" aria-hidden="true">0{i + 1}</span>
         <h3>{f.short}</h3>
         <p class="muted">{f.title}.</p>

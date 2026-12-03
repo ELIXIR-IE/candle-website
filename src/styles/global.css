@@ -92,6 +92,8 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 a { color: var(--lilac-ink); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; border-radius: 4px; }
+/* Orange disappears on the lilac band (CANDLE page), so the ring is navy there. */
+.lilac-band :focus-visible { outline-color: var(--navy-950); }
 
 .skip-link {
   position: absolute; left: 1rem; top: -4rem; z-index: 100;
@@ -108,7 +110,6 @@ a:hover { text-decoration-thickness: 2px; }
 /* ── Layout ────────────────────────────────────────────────────────────── */
 
 .container { width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto; }
-.container--narrow { width: min(100% - 2 * var(--gutter), 760px); margin-inline: auto; }
 
 .section { padding-block: var(--section); position: relative; }
 .section--tight { padding-block: calc(var(--section) * 0.6); }
@@ -139,7 +140,6 @@ a:hover { text-decoration-thickness: 2px; }
 }
 
 .grid { display: grid; gap: clamp(1rem, 0.6rem + 1.4vw, 1.75rem); }
-.grid-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
 .grid-3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
 .grid-4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
 
@@ -259,7 +259,31 @@ a.card:hover, .card--lift:hover { transform: translateY(-4px); border-color: rgb
   .js [data-reveal] { opacity: 1; transform: none; }
 }
 
+/* Closing call to action: text on the left, button on the right. */
+.closing { display: flex; flex-wrap: wrap; gap: 1.6rem 2rem; align-items: center; justify-content: space-between; }
+.closing > div > * + * { margin-top: 0.8rem; }
+.closing .lead { max-width: 38rem; }
+
+/* ── Small touches ────────────────────────────────────────────────────── */
+
+/* A soft cross-fade between pages, in browsers that support it. No script. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.28s; }
+}
+
+/* Candlelight: made by the script in Base.astro when someone types "candle". */
+.candlelight {
+  position: fixed; inset: 0; z-index: 90; pointer-events: none; mix-blend-mode: screen;
+  opacity: 0; transition: opacity 1.2s var(--ease);
+  background: radial-gradient(20rem circle at var(--cx, 50%) var(--cy, 35%), rgb(255 214 150 / 0.5), rgb(255 154 46 / 0.2) 35%, rgb(229 126 1 / 0.06) 60%, transparent 75%);
+  animation: dl-flicker 2.6s ease-in-out infinite;
+}
+.candlelight.on { opacity: 1; }
+@keyframes dl-flicker { 0%, 100% { filter: brightness(1); } 22% { filter: brightness(0.9); } 47% { filter: brightness(1.08); } 71% { filter: brightness(0.94); } }
+
 @media print {
-  .night { background: #fff; color: #000; }
-  header.site-header, .no-print { display: none !important; }
+  .night, .ei-surface, .candle-hero { background: #fff !important; color: #000 !important; }
+  .glow-text { color: #000; background: none; }
+  .candlelight, header.site-header { display: none !important; }
 }

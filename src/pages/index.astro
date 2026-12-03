@@ -60,7 +60,7 @@ const audiences = [
       <ul class="stat-grid" role="list">
         {stats.map((s, i) => (
           <li data-reveal style={`--d:${i * 100}ms`}>
-            <span class="stat-value">{s.value}</span>
+            <span class="stat-value" data-count={/^[\d,]+$/.test(s.value) ? "" : undefined}>{s.value}</span>
             <span class="stat-label">{s.label}</span>
             <a class="stat-source small" href={s.href}>Source: {s.source}</a>
           </li>
@@ -96,8 +96,8 @@ const audiences = [
         <h2 class="h2">ELIXIR Ireland is the recommended organisation</h2>
         <p class="lead">
           In February 2026 the European Commission's eCancer Working Group published its
-          recommendations, naming a favoured organisation for each country's node. For Ireland, it
-          is the ELIXIR-IE node.
+          recommendations. They list the organisations favoured to host a national node in some
+          countries. For Ireland, it is the ELIXIR-IE node.
         </p>
         <a class="team-strip" href={url("elixir-ireland#team")}>
           <span class="faces" aria-hidden="true">
@@ -206,7 +206,6 @@ const audiences = [
   .hero-copy h1 { font-size: clamp(2.4rem, 1.7rem + 2.8vw, 4.1rem); }
   .hero-copy .lead { max-width: 36rem; }
   .hero-copy .btn-row { margin-top: 2rem; }
-  .hero-copy :global(.status) { margin-top: 2rem; }
   .hero-copy > * { animation: rise 1s var(--ease) both; }
   .hero-copy > :nth-child(2) { animation-delay: 0.1s; }
   .hero-copy > :nth-child(3) { animation-delay: 0.2s; }
@@ -226,7 +225,7 @@ const audiences = [
   .stats { border-bottom: 1px solid var(--line); }
   .stat-grid { display: grid; gap: 2rem 2.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
   .stat-grid li { display: grid; gap: 0.4rem; align-content: start; padding-left: 1.1rem; border-left: 2px solid; border-image: linear-gradient(var(--orange), var(--lilac)) 1; }
-  .stat-value { font-size: var(--step-4); font-weight: 650; letter-spacing: -0.04em; line-height: 1; background: linear-gradient(120deg, var(--navy) 10%, var(--lilac-ink)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .stat-value { font-variant-numeric: tabular-nums; font-size: var(--step-4); font-weight: 650; letter-spacing: -0.04em; line-height: 1; background: linear-gradient(120deg, var(--navy) 10%, var(--lilac-ink)); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .stat-label { color: var(--ink-2); }
   .stat-source { color: var(--ink-2); text-decoration: none; }
   .stat-source:hover { text-decoration: underline; }

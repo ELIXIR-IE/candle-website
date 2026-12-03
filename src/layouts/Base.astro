@@ -9,7 +9,7 @@ import { url } from "../lib/url";
 // `image`: a path under public/ for the social preview (defaults to the site card).
 interface Props { title?: string; description?: string; image?: string }
 const { title, description = site.description, image = "img/social-card.png" } = Astro.props;
-const fullTitle = title ? `${title} | ${site.name}` : `${site.name}: ${site.longName}`;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | National Cancer Data Node`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(url(image), Astro.site);
 ---
@@ -22,6 +22,7 @@ const ogImage = new URL(url(image), Astro.site);
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href={url("favicon.svg")} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={url("apple-touch-icon.png")} />
     <link rel="sitemap" href={url("sitemap-index.xml")} />
     <meta name="theme-color" content="#02031c" />
     <meta property="og:type" content="website" />
@@ -41,17 +42,81 @@ const ogImage = new URL(url(image), Astro.site);
     </main>
     <Footer />
     <script>
+      import { prefersStill } from "../lib/motion";
+      import { site } from "../lib/site";
+
+      const still = prefersStill();
+
+      // Numbers marked data-count run up to their value once, when revealed.
+      // The final value is in the markup, so nothing depends on this.
+      function countUp(el: HTMLElement) {
+        const end = Number((el.textContent ?? "").replace(/,/g, ""));
+        if (still || !Number.isFinite(end) || end < 10) return;
+        const fmt = new Intl.NumberFormat("en-IE");
+        const t0 = performance.now(), ms = 1400;
+        const tick = (t: number) => {
+          const p = Math.min(1, (t - t0) / ms);
+          el.textContent = fmt.format(Math.round(end * (1 - Math.pow(1 - p, 4))));
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }
+
       // Reveal elements marked data-reveal as they scroll into view.
       const els = document.querySelectorAll<HTMLElement>("[data-reveal]");
       if (!("IntersectionObserver" in window)) {
         els.forEach((el) => el.classList.add("in"));
       } else {
         const io = new IntersectionObserver(
-          (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }),
+          (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); e.target.querySelectorAll<HTMLElement>("[data-count]").forEach(countUp); } }),
           { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
         );
         els.forEach((el) => io.observe(el));
       }
+
+      // Typing "candle" lights a candle that follows the pointer for 20
+      // seconds. Escape puts it out.
+      if (!still) {
+        let typed = "", glow: HTMLElement | null = null, timer = 0, queued = false;
+        const move = (e: PointerEvent) => {
+          if (!glow || queued) return;
+          queued = true;
+          requestAnimationFrame(() => { queued = false; glow?.style.setProperty("--cx", `${e.clientX}px`); glow?.style.setProperty("--cy", `${e.clientY}px`); });
+        };
+        const out = () => {
+          const g = glow;
+          if (!g) return;
+          glow = null;
+          window.clearTimeout(timer);
+          removeEventListener("pointermove", move);
+          g.classList.remove("on");
+          window.setTimeout(() => g.remove(), 1300);
+        };
+        const light = () => {
+          if (glow) return;
+          const g = glow = document.createElement("div");
+          g.className = "candlelight";
+          g.setAttribute("aria-hidden", "true");
+          document.body.append(g);
+          addEventListener("pointermove", move, { passive: true });
+          requestAnimationFrame(() => g.classList.add("on"));
+          timer = window.setTimeout(out, 20000);
+        };
+        addEventListener("keydown", (e) => {
+          if (e.key === "Escape") return out();
+          const t = e.target as HTMLElement | null;
+          if (e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return;
+          if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+          typed = (typed + e.key.toLowerCase()).slice(-6);
+          if (typed === "candle") light();
+        });
+      }
+
+      // For people who open the developer tools.
+      console.log(
+        `%c${site.name}%c\nThis site is open source: ${site.repo}\nOn the home page, click a light on the map. Anywhere, type "candle".`,
+        "font: 600 16px system-ui; color: #e57e01", "font: 13px system-ui",
+      );
     </script>
   </body>
 </html>

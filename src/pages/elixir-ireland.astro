@@ -176,6 +176,16 @@ const governance = [
       </ul>
     </div>
   </section>
+
+  <section class="section paper">
+    <div class="container closing" data-reveal>
+      <div>
+        <h2 class="h2">Work with us on Ireland's node</h2>
+        <p class="lead">Tell us what you need from a National Cancer Data Node and what you can contribute.</p>
+      </div>
+      <a class="btn btn-primary" href={url("get-involved")}>Get involved <Icon name="arrow" /></a>
+    </div>
+  </section>
 </Base>
 
 <style>
@@ -216,7 +226,8 @@ const governance = [
 
   /* Team */
   .team { display: grid; gap: 1.4rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); list-style: none; padding: 0; }
-  @media (min-width: 1000px) { .team { grid-template-columns: repeat(4, 1fr); } }
+  /* Wide: four across, with the last row centred. */
+  @media (min-width: 1000px) { .team { display: flex; flex-wrap: wrap; justify-content: center; } .person { flex: 0 0 calc((100% - 3 * 1.4rem) / 4); } }
   .person { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 1.6rem 1.2rem 1.4rem; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); box-shadow: 0 12px 32px -24px rgb(2 52 82 / 0.35); }
   .person img {
     width: 7.5rem; height: 7.5rem; border-radius: 50%; object-fit: cover; margin: 0 auto 1rem; display: block;

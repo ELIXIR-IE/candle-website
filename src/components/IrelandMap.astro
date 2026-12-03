@@ -1,8 +1,11 @@
 ---
 // Hero illustration: the island of Ireland as a network of lights.
 // Outline from src/data/ireland-outline.json (Natural Earth, regenerate with
-// scripts/ireland-outline.mjs). Pure SVG + CSS animation, no script; all
-// motion stops under prefers-reduced-motion.
+// scripts/ireland-outline.mjs). The drawing and its entrance are SVG + CSS.
+// The script at the bottom adds the touchable layer: lights wobble on springs
+// as the pointer sweeps past, links stay attached, and a click sends a signal
+// across the island and on to Europe. All motion stops under
+// prefers-reduced-motion, and the map is complete without JavaScript.
 //
 // Orange lights: cities with cancer centres (the NCCP designated centres are
 // in Dublin, Cork, Galway, Limerick and Waterford; Belfast and Derry host
@@ -31,7 +34,7 @@ function curve([x1, y1]: XY, [x2, y2]: XY, bend = 0.12): string {
   const dx = x2 - x1, dy = y2 - y1;
   return `M${x1} ${y1}Q${(mx - dy * bend).toFixed(1)} ${(my + dx * bend).toFixed(1)} ${x2} ${y2}`;
 }
-const links = pairs.map(([a, b], i) => ({ d: curve(c[a], c[b], i % 2 ? 0.1 : -0.1), i }));
+const links = pairs.map(([a, b], i) => { const k = i % 2 ? 0.1 : -0.1; return { d: curve(c[a], c[b], k), i, a, b, k }; });
 
 // Links reaching out to Europe (beyond the right-hand edge).
 const W = 470, H = 410;
@@ -41,7 +44,7 @@ const europe = [
   { from: "Waterford", to: [W + 30, 330] as XY },
 ].map((e, i) => {
   const [x1, y1] = c[e.from], [x2, y2] = e.to;
-  return { d: `M${x1} ${y1}C${x1 + 80} ${y1 - 30 + i * 20} ${x2 - 110} ${y2 + 20 - i * 15} ${x2} ${y2}`, i };
+  return { d: `M${x1} ${y1}C${x1 + 80} ${y1 - 30 + i * 20} ${x2 - 110} ${y2 + 20 - i * 15} ${x2} ${y2}`, i, from: e.from, to: `${x2} ${y2}` };
 });
 
 // Deterministic "stars" so the build output is stable.
@@ -77,30 +80,34 @@ const stars = Array.from({ length: 46 }, () => ({ x: +(rnd() * W).toFixed(1), y:
     <path class="coast" d={outline.d} pathLength="1" />
 
     <g class="links">
-      {links.map((l) => <path d={l.d} pathLength="1" style={`--i:${l.i}`} />)}
+      {links.map((l) => <path d={l.d} pathLength="1" style={`--i:${l.i}`} data-a={l.a} data-b={l.b} data-k={l.k} />)}
     </g>
     <g class="flow">
-      {links.map((l) => <path d={l.d} pathLength="1" style={`--i:${l.i}`} />)}
+      {links.map((l) => <path d={l.d} pathLength="1" style={`--i:${l.i}`} data-a={l.a} data-b={l.b} data-k={l.k} />)}
     </g>
 
     <g class="europe">
-      {europe.map((e) => <path d={e.d} pathLength="1" stroke="url(#eu-line)" style={`--i:${e.i}`} />)}
-      {europe.map((e) => <path class="eu-flow" d={e.d} pathLength="1" style={`--i:${e.i}`} />)}
+      {europe.map((e) => <path d={e.d} pathLength="1" stroke="url(#eu-line)" style={`--i:${e.i}`} data-from={e.from} data-to={e.to} data-i={e.i} />)}
+      {europe.map((e) => <path class="eu-flow" d={e.d} pathLength="1" style={`--i:${e.i}`} data-from={e.from} data-to={e.to} data-i={e.i} />)}
     </g>
     <text class="eu-label" x={W - 6} y={H / 2 - 20} text-anchor="end">Europe</text>
     <text class="eu-sub" x={W - 6} y={H / 2 - 4} text-anchor="end">UNCAN.eu network</text>
 
     <g class="minor">
-      {minor.map((n, i) => <circle cx={c[n][0]} cy={c[n][1]} r="2.4" style={`--i:${i}`} />)}
+      {minor.map((n, i) => <circle cx={c[n][0]} cy={c[n][1]} r="2.4" style={`--i:${i}`} data-city={n} />)}
     </g>
     <g class="major">
       {major.map((n, i) => (
-        <g style={`--i:${i}`} transform={`translate(${c[n][0]} ${c[n][1]})`}>
-          <circle class="halo" r="16" fill="url(#node-glow)" />
-          <circle class="core" r="4.2" />
+        <g style={`--i:${i}`} transform={`translate(${c[n][0]} ${c[n][1]})`} data-city={n}>
+          <g class="bob">
+            <circle class="halo" r="16" fill="url(#node-glow)" />
+            <circle class="core" r="4.2" />
+          </g>
         </g>
       ))}
     </g>
+    <g class="signal" aria-hidden="true"></g>
+    <text class="city-label" aria-hidden="true"></text>
   </svg>
   <figcaption class="visually-hidden">Illustration only. Orange lights mark cities with cancer centres.</figcaption>
 </figure>
@@ -143,6 +150,26 @@ const stars = Array.from({ length: 46 }, () => ({ x: +(rnd() * W).toFixed(1), y:
   .major .core { fill: #fff2df; stroke: #e57e01; stroke-width: 1.6; }
   .major .halo { transform-box: fill-box; transform-origin: center; animation: pulse 3.2s ease-in-out infinite; animation-delay: calc(var(--i) * -0.45s); }
 
+  /* Touchable layer (see the script). Elements inside .signal are made by
+     the script, so they are styled through :global(). */
+  .links path { transition: stroke 0.8s var(--ease), stroke-opacity 0.8s var(--ease); }
+  .major .core { transition: fill 0.8s var(--ease); }
+  .map svg.lit .links path { stroke: #ffd29a; stroke-opacity: 0.85; }
+  .map svg.lit .major .core { fill: #fff; }
+  .signal { pointer-events: none; }
+  .signal :global(path) {
+    fill: none; stroke: #fff2df; stroke-width: 2.2; stroke-linecap: round;
+    stroke-dasharray: 0.16 1.4; stroke-dashoffset: 0.16;
+    filter: drop-shadow(0 0 3px #ffb057);
+  }
+  .signal :global(circle) { fill: none; stroke: #ffd29a; stroke-width: 1.2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+  .city-label {
+    font-family: var(--font); font-size: 11px; font-weight: 600; fill: #fff2df;
+    paint-order: stroke; stroke: #02031c; stroke-width: 3px; stroke-linejoin: round;
+    opacity: 0; transition: opacity 0.25s var(--ease); pointer-events: none;
+  }
+  .city-label.on { opacity: 1; }
+
   @keyframes draw { to { stroke-dashoffset: 0; } }
   @keyframes flow { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
   @keyframes appear { to { opacity: 1; } }
@@ -157,3 +184,202 @@ const stars = Array.from({ length: 46 }, () => ({ x: +(rnd() * W).toFixed(1), y:
     .major .halo, .stars circle { animation: none; }
   }
 </style>
+
+<script>
+  // The touchable layer. Nothing runs until the pointer first reaches the
+  // map, and the frame loop stops as soon as every spring has settled.
+  import { prefersStill, finePointer, spring } from "../lib/motion";
+
+  type Node = { name: string; el: SVGElement; major: boolean; x0: number; y0: number; ox: number; oy: number; vx: number; vy: number; tx: number; ty: number };
+
+  const fig = document.querySelector<HTMLElement>(".map");
+  const svg = fig?.querySelector<SVGSVGElement>("svg");
+
+  if (fig && svg && !prefersStill()) {
+    const hover = finePointer();
+    const nodes = new Map<string, Node>();
+    svg.querySelectorAll<SVGElement>("[data-city]").forEach((el) => {
+      const major = el.tagName.toLowerCase() === "g";
+      let x0: number, y0: number;
+      if (major) {
+        const m = /translate\(([-\d.]+)[ ,]+([-\d.]+)\)/.exec(el.getAttribute("transform") ?? "");
+        x0 = m ? +m[1] : 0; y0 = m ? +m[2] : 0;
+      } else {
+        x0 = +(el.getAttribute("cx") ?? 0); y0 = +(el.getAttribute("cy") ?? 0);
+      }
+      const target = major ? el.querySelector<SVGElement>(".bob") ?? el : el;
+      nodes.set(el.dataset.city ?? "", { name: el.dataset.city ?? "", el: target, major, x0, y0, ox: 0, oy: 0, vx: 0, vy: 0, tx: 0, ty: 0 });
+    });
+
+    const links = [...svg.querySelectorAll<SVGPathElement>(".links path, .flow path")];
+    const euro = [...svg.querySelectorAll<SVGPathElement>(".europe path")];
+    const stars = svg.querySelector<SVGGElement>(".stars");
+    const signal = svg.querySelector<SVGGElement>(".signal")!;
+    const label = svg.querySelector<SVGTextElement>(".city-label")!;
+
+    // The network as a graph, for the signal.
+    const edges = [...svg.querySelectorAll<SVGPathElement>(".links path")].map((p) => ({ a: p.dataset.a!, b: p.dataset.b!, path: p }));
+    const pos = (n: Node): [number, number] => [n.x0 + n.ox, n.y0 + n.oy];
+
+    // Same curve as the build-time one, from live positions.
+    const curve = (a: Node, b: Node, k: number) => {
+      const [x1, y1] = pos(a), [x2, y2] = pos(b);
+      const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = x2 - x1, dy = y2 - y1;
+      return `M${x1.toFixed(1)} ${y1.toFixed(1)}Q${(mx - dy * k).toFixed(1)} ${(my + dx * k).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+    };
+    const euroCurve = (n: Node, to: string, i: number) => {
+      const [x1, y1] = pos(n), [x2, y2] = to.split(" ").map(Number);
+      return `M${x1.toFixed(1)} ${y1.toFixed(1)}C${(x1 + 80).toFixed(1)} ${(y1 - 30 + i * 20).toFixed(1)} ${x2 - 110} ${y2 + 20 - i * 15} ${x2} ${y2}`;
+    };
+
+    // Pointer in SVG units.
+    const toSvg = (e: PointerEvent | MouseEvent): [number, number] => {
+      const m = svg.getScreenCTM();
+      if (!m) return [0, 0];
+      const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
+      return [p.x, p.y];
+    };
+    const nearest = (x: number, y: number, within: number): Node | null => {
+      let best: Node | null = null, bd = within;
+      nodes.forEach((n) => { const [nx, ny] = pos(n); const d = Math.hypot(nx - x, ny - y); if (d < bd) { bd = d; best = n; } });
+      return best;
+    };
+
+    let raf = 0, last = 0, visible = true;
+    let px = 0, py = 0, inside = false;      // pointer, SVG units
+    let sx = 0, sy = 0, stx = 0, sty = 0;    // star drift and its target
+
+    const REACH = 74;   // how far the pointer's wake carries
+    const LEAN = 0.16;  // how far a light leans towards a resting pointer
+
+    function frame(t: number) {
+      const dt = Math.min(0.032, (t - last) / 1000 || 0.016);
+      last = t;
+      let moving = false;
+      nodes.forEach((n) => {
+        n.tx = 0; n.ty = 0;
+        if (inside) {
+          const dx = px - n.x0, dy = py - n.y0, w = Math.max(0, 1 - Math.hypot(dx, dy) / REACH);
+          n.tx = dx * LEAN * w; n.ty = dy * LEAN * w;
+        }
+        [n.ox, n.vx] = spring(n.ox, n.vx, n.tx, dt);
+        [n.oy, n.vy] = spring(n.oy, n.vy, n.ty, dt);
+        if (Math.abs(n.ox - n.tx) + Math.abs(n.oy - n.ty) + Math.abs(n.vx) + Math.abs(n.vy) > 0.05) moving = true;
+        else { n.ox = n.tx; n.oy = n.ty; n.vx = n.vy = 0; }
+        n.el.style.translate = `${n.ox.toFixed(2)}px ${n.oy.toFixed(2)}px`;
+      });
+      for (const p of links) {
+        const a = nodes.get(p.dataset.a!), b = nodes.get(p.dataset.b!);
+        if (a && b) p.setAttribute("d", curve(a, b, +p.dataset.k!));
+      }
+      for (const p of euro) {
+        const n = nodes.get(p.dataset.from!);
+        if (n) p.setAttribute("d", euroCurve(n, p.dataset.to!, +p.dataset.i!));
+      }
+      sx += (stx - sx) * 0.06; sy += (sty - sy) * 0.06;
+      if (Math.abs(stx - sx) + Math.abs(sty - sy) > 0.02) moving = true;
+      if (stars) stars.style.translate = `${sx.toFixed(2)}px ${sy.toFixed(2)}px`;
+      raf = moving && visible ? requestAnimationFrame(frame) : 0;
+    }
+    const wake = () => { if (!raf && visible) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) wake(); }).observe(svg);
+
+    // A light flares and gets a small kick.
+    function flare(n: Node, delay: number, kx = 0, ky = 0) {
+      const ring = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      ring.setAttribute("cx", String(n.x0)); ring.setAttribute("cy", String(n.y0)); ring.setAttribute("r", n.major ? "6" : "4");
+      signal.append(ring);
+      ring.animate([{ opacity: 0.9, transform: "scale(1)" }, { opacity: 0, transform: "scale(4.2)" }], { duration: 900, delay, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }).onfinish = () => ring.remove();
+      window.setTimeout(() => { n.vx += kx; n.vy += ky; wake(); }, delay);
+    }
+    // A bright dash runs along one path, in either direction.
+    function run(path: SVGPathElement, delay: number, reverse = false, duration = 420) {
+      const dash = path.cloneNode() as SVGPathElement;
+      dash.removeAttribute("style"); dash.removeAttribute("class"); dash.removeAttribute("stroke");
+      signal.append(dash);
+      const from = reverse ? -1 : 0.16, to = reverse ? 0.16 : -1;
+      dash.animate([{ strokeDashoffset: from }, { strokeDashoffset: to }], { duration, delay, easing: "ease-in-out", fill: "backwards" }).onfinish = () => dash.remove();
+    }
+    // Breadth-first from one light: every link carries the signal once.
+    const HOP = 340;
+    function send(start: Node) {
+      const depth = new Map<string, number>([[start.name, 0]]);
+      const queue = [start.name];
+      flare(start, 0);
+      while (queue.length) {
+        const at = queue.shift()!, d = depth.get(at)!;
+        for (const e of edges) {
+          if (e.a !== at && e.b !== at) continue;
+          const other = e.a === at ? e.b : e.a;
+          if (depth.has(other)) continue;
+          depth.set(other, d + 1); queue.push(other);
+          run(e.path, d * HOP, e.b === at);
+          const from = nodes.get(at)!, to = nodes.get(other)!;
+          const len = Math.hypot(to.x0 - from.x0, to.y0 - from.y0) || 1;
+          flare(to, (d + 1) * HOP, ((to.x0 - from.x0) / len) * 55, ((to.y0 - from.y0) / len) * 55);
+        }
+      }
+      // And on to Europe from the east coast.
+      svg!.querySelectorAll<SVGPathElement>(".europe path:not(.eu-flow)").forEach((p) => {
+        const d = depth.get(p.dataset.from!);
+        if (d !== undefined) run(p, (d + 0.6) * HOP, false, 900);
+      });
+    }
+
+    // Send a signal from every orange light and the whole network lights up.
+    const sent = new Set<string>();
+    const majors = [...nodes.values()].filter((n) => n.major).length;
+    let litTimer = 0;
+    function count(n: Node) {
+      if (!n.major) return;
+      sent.add(n.name);
+      if (sent.size < majors) return;
+      sent.clear();
+      svg!.classList.add("lit");
+      window.clearTimeout(litTimer);
+      litTimer = window.setTimeout(() => svg!.classList.remove("lit"), 6000);
+    }
+
+    let labelTimer = 0;
+    function name(n: Node | null) {
+      if (!n) { label.classList.remove("on"); return; }
+      const right = n.x0 > 250;
+      label.textContent = n.name;
+      label.setAttribute("x", String(n.x0 + (right ? -11 : 11)));
+      label.setAttribute("y", String(n.y0 - 10));
+      label.setAttribute("text-anchor", right ? "end" : "start");
+      label.classList.add("on");
+    }
+
+    if (hover) {
+      let lx = 0, ly = 0, had = false;
+      fig.addEventListener("pointermove", (e) => {
+        [px, py] = toSvg(e);
+        if (had) {
+          // The pointer's wake: nearby lights pick up some of its speed.
+          const dx = Math.max(-30, Math.min(30, px - lx)), dy = Math.max(-30, Math.min(30, py - ly));
+          nodes.forEach((n) => {
+            const [nx, ny] = pos(n), w = Math.max(0, 1 - Math.hypot(nx - px, ny - py) / REACH) ** 2;
+            n.vx += dx * w * 12; n.vy += dy * w * 12;
+          });
+        }
+        lx = px; ly = py; had = true; inside = true;
+        stx = -(px / 470 - 0.5) * 9; sty = -(py / 410 - 0.5) * 9;
+        const n = nearest(px, py, 15);
+        name(n);
+        svg.style.cursor = n ? "pointer" : "";
+        wake();
+      }, { passive: true });
+      fig.addEventListener("pointerleave", () => { inside = false; had = false; stx = sty = 0; name(null); svg.style.cursor = ""; wake(); }, { passive: true });
+    }
+
+    svg.addEventListener("click", (e) => {
+      const [x, y] = toSvg(e);
+      const n = nearest(x, y, hover ? 15 : 24);
+      if (!n) return;
+      send(n); count(n);
+      if (!hover) { name(n); window.clearTimeout(labelTimer); labelTimer = window.setTimeout(() => name(null), 2200); }
+    });
+  }
+</script>

@@ -4,7 +4,7 @@ Website for **NCDN Ireland**: the work towards a National Cancer Data Node
 for Ireland, hosted by [ELIXIR Ireland](https://elixir-ireland.ie/) with the
 EU [CANDLE](https://candle-project.eu/) project.
 
-**Live:** https://elixir-ie.github.io/candle-website/
+**Live:** https://ncdn.elixir-ireland.ie/
 
 National Cancer Data Nodes are proposed in the European Commission's
 [eCancer Working Group recommendations](https://doi.org/10.2777/8011798)

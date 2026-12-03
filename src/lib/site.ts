@@ -8,10 +8,14 @@ export const site = {
   description:
     "Working towards a National Cancer Data Node for Ireland: connecting cancer data holders, researchers and patients with European standards. Hosted by ELIXIR Ireland, with the EU CANDLE project.",
 
-  // The node does not formally exist yet. Every page shows this line.
+  // Ireland's standing, from the European Commission's eCancer Working Group
+  // recommendations (2026, section 2.3.3: "Specific organisations are
+  // favoured in some countries ... Ireland: ELIXIR-IE node"). Shown by
+  // StatusNote and in the footer. Keep the report's word, "favoured".
   status:
-    "NCDN Ireland is a community initiative preparing for a National Cancer Data Node. No national designation has been made yet.",
-  statusShort: "In development",
+    "The European Commission's eCancer Working Group lists the ELIXIR-IE node as the favoured organisation for Ireland's National Cancer Data Node.",
+  statusShort: "Recommended",
+  statusSource: "https://doi.org/10.2777/8011798",
 
   contact: {
     email: "elixir@ul.ie",

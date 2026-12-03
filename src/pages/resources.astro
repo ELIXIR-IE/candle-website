@@ -2,23 +2,21 @@
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
 import Icon from "../components/Icon.astro";
+import SectionNav from "../components/SectionNav.astro";
 import { getResources, RESOURCE_KINDS, resourceKindLabel } from "../lib/data";
 import { site } from "../lib/site";
 
 const all = getResources();
 const groups = RESOURCE_KINDS.map((k) => ({ kind: k, label: resourceKindLabel[k], items: all.filter((r) => r.kind === k) })).filter((g) => g.items.length);
+const toc = groups.map((g) => ({ id: g.kind, label: g.label }));
 ---
 <Base title="Resources" description="Reports, standards, tools and training relevant to building a National Cancer Data Node in Ireland.">
   <PageHero
-    title="Reading, standards and tools"
+    title="Resources"
     lead="Key policy documents, CANDLE Ireland outputs, data standards and tools for anyone working on cancer data in Ireland."
-  >
-    <nav class="jump" aria-label="Resource groups">
-      {groups.map((g) => <a href={`#${g.kind}`}>{g.label}</a>)}
-    </nav>
-  </PageHero>
+  />
 
-  <div class="paper">
+  <SectionNav items={toc}>
     {groups.map((g, gi) => (
       <section class:list={["section section--tight", gi % 2 ? "paper-2" : "paper"]} id={g.kind} aria-labelledby={`${g.kind}-h`}>
         <div class="container">
@@ -38,21 +36,18 @@ const groups = RESOURCE_KINDS.map((k) => ({ kind: k, label: resourceKindLabel[k]
         </div>
       </section>
     ))}
-  </div>
+  </SectionNav>
 
   <section class="section night aurora">
     <div class="container suggest" data-reveal>
-      <h2 class="h2">Know something that belongs here?</h2>
-      <p class="lead">Suggest a public report, standard, tool or course, and we will add it.</p>
-      <a class="btn btn-primary" href={`${site.repo}/issues/new/choose`}>Suggest a resource <Icon name="github" /></a>
+      <h2 class="h2">Suggest a resource</h2>
+      <p class="lead">Send us a public report, standard, tool or course to add to this page.</p>
+      <a class="btn btn-primary" href={`${site.repo}/issues/new/choose`}>Suggest on GitHub <Icon name="github" /></a>
     </div>
   </section>
 </Base>
 
 <style>
-  .jump { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem !important; }
-  .jump a { padding: 0.45rem 0.95rem; border-radius: 999px; border: 1px solid var(--night-line); text-decoration: none; background: rgb(255 255 255 / 0.04); font-size: 0.95rem; }
-  .jump a:hover { background: rgb(175 125 185 / 0.18); }
   .group-title { margin-bottom: 1.8rem; font-size: var(--step-2); }
   .res { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); list-style: none; padding: 0; }
   .res-card { height: 100%; display: flex; flex-direction: column; }

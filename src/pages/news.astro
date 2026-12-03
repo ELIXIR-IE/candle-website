@@ -15,7 +15,7 @@ const upcoming = events.filter((e) => (e.endDate ?? e.date) >= today);
 const past = events.filter((e) => (e.endDate ?? e.date) < today).reverse();
 ---
 <Base title="News and events" description="News and events from NCDN Ireland and the work towards a National Cancer Data Node for Ireland.">
-  <PageHero title="What is happening" lead="Updates on Ireland's work towards a National Cancer Data Node, and meetings you can join." />
+  <PageHero title="News and events" lead="Updates on Ireland's work towards a National Cancer Data Node, and meetings you can join." />
 
   <section class="section paper" id="events" aria-labelledby="events-h">
     <div class="container">
@@ -36,9 +36,9 @@ const past = events.filter((e) => (e.endDate ?? e.date) < today).reverse();
           ))}
         </ul>
       ) : (
-        <EmptyState icon="calendar" title="No events announced yet">
-          Meetings and webinars will appear here once they are confirmed. Running a cancer data event
-          in Ireland? <a href={mailto("NCDN Ireland: event")}>Let us know</a>.
+        <EmptyState icon="calendar" title="Events will be listed here">
+          Meetings and webinars will appear here once they are confirmed. To list a cancer data
+          event in Ireland, <a href={mailto("NCDN Ireland: event")}>email us</a>.
         </EmptyState>
       )}
       {past.length > 0 && (
@@ -64,7 +64,7 @@ const past = events.filter((e) => (e.endDate ?? e.date) < today).reverse();
           </li>
         ))}
       </ol>
-      <p class="small muted submit">Have news for this page? <a href={`${site.repo}/issues/new/choose`}>Submit it on GitHub</a> or <a href={mailto("NCDN Ireland: news")}>email us</a>.</p>
+      <p class="small muted submit">To add news, <a href={`${site.repo}/issues/new/choose`}>submit it on GitHub</a> or <a href={mailto("NCDN Ireland: news")}>email us</a>.</p>
     </div>
   </section>
 </Base>

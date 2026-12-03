@@ -17,8 +17,8 @@ Entries live in `src/data/ecosystem.yaml`. They appear as cards on
 - **Describe, do not claim.** Say what the organisation is and does, in
   facts you can source from its own website. Do not write that it supports,
   endorses, partners with or has joined NCDN Ireland unless it has said so
-  publicly. The page carries a "listing is not endorsement" note; keep the
-  copy consistent with it.
+  publicly. The page presents the list as a map of Ireland's cancer data
+  landscape; keep the copy consistent with that.
 - **Verified links only.** Open the website before adding it. If unsure,
   leave `website` out; the card still renders.
 - **Logos from the source only.** Take the logo from the organisation's own

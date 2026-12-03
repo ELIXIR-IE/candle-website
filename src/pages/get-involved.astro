@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
 import Icon from "../components/Icon.astro";
+import SectionNav from "../components/SectionNav.astro";
 import { getFunctions } from "../lib/data";
 import { site, mailto } from "../lib/site";
 import { url } from "../lib/url";
@@ -9,9 +10,9 @@ import { url } from "../lib/url";
 const fns = getFunctions();
 
 const ways = [
-  { icon: "mail", title: "Join the conversation", text: "Email us to be added to the NCDN Ireland contact list. We will share meetings, news and calls for input.", cta: "Email us", href: mailto("NCDN Ireland: please add me") },
-  { icon: "catalogue", title: "Tell us about your data", text: "Hold or use cancer data? Tell us what it is and what would help. Only a description: no data changes hands.", cta: "Describe a dataset", href: mailto("NCDN Ireland: a cancer dataset") },
-  { icon: "code", title: "Share a tool or resource", text: "Built a pipeline, standard mapping, training course or tool others could reuse? Suggest it for the Resources page.", cta: "Suggest on GitHub", href: `${site.repo}/issues/new/choose` },
+  { icon: "mail", title: "Join the contact list", text: "Email us to join the NCDN Ireland contact list for meetings, news and calls for input.", cta: "Email us", href: mailto("NCDN Ireland: please add me") },
+  { icon: "catalogue", title: "Tell us about your data", text: "Send a short description of a cancer dataset you hold or use, and what would help you work with it.", cta: "Describe a dataset", href: mailto("NCDN Ireland: a cancer dataset") },
+  { icon: "code", title: "Share a tool or resource", text: "Suggest a pipeline, data mapping, training course or tool that others could reuse, for the Resources page.", cta: "Suggest on GitHub", href: `${site.repo}/issues/new/choose` },
   { icon: "calendar", title: "Come to an event", text: "We will list meetings, webinars and training as they are confirmed.", cta: "See events", href: url("news#events") },
 ];
 
@@ -25,14 +26,20 @@ const who = [
   "Policymakers and health service planners",
   "Members of ELIXIR Ireland working on human or health data",
 ];
+const toc = [
+  { id: "ways", label: "Ways to take part" },
+  { id: "needs", label: "What a node needs" },
+  { id: "who", label: "Who we want to hear from" },
+];
 ---
 <Base title="Get involved" description="How the cancer data community in Ireland can shape and contribute to a National Cancer Data Node.">
   <PageHero
-    title="Help shape Ireland's cancer data node"
-    lead="We are starting with the cancer data community in and around ELIXIR Ireland: people who understand the data, the tools and the needs. Tell us what you need from a national node, and what you could bring to it."
+    title="Get involved"
+    lead="We are starting with the cancer data community in and around ELIXIR Ireland. Tell us what you need from a national node and what you can contribute."
   />
 
-  <section class="section paper">
+  <SectionNav items={toc}>
+  <section class="section paper" id="ways">
     <div class="container">
       <ul class="grid grid-4 ways" role="list">
         {ways.map((w, i) => (
@@ -48,11 +55,11 @@ const who = [
     </div>
   </section>
 
-  <section class="section paper-2">
+  <section class="section paper-2" id="needs">
     <div class="container">
       <div class="section-head" data-reveal>
-        <h2 class="h2">Five functions, five ways to help</h2>
-        <p class="muted">Each of the functions proposed for National Cancer Data Nodes needs people in Ireland behind it.</p>
+        <h2 class="h2">How you can help</h2>
+        <p class="muted">Each of the five NCDN functions needs people in Ireland to carry it out.</p>
       </div>
       <ol class="needs" role="list">
         {fns.map((f, i) => (
@@ -69,11 +76,11 @@ const who = [
     </div>
   </section>
 
-  <section class="section night aurora">
+  <section class="section night aurora" id="who">
     <div class="container split">
       <div class="stack" data-reveal>
-        <h2 class="h2">If your work touches cancer data, you belong here</h2>
-        <p class="lead">From the clinic to the command line. You do not need to be a data expert, and you do not need to be in an ELIXIR Ireland member institution.</p>
+        <h2 class="h2">Who we want to hear from</h2>
+        <p class="lead">Anyone in Ireland who works with cancer data, in any role and at any organisation.</p>
         <a class="btn btn-primary" href={mailto("NCDN Ireland: please add me")}>Get in touch <Icon name="mail" /></a>
       </div>
       <ul class="who" role="list" data-reveal style="--d:150ms">
@@ -81,9 +88,11 @@ const who = [
       </ul>
     </div>
   </section>
+  </SectionNav>
 </Base>
 
 <style>
+  .ways { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
   .ways .card { display: flex; flex-direction: column; }
   .ways h2 { margin-top: 1rem; }
   .go { margin-top: auto !important; padding-top: 0.8rem; display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; }

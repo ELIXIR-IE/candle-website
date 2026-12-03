@@ -45,7 +45,7 @@
     catalogues and HealthData@EU.
   ask: >-
     Tell us about cancer datasets you hold or use, so they can be described
-    and found, without moving any data.
+    and found. The data stays where it is.
 
 - id: common-variables
   title: Advise on common variables for cancer datasets

@@ -1,13 +1,13 @@
 ---
-// The agreed status line (src/lib/site.ts). Shown on every page that talks
-// about the node, so nobody reads the site as a formal designation.
+// Ireland's standing in one line, with its source (src/lib/site.ts):
+// the eCancer Working Group recommendations favour the ELIXIR-IE node.
 import { site } from "../lib/site";
 interface Props { compact?: boolean }
 const { compact = false } = Astro.props;
 ---
 <p class:list={["status", { compact }]} role="note">
   <span class="dot" aria-hidden="true"></span>
-  <span><strong>{site.statusShort}.</strong> {site.status}</span>
+  <span><strong>{site.statusShort}.</strong> {site.status} <a href={site.statusSource}>Read the report</a></span>
 </p>
 
 <style>

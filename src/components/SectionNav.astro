@@ -1,0 +1,138 @@
+---
+// "On this page" jump menu for the longer pages. Wrap the page's sections
+// in it:
+//
+//   <SectionNav items={[{ id: "layers", label: "How it fits together" }, ...]}>
+//     <section id="layers" class="section paper">...</section>
+//   </SectionNav>
+//
+// Every `id` must exist on a section inside (the post-build link check fails
+// otherwise). `children` add a second level (desktop only).
+//
+// Wide screens: a sticky card in a left column; section content shifts right
+// so full-width background bands still run edge to edge.
+// Narrow screens: a sticky, horizontally scrolling bar under the header.
+// The link for the section in view gets aria-current="location".
+interface Item { id: string; label: string; children?: { id: string; label: string }[] }
+interface Props { items: Item[] }
+const { items } = Astro.props;
+---
+<div class="toc-wrap">
+  <div class="toc-rail">
+    <div class="container toc-col">
+      <nav class="toc" aria-label="On this page" data-toc>
+        <p class="toc-title">On this page</p>
+        <ul role="list">
+          {items.map((it) => (
+            <li>
+              <a href={`#${it.id}`} data-toc-link={it.id}>{it.label}</a>
+              {it.children && (
+                <ul role="list" class="toc-sub">
+                  {it.children.map((c) => <li><a href={`#${c.id}`} data-toc-link={c.id}>{c.label}</a></li>)}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </div>
+  <slot />
+</div>
+
+<script>
+  function initToc() {
+    const nav = document.querySelector<HTMLElement>("[data-toc]");
+    if (!nav) return;
+    const links = [...nav.querySelectorAll<HTMLAnchorElement>("[data-toc-link]")];
+    const targets = links
+      .map((a) => document.getElementById(a.dataset.tocLink!))
+      .filter((el): el is HTMLElement => !!el);
+    let current = "";
+
+    const setCurrent = (id: string) => {
+      if (id === current) return;
+      current = id;
+      links.forEach((a) => {
+        const on = a.dataset.tocLink === id;
+        if (on) a.setAttribute("aria-current", "location");
+        else a.removeAttribute("aria-current");
+      });
+      // Mark the parent of an active sub-item too.
+      nav.querySelectorAll(".toc-sub").forEach((ul) => {
+        const parent = ul.previousElementSibling as HTMLElement | null;
+        parent?.classList.toggle("has-current", !!ul.querySelector("[aria-current]"));
+      });
+      // On the horizontal bar, keep the active link in view.
+      const active = links.find((a) => a.dataset.tocLink === id && a.offsetParent);
+      if (active && getComputedStyle(nav).overflowX === "auto") {
+        nav.scrollTo({ left: active.offsetLeft - 16, behavior: "smooth" });
+      }
+    };
+
+    // The section in view is the last one whose top has passed 35% of the viewport.
+    const update = () => {
+      const line = window.innerHeight * 0.35;
+      let id = targets[0]?.id ?? "";
+      for (const t of targets) if (t.getBoundingClientRect().top <= line) id = t.id;
+      setCurrent(id);
+    };
+    let ticking = false;
+    window.addEventListener("scroll", () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(() => { update(); ticking = false; }); }
+    }, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  }
+  initToc();
+</script>
+
+<style>
+  .toc-title { font-weight: 600; font-size: 0.95rem; color: var(--ink); margin-bottom: 0.6rem; }
+  .toc ul { list-style: none; padding: 0; margin: 0; }
+  .toc a { display: block; text-decoration: none; color: var(--ink-2); line-height: 1.35; }
+  .toc a:hover { color: var(--ink); }
+  .toc a[aria-current] { color: var(--orange-ink); font-weight: 600; }
+
+  /* ── Wide screens: sticky card in a left column ─────────────────────── */
+  @media (min-width: 1100px) {
+    .toc-wrap { position: relative; }
+    .toc-rail { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+    .toc-col { height: 100%; }
+    .toc {
+      position: sticky; top: 6.4rem; width: 15rem; margin-top: 3.5rem;
+      max-height: calc(100vh - 8rem); overflow-y: auto;
+      pointer-events: auto;
+      padding: 1.1rem 1.1rem 1.2rem; border-radius: var(--radius);
+      background: rgb(255 255 255 / 0.96); border: 1px solid var(--line);
+      box-shadow: 0 1px 2px rgb(16 18 58 / 0.05), 0 18px 40px -24px rgb(16 18 58 / 0.35);
+      backdrop-filter: blur(8px);
+    }
+    .toc > ul > li + li { margin-top: 0.15rem; }
+    .toc a { padding: 0.42rem 0.7rem; border-left: 2px solid var(--line); font-size: 0.95rem; }
+    .toc a[aria-current], .toc a.has-current { border-left-color: var(--orange); }
+    .toc a.has-current { color: var(--ink); font-weight: 600; }
+    .toc-sub a { padding: 0.28rem 0.7rem 0.28rem 1.4rem; font-size: 0.86rem; }
+
+    /* Shift section content right, clear of the menu. Backgrounds stay full width. */
+    .toc-wrap :global(.section > .container) { padding-left: calc(15rem + clamp(2rem, 1rem + 2vw, 3.5rem)); }
+  }
+
+  /* ── Narrow screens: sticky horizontal bar under the header ─────────── */
+  @media (max-width: 1099.98px) {
+    .toc-rail {
+      position: sticky; top: 4.6rem; z-index: 40;
+      background: rgb(251 249 253 / 0.97); border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(8px);
+    }
+    .toc-col { width: 100%; }
+    .toc { display: flex; align-items: center; gap: 0.5rem; overflow-x: auto; scrollbar-width: none; padding: 0.55rem var(--gutter); }
+    .toc::-webkit-scrollbar { display: none; }
+    .toc-title { display: none; }
+    .toc > ul { display: flex; gap: 0.4rem; }
+    .toc-sub { display: none; }
+    .toc a { white-space: nowrap; padding: 0.4rem 0.85rem; border-radius: 999px; font-size: 0.92rem; border: 1px solid var(--line); background: #fff; }
+    .toc a[aria-current] { background: #fff0de; border-color: #f3c58f; }
+    :global(html:has(.toc-wrap)) { scroll-padding-top: 8.5rem; }
+  }
+</style>

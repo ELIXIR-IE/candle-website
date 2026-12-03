@@ -61,8 +61,10 @@ deploy workflow rebuilds daily.
 ## 4. Style
 
 - Plain English, Irish/UK spelling, no em dashes, "Aedín" with the fada.
-- Never describe NCDN Ireland as designated, official or approved. See
-  `site.status` in `src/lib/site.ts`.
+- Describe Ireland's standing as the eCancer recommendation does: the
+  ELIXIR-IE node is the favoured organisation for Ireland. No disclaimers,
+  and no claims of a Government appointment. See `site.status` in
+  `src/lib/site.ts`.
 - Name organisations as they name themselves.
 
 ## 5. Check

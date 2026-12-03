@@ -8,9 +8,9 @@ EU [CANDLE](https://candle-project.eu/) project.
 
 National Cancer Data Nodes are proposed in the European Commission's
 [eCancer Working Group recommendations](https://doi.org/10.2777/8011798)
-(2026), which list the ELIXIR-IE node as the favoured candidate organisation
-for Ireland. No national designation has been made; this site brings the
-community together while that work goes on.
+(2026), which list the ELIXIR-IE node as the favoured organisation for
+Ireland. This site brings Ireland's cancer data community together around
+that recommendation.
 
 ## Pages
 
@@ -45,9 +45,9 @@ its fields. Step-by-step recipes (usable by people and coding agents) are in
 - `add-news-or-event`, `add-ecosystem-entry`, `add-resource`
 - `verify-site`: build, link checks and visual checks before pushing
 
-Rules for content and code are in [AGENTS.md](AGENTS.md). In short: never
-describe the node as formally designated, only link to pages you have
-checked, and never commit draft documents (PDFs, slides and Word files are
+Rules for content and code are in [AGENTS.md](AGENTS.md). In short: base
+claims about Ireland's node on the eCancer recommendation, only link to pages
+you have checked, and never commit draft documents (PDFs, slides and Word files are
 blocked by `.gitignore`).
 
 ## Build and deploy

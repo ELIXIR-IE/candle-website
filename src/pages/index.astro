@@ -99,11 +99,6 @@ const audiences = [
           recommendations, naming a favoured organisation for each country's node. For Ireland, it
           is the ELIXIR-IE node.
         </p>
-        <p class="ei-text">
-          ELIXIR Ireland is the Irish node of ELIXIR, Europe's research infrastructure for life
-          science data. It brings expertise in data standards, research software, training and
-          secure data processing.
-        </p>
         <a class="team-strip" href={url("elixir-ireland#team")}>
           <span class="faces" aria-hidden="true">
             {["aedin-culhane", "pilib-o-broin", "laura-whelan", "gavin-farrell", "maria-doyle", "anmol-kiran", "lars-jermiin"].map((p) => <img src={url(`img/elixir/people/${p}.webp`)} alt="" width="44" height="44" loading="lazy" />)}
@@ -250,7 +245,6 @@ const audiences = [
   .ei-band .h2 { color: #fff; }
   .ei-band .lead { color: #d3e2ee; }
   .ei-logo { width: clamp(130px, 8rem + 3vw, 180px); height: auto; }
-  .ei-text { color: #c3d5e3; }
   .team-strip { display: inline-flex; align-items: center; gap: 0.9rem; color: #fff !important; text-decoration: none; font-weight: 600; }
   .team-strip > span:last-child { display: inline-flex; align-items: center; gap: 0.4rem; }
   .team-strip :global(svg) { width: 1em; height: 1em; transition: transform 0.25s var(--ease); }

@@ -1,0 +1,20 @@
+---
+// Credits for pictures that are not ours, listed once at the foot of a page.
+import type { CardImage } from "../lib/data";
+interface Props { items: { title: string; image: CardImage }[] }
+const credited = Astro.props.items.filter((i) => i.image.credit);
+---
+{credited.length > 0 && (
+  <details class="credits small">
+    <summary>Image credits</summary>
+    <ul role="list">
+      {credited.map((i) => <li><strong>{i.title}:</strong> {i.image.credit}</li>)}
+    </ul>
+  </details>
+)}
+
+<style>
+  .credits { margin-top: 2.5rem; color: var(--ink-2); }
+  .credits summary { cursor: pointer; font-weight: 600; width: max-content; }
+  .credits ul { list-style: none; padding: 0; margin-top: 0.7rem; display: grid; gap: 0.35rem; }
+</style>

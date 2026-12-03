@@ -14,7 +14,10 @@ export function url(path = ""): string {
 
 /** True when `slug` is the page being rendered. */
 export function isCurrent(slug: string, pathname: string): boolean {
-  return pathname.replace(/\/+$/, "") === url(slug).replace(/\/+$/, "");
+  // A section's own pages (news/site-launch/) count as current for it too.
+  const here = pathname.replace(/\/+$/, "");
+  const target = url(slug).replace(/\/+$/, "");
+  return here === target || here.startsWith(`${target}/`);
 }
 
 /** Minimal inline Markdown for short data-file text: [links](url), **bold**, *italic*. */

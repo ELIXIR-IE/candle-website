@@ -12,11 +12,11 @@ const fns = getFunctions();
   <ol class="fn-cards" role="list">
     {fns.map((f, i) => (
       <li class="card card--lift" data-reveal style={`--d:${i * 90}ms`}>
-        <div class="fn-top">
+        <span class="num" aria-hidden="true">0{i + 1}</span>
+        <div class="card-head">
           <span class="icon-disc"><Icon name={f.icon} /></span>
-          <span class="num" aria-hidden="true">0{i + 1}</span>
+          <h3>{f.short}</h3>
         </div>
-        <h3>{f.short}</h3>
         <p class="muted">{f.title}.</p>
       </li>
     ))}
@@ -38,9 +38,10 @@ const fns = getFunctions();
 
 <style>
   .fn-cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr)); list-style: none; padding: 0; }
-  .fn-top { display: flex; justify-content: space-between; align-items: flex-start; }
-  .num { font-size: 2.4rem; font-weight: 700; line-height: 1; letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 1px var(--accent-2); opacity: 0.7; }
-  .fn-cards h3 { margin-top: 1.4rem; }
+  .fn-cards .card { padding-top: 2.6rem; }
+  .num { position: absolute; top: 0.9rem; right: 1.1rem; font-size: 1.6rem; font-weight: 700; line-height: 1; letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 1px var(--accent-2); opacity: 0.7; }
+  .fn-cards .card-head { align-items: flex-start; }
+  .fn-cards .card-head h3 { font-size: 1.12rem; padding-top: 0.35rem; }
 
   .fn-detail { list-style: none; padding: 0; display: grid; gap: 0; }
   .fn-detail li { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1.2rem; }

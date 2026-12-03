@@ -1,0 +1,11 @@
+---
+// A page for each news item with a `body` in src/data/news.yaml.
+import FeedArticle from "../../components/FeedArticle.astro";
+import { getNews, type NewsItem } from "../../lib/data";
+
+export function getStaticPaths() {
+  return getNews().filter((n) => n.body).map((n) => ({ params: { id: n.id }, props: { item: n } }));
+}
+const { item } = Astro.props as { item: NewsItem };
+---
+<FeedArticle item={item} />

@@ -2,7 +2,6 @@
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
 import Icon from "../components/Icon.astro";
-import SectionNav from "../components/SectionNav.astro";
 import { getFunctions } from "../lib/data";
 import { site, mailto } from "../lib/site";
 import { url } from "../lib/url";
@@ -13,7 +12,7 @@ const ways = [
   { icon: "mail", title: "Join the contact list", text: "Email us to join the NCDN Ireland contact list for meetings, news and calls for input.", cta: "Email us", href: mailto("NCDN Ireland: please add me") },
   { icon: "catalogue", title: "Tell us about your data", text: "Send a short description of a cancer dataset you hold or use, and what would help you work with it.", cta: "Describe a dataset", href: mailto("NCDN Ireland: a cancer dataset") },
   { icon: "code", title: "Share a tool or resource", text: "Suggest a pipeline, data mapping, training course or tool that others could reuse, for the Resources page.", cta: "Suggest on GitHub", href: `${site.repo}/issues/new/choose` },
-  { icon: "calendar", title: "Come to an event", text: "We will list meetings, webinars and training as they are confirmed.", cta: "See events", href: url("news#events") },
+  { icon: "calendar", title: "Come to an event", text: "Forums, symposia and training on cancer data across the island of Ireland.", cta: "See events", href: url("events") },
 ];
 
 const who = [
@@ -26,11 +25,6 @@ const who = [
   "Policymakers and health service planners",
   "Members of ELIXIR Ireland working on human or health data",
 ];
-const toc = [
-  { id: "ways", label: "Ways to take part" },
-  { id: "needs", label: "What a node needs" },
-  { id: "who", label: "Who we want to hear from" },
-];
 ---
 <Base title="Get involved" description="How the cancer data community in Ireland can shape and contribute to a National Cancer Data Node.">
   <PageHero
@@ -38,14 +32,15 @@ const toc = [
     lead="We are starting with the cancer data community in and around ELIXIR Ireland. Tell us what you need from a national node and what you can contribute."
   />
 
-  <SectionNav items={toc}>
   <section class="section paper" id="ways">
     <div class="container">
       <ul class="grid grid-4 ways" role="list">
         {ways.map((w, i) => (
           <li class="card" data-reveal style={`--d:${i * 90}ms`}>
-            <span class="icon-disc"><Icon name={w.icon} /></span>
-            <h2 class="h3">{w.title}</h2>
+            <div class="card-head">
+              <span class="icon-disc"><Icon name={w.icon} /></span>
+              <h2>{w.title}</h2>
+            </div>
             <p class="muted">{w.text}</p>
             <a class="go" href={w.href}>{w.cta} <Icon name="arrow" /></a>
           </li>
@@ -88,13 +83,11 @@ const toc = [
       </ul>
     </div>
   </section>
-  </SectionNav>
 </Base>
 
 <style>
-  .ways { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+  .ways { grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
   .ways .card { display: flex; flex-direction: column; }
-  .ways h2 { margin-top: 1rem; }
   .go { margin-top: auto !important; padding-top: 0.8rem; display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; }
   .go :global(svg) { width: 1.05em; height: 1.05em; transition: transform 0.2s; }
   .go:hover :global(svg) { transform: translateX(3px); }

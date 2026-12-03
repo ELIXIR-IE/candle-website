@@ -30,8 +30,7 @@ const year = new Date().getFullYear();
       <div>
         <h2 class="col-title">Hosted by</h2>
         <a class="host" href={site.host.url}>
-          <img src={url("img/logos/elixir-ie-mark.png")} alt="" width="44" height="44" loading="lazy" />
-          <span>ELIXIR Ireland</span>
+          <img src={url("img/logos/elixir-ireland-white.png")} alt="ELIXIR Ireland" width="344" height="237" loading="lazy" />
         </a>
         <h2 class="col-title">With</h2>
         <a class="candle" href={site.candle.url}>
@@ -68,7 +67,7 @@ const year = new Date().getFullYear();
   nav a { text-decoration: none; }
   nav a:hover { text-decoration: underline; }
   .host { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--night-text) !important; text-decoration: none; font-weight: 600; }
-  .host img { width: 44px; height: 44px; margin: -6px; }
+  .host img { width: auto; height: 4.2rem; }
   .candle img { width: 150px; height: auto; }
   .funding { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--night-line); display: grid; gap: 1.2rem; align-items: center; }
   @media (min-width: 820px) { .funding { grid-template-columns: auto 1fr; gap: 2rem; } }

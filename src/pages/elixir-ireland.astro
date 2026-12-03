@@ -26,28 +26,30 @@ const brings = [
   { icon: "globe", title: "European links", text: "Connects Irish researchers to the ELIXIR Hub and nodes in 23 member states, and works with EOSC Ireland on open science infrastructure." },
 ];
 
+// Emails as published on elixir-ireland.ie/about.
 const team = [
-  { name: "Aedín Culhane", role: "Head of Node", org: "University of Limerick", photo: "aedin-culhane" },
-  { name: "Pilib Ó Broin", role: "Deputy Head of Node", org: "University of Galway", photo: "pilib-o-broin" },
-  { name: "Laura Whelan", role: "Deputy Head of Node", org: "RCSI", photo: "laura-whelan" },
-  { name: "Gavin Farrell", role: "Node Coordinator", org: "University of Limerick", photo: "gavin-farrell" },
-  { name: "Maria Doyle", role: "Training Coordinator", org: "University of Limerick", photo: "maria-doyle" },
-  { name: "Anmol Kiran", role: "Technical Coordinator", org: "University College Cork", photo: "anmol-kiran" },
-  { name: "Lars Jermiin", role: "Research Data Management Coordinator", org: "University of Galway", photo: "lars-jermiin" },
+  { name: "Aedín Culhane", role: "Head of Node", org: "University of Limerick", photo: "aedin-culhane", email: "aedin.culhane@ul.ie" },
+  { name: "Pilib Ó Broin", role: "Deputy Head of Node", org: "University of Galway", photo: "pilib-o-broin", email: "pilib.obroin@universityofgalway.ie" },
+  { name: "Laura Whelan", role: "Deputy Head of Node", org: "RCSI", photo: "laura-whelan", email: "laurawhelan@rcsi.ie" },
+  { name: "Gavin Farrell", role: "Node Coordinator", org: "University of Limerick", photo: "gavin-farrell", email: "gavin.farrell@ul.ie" },
+  { name: "Maria Doyle", role: "Training Coordinator", org: "University of Limerick", photo: "maria-doyle", email: "maria.doyle@ul.ie" },
+  { name: "Anmol Kiran", role: "Technical Coordinator", org: "University College Cork", photo: "anmol-kiran", email: "anmol.kiran@gmail.com" },
+  { name: "Lars Jermiin", role: "Research Data Management Coordinator", org: "University of Galway", photo: "lars-jermiin", email: "Lars.Jermiin@universityofgalway.ie" },
 ];
 
+// Websites as linked from elixir-ireland.ie/about.
 const members = [
-  { name: "University of Limerick", logo: "ul.jpg", lead: true },
-  { name: "Dublin City University", logo: "dcu.png" },
-  { name: "Irish Centre for High-End Computing", logo: "ichec.jpg" },
-  { name: "Munster Technological University", logo: "mtu.png" },
-  { name: "Royal College of Surgeons in Ireland", logo: "rcsi.jpg" },
-  { name: "South East Technological University", logo: "setu.svg" },
-  { name: "Technological University Dublin", logo: "tud.svg" },
-  { name: "Trinity College Dublin", logo: "tcd.png" },
-  { name: "University College Cork", logo: "ucc.jpg" },
-  { name: "University College Dublin", logo: "ucd.png" },
-  { name: "University of Galway", logo: "galway.png" },
+  { name: "University of Limerick", logo: "ul.jpg", url: "https://www.ul.ie/", lead: true },
+  { name: "Dublin City University", logo: "dcu.png", url: "https://www.dcu.ie/" },
+  { name: "Irish Centre for High-End Computing", logo: "ichec.jpg", url: "https://www.ichec.ie/" },
+  { name: "Munster Technological University", logo: "mtu.png", url: "https://www.mtu.ie/" },
+  { name: "Royal College of Surgeons in Ireland", logo: "rcsi.jpg", url: "https://www.rcsi.com/" },
+  { name: "South East Technological University", logo: "setu.svg", url: "https://www.setu.ie/" },
+  { name: "Technological University Dublin", logo: "tud.svg", url: "https://www.tudublin.ie/" },
+  { name: "Trinity College Dublin", logo: "tcd.png", url: "https://www.tcd.ie/" },
+  { name: "University College Cork", logo: "ucc.jpg", url: "https://www.ucc.ie/en/" },
+  { name: "University College Dublin", logo: "ucd.png", url: "https://www.ucd.ie/" },
+  { name: "University of Galway", logo: "galway.png", url: "https://www.universityofgalway.ie/" },
 ];
 
 const governance = [
@@ -130,6 +132,7 @@ const governance = [
             <h3>{p.name}</h3>
             <p class="role">{p.role}</p>
             <p class="org small">{p.org}</p>
+            <a class="mail" href={`mailto:${p.email}`} title={p.email} aria-label={`Email ${p.name}: ${p.email}`}><Icon name="mail" /></a>
           </li>
         ))}
       </ul>
@@ -144,12 +147,14 @@ const governance = [
       </div>
       <ul class="members" role="list">
         {members.map((m, i) => (
-          <li class:list={["member", { lead: m.lead }]} data-reveal style={`--d:${(i % 4) * 60}ms`}>
-            <span class="m-logo"><img src={url(`img/elixir/members/${m.logo}`)} alt="" loading="lazy" /></span>
-            <span class="m-text">
-              <span class="m-name">{m.name}</span>
-              {m.lead && <span class="lead-tag">Lead institute</span>}
-            </span>
+          <li data-reveal style={`--d:${(i % 4) * 60}ms`}>
+            <a class:list={["member", { "is-lead": m.lead }]} href={m.url}>
+              <span class="m-logo"><img src={url(`img/elixir/members/${m.logo}`)} alt="" loading="lazy" /></span>
+              <span class="m-text">
+                <span class="m-name">{m.name}</span>
+                {m.lead && <span class="lead-tag">Lead institute</span>}
+              </span>
+            </a>
           </li>
         ))}
       </ul>
@@ -162,8 +167,11 @@ const governance = [
       <ul class="gov" role="list">
         {governance.map((g, i) => (
           <li data-reveal style={`--d:${i * 90}ms`}>
-            <span class="ei-tile"><Icon name={g.icon} /></span>
-            <div><h3>{g.title}</h3><p>{g.text}</p></div>
+            <div class="gov-head">
+              <span class="ei-tile"><Icon name={g.icon} /></span>
+              <h3>{g.title}</h3>
+            </div>
+            <p>{g.text}</p>
           </li>
         ))}
       </ul>
@@ -211,7 +219,7 @@ const governance = [
   /* Team */
   .team { display: grid; gap: 1.4rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); list-style: none; padding: 0; }
   @media (min-width: 1000px) { .team { grid-template-columns: repeat(4, 1fr); } }
-  .person { text-align: center; padding: 1.6rem 1.2rem 1.4rem; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); box-shadow: 0 12px 32px -24px rgb(2 52 82 / 0.35); }
+  .person { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 1.6rem 1.2rem 1.4rem; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); box-shadow: 0 12px 32px -24px rgb(2 52 82 / 0.35); }
   .person img {
     width: 7.5rem; height: 7.5rem; border-radius: 50%; object-fit: cover; margin: 0 auto 1rem; display: block;
     box-shadow: 0 0 0 4px #fff, 0 0 0 5px var(--ei-line);
@@ -219,11 +227,27 @@ const governance = [
   .person h3 { font-size: 1.12rem; }
   .role { margin-top: 0.25rem; font-weight: 600; color: var(--ei-blue); line-height: 1.3; }
   .org { margin-top: 0.25rem; color: var(--ink-2); }
+  /* Email: a round icon button at the foot of each card. */
+  .mail {
+    margin-top: auto; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%;
+    color: var(--ei-blue); background: var(--ei-mist); border: 1px solid var(--ei-line);
+    transition: background 0.2s, color 0.2s, transform 0.2s;
+  }
+  .org { margin-bottom: 1rem; }
+  .mail :global(svg) { width: 1.2rem; height: 1.2rem; }
+  .mail:hover, .mail:focus-visible { background: var(--ei-blue); color: #fff; transform: translateY(-2px); }
 
   /* Members */
   .members { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); list-style: none; padding: 0; }
-  .member { display: flex; align-items: center; gap: 1rem; padding: 0.9rem 1.1rem; border-radius: 14px; background: #fff; border: 1px solid var(--line); }
-  .member.lead { border-color: var(--ei-blue); }
+  .members li { display: flex; }
+  .member {
+    flex: 1; display: flex; align-items: center; gap: 1rem; padding: 0.9rem 1.1rem; border-radius: 14px;
+    background: #fff; border: 1px solid var(--line); text-decoration: none; color: inherit;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  }
+  .member:hover, .member:focus-visible { border-color: var(--ei-blue); transform: translateY(-2px); box-shadow: 0 12px 26px -20px rgb(2 52 82 / 0.5); }
+  @media (prefers-reduced-motion: reduce) { .member, .mail { transition: none; } .member:hover, .mail:hover { transform: none; } }
+  .member.is-lead { border-color: var(--ei-blue); }
   .m-logo { flex: none; display: grid; place-items: center; width: 3.6rem; height: 3.6rem; }
   .m-logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
   .m-name { font-weight: 600; line-height: 1.3; color: var(--ink); }
@@ -234,9 +258,11 @@ const governance = [
   .ei-night .h2, .ei-night h3 { color: #fff; }
   .gov { list-style: none; padding: 0; margin-top: 1.8rem; display: grid; gap: 1.4rem 2.2rem; }
   @media (min-width: 900px) { .gov { grid-template-columns: repeat(3, 1fr); } }
-  .gov li { display: flex; gap: 1rem; align-items: flex-start; }
-  .gov h3 { font-size: 1.1rem; }
-  .gov p { margin-top: 0.3rem; color: #c3d5e3; }
+  /* Each body in a panel: icon and heading on one line, text below. */
+  .gov li { padding: clamp(1.3rem, 1rem + 1vw, 1.7rem); border-radius: var(--radius); background: rgb(255 255 255 / 0.06); border: 1px solid rgb(255 255 255 / 0.14); }
+  .gov-head { display: flex; align-items: center; gap: 0.85rem; }
+  .gov h3 { font-size: var(--step-1); line-height: 1.25; }
+  .gov p { margin-top: 0.8rem; color: #c3d5e3; line-height: 1.6; }
   .ei-night .ei-tile { color: #fff; background: rgb(255 255 255 / 0.1); }
 
 </style>

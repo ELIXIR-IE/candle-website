@@ -36,7 +36,8 @@ export const nav = [
   { slug: "ireland", label: "Ireland" },
   { slug: "candle", label: "CANDLE" },
   { slug: "resources", label: "Resources" },
-  { slug: "news", label: "News & events" },
+  { slug: "news", label: "News" },
+  { slug: "events", label: "Events" },
 ];
 
 export const cta = { slug: "get-involved", label: "Get involved" };

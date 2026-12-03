@@ -1,0 +1,108 @@
+---
+// A news item or event as a card with its picture. The whole card is
+// clickable: to the item's own page when it has a `body`, otherwise to its
+// source link. With neither, the card is not a link.
+//
+//   <FeedCard item={n} />                       news
+//   <FeedCard item={e} event />                 event (adds date badge and place)
+//   <FeedCard item={e} event layout="wide" />   image beside text, for the lead item
+import Icon from "./Icon.astro";
+import { formatDate, formatRange, dateBadge, type NewsItem, type EventItem } from "../lib/data";
+import { url } from "../lib/url";
+
+interface Props {
+  item: NewsItem | EventItem;
+  event?: boolean;
+  layout?: "stack" | "wide";
+  headingLevel?: 2 | 3;
+}
+const { item, event = false, layout = "stack", headingLevel = 3 } = Astro.props;
+const ev = event ? (item as EventItem) : null;
+const href = item.body ? url(`${event ? "events" : "news"}/${item.id}`) : item.url;
+const external = !item.body && !!item.url;
+const action = item.body ? "Read more" : event ? "Event page" : "Read the source";
+const badge = ev ? dateBadge(ev.date) : null;
+const H = `h${headingLevel}` as "h2" | "h3";
+const img = url(item.image.src);
+---
+<article class:list={["feed-card", layout, { linked: !!href }]}>
+  <div class="media">
+    <img class="backdrop" src={img} alt="" aria-hidden="true" loading="lazy" decoding="async" />
+    <img class="pic" src={img} alt={item.image.alt} loading="lazy" decoding="async" />
+  </div>
+  <div class="text">
+    {ev && badge ? (
+      <div class="when">
+        <span class="badge" aria-hidden="true"><span class="d">{badge.day}</span><span class="m">{badge.month}</span></span>
+        <p class="meta small stacked">
+          <span><Icon name="calendar" /><time datetime={ev.date}>{formatRange(ev.date, ev.endDate)}</time></span>
+          <span><Icon name="pin" />{ev.location}</span>
+        </p>
+      </div>
+    ) : (
+      <p class="meta small"><time datetime={item.date}>{formatDate(item.date)}</time></p>
+    )}
+    <H class="title">
+      {href ? <a href={href}>{item.title}</a> : item.title}
+    </H>
+    <p class="summary">{item.summary}</p>
+    {href && (
+      <span class="go small" aria-hidden="true">{action} <Icon name={external ? "external" : "arrow"} /></span>
+    )}
+  </div>
+</article>
+
+<style>
+  .feed-card {
+    position: relative; display: flex; flex-direction: column; height: 100%;
+    border-radius: var(--radius); overflow: hidden; background: #fff; border: 1px solid var(--line);
+    box-shadow: 0 1px 2px rgb(16 18 58 / 0.04), 0 12px 32px -18px rgb(16 18 58 / 0.18);
+    transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s var(--ease);
+  }
+  .feed-card.linked:hover, .feed-card.linked:focus-within {
+    transform: translateY(-4px); border-color: rgb(175 125 185 / 0.55);
+    box-shadow: 0 1px 2px rgb(16 18 58 / 0.04), 0 26px 50px -22px rgb(109 58 122 / 0.42);
+  }
+
+  /* Picture: shown whole (banners carry text), over a blurred copy of itself
+     so pictures of any shape fill the frame. */
+  .media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--navy-900); isolation: isolate; }
+  .media img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .backdrop { object-fit: cover; filter: blur(22px) saturate(1.2) brightness(0.85); transform: scale(1.25); }
+  .pic { object-fit: contain; transition: transform 0.6s var(--ease); }
+  .linked:hover .pic { transform: scale(1.03); }
+
+  /* Events: a calendar tile beside the date and place. */
+  .when { display: flex; align-items: center; gap: 0.85rem; }
+  .badge {
+    flex: none; display: grid; place-items: center; width: 3.4rem; padding: 0.45rem 0 0.5rem;
+    border-radius: 12px; line-height: 1; color: var(--navy);
+    background: linear-gradient(140deg, var(--lilac-100), #fff3e4); border: 1px solid var(--line);
+  }
+  .stacked { flex-direction: column; gap: 0.25rem; }
+  .badge .d { font-size: 1.4rem; font-weight: 700; }
+  .badge .m { margin-top: 0.2rem; font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--orange-ink); }
+
+  .text { display: flex; flex-direction: column; gap: 0.65rem; flex: 1; padding: clamp(1.2rem, 1rem + 0.8vw, 1.6rem); }
+  .meta { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; color: var(--lilac-ink); font-weight: 600; }
+  .meta span { display: inline-flex; align-items: center; gap: 0.35rem; }
+  .meta :global(svg) { width: 1.05em; height: 1.05em; flex: none; }
+  .title { font-size: var(--step-1); line-height: 1.25; }
+  .title a { color: var(--ink); text-decoration: none; }
+  /* The heading link covers the whole card. */
+  .title a::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: var(--radius); }
+  .title a:focus-visible { outline: none; }
+  .title a:focus-visible::after { outline: 3px solid var(--orange); outline-offset: -3px; }
+  .summary { color: var(--ink-2); }
+  .go { margin-top: auto; padding-top: 0.3rem; display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; color: var(--lilac-ink); }
+  .go :global(svg) { width: 1.05em; height: 1.05em; transition: transform 0.25s var(--ease); }
+  .linked:hover .go :global(svg) { transform: translateX(3px); }
+
+  /* Wide: picture beside the text, for the lead item on a page. */
+  @media (min-width: 860px) {
+    .wide { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+    .wide .media { width: 100%; min-height: 100%; }
+    .wide .text { justify-content: center; padding: clamp(1.6rem, 1rem + 2vw, 2.8rem); }
+    .wide .title { font-size: var(--step-2); }
+  }
+</style>

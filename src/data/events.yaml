@@ -1,15 +1,88 @@
-# Events, soonest first (sorted by date at build time). Past events move to
-# a "Past events" list automatically.
+# Cancer data events in Ireland and for the Irish community. Upcoming events
+# come first, soonest first; past events move to "Past events" on their own
+# after the end date (the site rebuilds daily).
 #
 # Fields
-#   id        unique, lowercase-hyphenated
-#   date      YYYY-MM-DD (first day)
-#   end_date  YYYY-MM-DD, or leave out for one-day events
-#   title     event name
-#   location  "Online", or venue and city
-#   summary   one or two sentences
-#   url       https link for details or registration, or leave out
+#   id           unique, lowercase-hyphenated
+#   date         YYYY-MM-DD (first day)
+#   end_date     YYYY-MM-DD, or leave out for one-day events
+#   title        event name
+#   location     "Online", or venue and city
+#   summary      one or two sentences (shown on the card)
+#   url          https link for details or registration, or leave out
+#   image        file name in public/img/events/ (required: every card has one)
+#   image_alt    what the image shows, for screen readers
+#   image_credit who made the image, if it is not ours
+#   body         optional longer text; gives the event its own page.
+#                Blank lines separate paragraphs. [links](https://...),
+#                **bold** and *italic* work.
 #
 # Use the add-news-or-event skill (.claude/skills/) to add an event.
-# The list is empty until the first event is confirmed.
-[]
+
+- id: cancer-data-forum-2027
+  date: 2027-01-18
+  end_date: 2027-01-19
+  title: 3rd All-Island Cancer Data Forum
+  location: Kemmy Business School, University of Limerick
+  summary: >-
+    The eHealth-Hub for Cancer's third forum, on connecting data, research
+    and innovation for better cancer outcomes. Sessions cover cancer data
+    infrastructure, precision oncology, imaging and AI, European data
+    collaboration and clinical trials, with an OHDSI Ireland session.
+  url: https://www.eventbrite.com/e/3rd-all-island-cancer-data-forum-tickets-2002052913157
+  image: cancer-data-forum-2027.webp
+  image_alt: Banner for the 3rd All-Island Cancer Data Forum, 18 to 19 January 2027, University of Limerick, with the eHealth-Hub for Cancer logo.
+  image_credit: Event banner from the eHealth-Hub for Cancer
+
+- id: biobank-symposium-2026
+  date: 2026-10-23
+  title: All-Island Biobank Symposium
+  location: Riddel Hall, Queen's University Belfast
+  summary: >-
+    Biobanks from across the island met with researchers, clinicians,
+    policymakers and patient advocates to discuss how biobanks support cancer
+    and cardiovascular research, and patient views on consent and trust.
+  url: https://www.eventbrite.ie/e/all-island-biobank-symposium-tickets-1989458310361
+  image: biobank-symposium-2026.webp
+  image_alt: Banner for the All Island Biobank Symposium 2026, Friday 23 October, Riddel Hall, Queen's University Belfast.
+  image_credit: Event banner from the symposium organisers
+
+- id: cancer-data-forum-2026
+  date: 2026-01-26
+  end_date: 2026-01-27
+  title: All-Island Forum on Cancer Data 2026
+  location: Queen's University Belfast
+  summary: >-
+    Two days on "From Data to Impact: Roadmap for Cancer Data", bringing
+    together researchers, clinicians and data experts from across the
+    island of Ireland.
+  url: https://www.eventbrite.com/e/all-island-forum-on-cancer-data-2026-tickets-1839055778339
+  image: cancer-data-forum-2026.webp
+  image_alt: Poster for the All-Island Forum on Cancer Data, 26 and 27 January 2026, Queen's University Belfast, with a photo of the university's Lanyon Building.
+  image_credit: Event poster from the eHealth-Hub for Cancer
+
+- id: cancer-research-landscape-launch
+  date: 2025-12-09
+  title: "Launch of the report: Cancer Research Landscape of the Island of Ireland"
+  location: MoLI, Museum of Literature Ireland, Dublin
+  summary: >-
+    Launch of a report mapping cancer research across Ireland and Northern
+    Ireland from 2019 to 2024, with its strengths, opportunities and future
+    directions.
+  url: https://www.eventbrite.com/e/launch-of-the-report-cancer-research-landscape-of-the-island-of-ireland-tickets-1915236095719
+  image: cancer-research-landscape-launch.webp
+  image_alt: Banner for the launch of the All-Island Cancer Research Landscape Report, 9 December 2025, with a glowing map of Ireland.
+  image_credit: Event banner from the All-Island Cancer Research Institute and the Irish Cancer Society
+
+- id: aicristart-symposium-2025
+  date: 2025-11-26
+  end_date: 2025-11-27
+  title: 3rd AICRIStart Symposium
+  location: Conway Institute, University College Dublin
+  summary: >-
+    A symposium for PhD students and postdoctoral researchers working on
+    cancer research across the island of Ireland.
+  url: https://www.eventbrite.com/e/3rd-aicristart-symposium-tickets-1488626615279
+  image: aicristart-symposium-2025.webp
+  image_alt: Banner for the 3rd AICRIStart Symposium for early stage researchers, 26 and 27 November 2025, Conway Institute, UCD.
+  image_credit: Event banner from AICRIStart

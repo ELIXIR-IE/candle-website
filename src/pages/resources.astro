@@ -8,7 +8,8 @@ import { site } from "../lib/site";
 
 const all = getResources();
 const groups = RESOURCE_KINDS.map((k) => ({ kind: k, label: resourceKindLabel[k], items: all.filter((r) => r.kind === k) })).filter((g) => g.items.length);
-const toc = groups.map((g) => ({ id: g.kind, label: g.label }));
+const kindIcon: Record<string, string> = { policy: "doc", output: "node", standard: "variables", tool: "code", training: "people" };
+const toc = groups.map((g) => ({ id: g.kind, label: g.label, icon: kindIcon[g.kind] }));
 ---
 <Base title="Resources" description="Reports, standards, tools and training relevant to building a National Cancer Data Node in Ireland.">
   <PageHero

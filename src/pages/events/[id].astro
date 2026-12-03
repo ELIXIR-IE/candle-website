@@ -1,0 +1,11 @@
+---
+// A page for each event with a `body` in src/data/events.yaml.
+import FeedArticle from "../../components/FeedArticle.astro";
+import { getEvents, type EventItem } from "../../lib/data";
+
+export function getStaticPaths() {
+  return getEvents().filter((e) => e.body).map((e) => ({ params: { id: e.id }, props: { item: e } }));
+}
+const { item } = Astro.props as { item: EventItem };
+---
+<FeedArticle item={item} event />

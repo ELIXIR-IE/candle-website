@@ -1,8 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
-import PageHero from "../components/PageHero.astro";
+import CandleRibbon from "../components/CandleRibbon.astro";
 import Icon from "../components/Icon.astro";
-import SectionNav from "../components/SectionNav.astro";
 import { url } from "../lib/url";
 
 const facts = [
@@ -17,25 +16,28 @@ const synergy = [
   { name: "EU-CIP", text: "Building the European Cancer Information Portal, part of the European Cancer Patient Digital Centre (2025–2028).", href: "https://candle-project.eu/synergy-projects/eu-cip/" },
   { name: "ECHOS", text: "Setting up national Cancer Mission Hubs for the EU Mission on Cancer. CANDLE links these hubs with the data nodes.", href: "https://candle-project.eu/synergy-projects/echos/" },
 ];
-const toc = [
-  { id: "facts", label: "CANDLE in numbers" },
-  { id: "ireland-role", label: "Ireland in CANDLE" },
-  { id: "synergy", label: "Synergy projects" },
-];
 ---
 <Base title="CANDLE" description="CANDLE, the EU project helping countries build National Cancer Data Nodes, and Ireland's part in it.">
-  <PageHero
-    title="CANDLE: National Cancer Data Node Developers"
-    lead="CANDLE is an EU-funded project that helps countries plan and build their National Cancer Data Nodes, and gives node developers a shared resource kit."
-  >
-    <div class="btn-row">
-      <a class="btn btn-primary" href="https://candle-project.eu/">Visit candle-project.eu <Icon name="external" /></a>
-      <a class="btn btn-ghost" href="https://candle-project.eu/national-cancer-data-nodes/ireland/">Ireland on the CANDLE site <Icon name="external" /></a>
+  <!-- Hero in CANDLE's own style: navy to midnight, lilac title, ribbon. -->
+  <section class="candle-hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <img class="hero-logo" src={url("img/logos/candle-dark-bg.svg")} alt="CANDLE" width="260" height="78" />
+        <h1 class="display">National CAncer data Node DeveLopErs</h1>
+        <p class="lead">
+          CANDLE is an EU-funded project that helps countries plan and build their National Cancer
+          Data Nodes, and gives node developers a shared resource kit.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://candle-project.eu/">Visit candle-project.eu <Icon name="external" /></a>
+          <a class="btn btn-ghost" href="https://candle-project.eu/national-cancer-data-nodes/ireland/">Ireland on the CANDLE site <Icon name="external" /></a>
+        </div>
+      </div>
+      <div class="hero-art"><CandleRibbon /></div>
     </div>
-  </PageHero>
+  </section>
 
-  <SectionNav items={toc}>
-  <section class="section paper" id="facts">
+  <section class="section lilac-band" id="facts">
     <div class="container">
       <ul class="facts" role="list">
         {facts.map((f, i) => (
@@ -45,7 +47,7 @@ const toc = [
           </li>
         ))}
       </ul>
-      <p class="small muted src">
+      <p class="small src">
         Source: <a href="https://candle-project.eu/about/consortium/">CANDLE consortium</a> and
         <a href="https://candle-project.eu/national-cancer-data-nodes/">National Cancer Data Nodes</a> pages.
         Coordinated by Health-RI and Lygature.
@@ -96,10 +98,34 @@ const toc = [
       </ul>
     </div>
   </section>
-  </SectionNav>
 </Base>
 
 <style>
+  /* CANDLE hero: the project's navy, deepening to midnight, with a lilac glow. */
+  .candle-hero {
+    position: relative; overflow: hidden; isolation: isolate; color: #fff;
+    background:
+      radial-gradient(60% 55% at 85% 35%, rgb(175 125 185 / 0.38), transparent 70%),
+      radial-gradient(50% 40% at 30% 0%, rgb(122 79 208 / 0.35), transparent 70%),
+      linear-gradient(180deg, #000674 0%, #02053a 55%, #02031c 100%);
+    padding-block: clamp(3rem, 2rem + 4vw, 5.5rem) clamp(2.5rem, 1.5rem + 3vw, 4rem);
+  }
+  .hero-grid { display: grid; gap: 1rem 2rem; align-items: center; }
+  @media (min-width: 900px) { .hero-grid { grid-template-columns: 1.4fr 1fr; } }
+  .hero-copy > * + * { margin-top: 1.2rem; }
+  .hero-logo { width: clamp(180px, 12rem + 4vw, 260px); height: auto; }
+  .candle-hero h1 { color: var(--lilac); font-size: clamp(2.3rem, 1.6rem + 3.2vw, 4.4rem); line-height: 1.02; max-width: 14ch; }
+  .candle-hero .lead { color: #e9e4f7; max-width: 40rem; }
+  .candle-hero .btn-row { margin-top: 1.8rem; }
+  .candle-hero .btn-ghost { border-color: rgb(220 192 227 / 0.5); color: #fff !important; }
+  .hero-art { justify-self: center; width: min(100%, 22rem); }
+  @media (max-width: 899.98px) { .hero-art { width: 12rem; order: -1; justify-self: end; margin-bottom: -2rem; opacity: 0.9; } }
+
+  /* Lilac band under the hero, as on candle-project.eu. Navy text passes AA. */
+  .lilac-band { background: var(--lilac); color: var(--navy-950); }
+  .lilac-band .facts .muted { color: var(--navy-950); }
+  .lilac-band .value { color: var(--navy-950); }
+  .lilac-band a { color: var(--navy-950); }
   .facts { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
   .facts li { display: grid; gap: 0.5rem; align-content: start; }
   .value { font-size: var(--step-3); font-weight: 650; letter-spacing: -0.03em; line-height: 1; color: var(--navy); }

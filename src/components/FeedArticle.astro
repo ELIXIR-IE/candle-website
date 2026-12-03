@@ -1,0 +1,78 @@
+---
+// The page for a news item or event that has a `body`.
+import Base from "../layouts/Base.astro";
+import Icon from "./Icon.astro";
+import { formatDate, formatRange, type NewsItem, type EventItem } from "../lib/data";
+import { url, inlineMarkdown } from "../lib/url";
+import { mailto } from "../lib/site";
+
+interface Props { item: NewsItem | EventItem; event?: boolean }
+const { item, event = false } = Astro.props;
+const ev = event ? (item as EventItem) : null;
+const back = event ? { href: url("events"), label: "All events" } : { href: url("news"), label: "All news" };
+const img = url(item.image.src);
+---
+<Base title={item.title} description={item.summary} image={item.image.src.endsWith(".svg") ? undefined : item.image.src}>
+  <article>
+    <header class="night aurora art-head">
+      <div class="container art-inner">
+        <a class="back small" href={back.href}><Icon name="arrow" class="flip" /> {back.label}</a>
+        <p class="meta">
+          {ev ? (
+            <>
+              <span><Icon name="calendar" /><time datetime={ev.date}>{formatRange(ev.date, ev.endDate)}</time></span>
+              <span><Icon name="pin" />{ev.location}</span>
+            </>
+          ) : (
+            <span><time datetime={item.date}>{formatDate(item.date)}</time></span>
+          )}
+        </p>
+        <h1 class="display">{item.title}</h1>
+        <p class="lead">{item.summary}</p>
+      </div>
+    </header>
+
+    <div class="section paper art-body">
+      <div class="container art-inner">
+        <figure class="figure">
+          <div class="media">
+            <img class="backdrop" src={img} alt="" aria-hidden="true" />
+            <img class="pic" src={img} alt={item.image.alt} />
+          </div>
+          {item.image.credit && <figcaption class="small">{item.image.credit}</figcaption>}
+        </figure>
+        <div class="prose">
+          {item.body!.map((p) => <p set:html={inlineMarkdown(p)} />)}
+        </div>
+        <div class="btn-row actions">
+          {item.url && <a class="btn btn-primary" href={item.url}>{event ? "Event page" : "Read the source"} <Icon name="external" /></a>}
+          <a class="btn btn-ghost" href={mailto(`NCDN Ireland: ${item.title}`)}>Email us <Icon name="mail" /></a>
+          <a class="btn btn-ghost" href={back.href}>{back.label}</a>
+        </div>
+      </div>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .art-head { padding-block: clamp(3rem, 2rem + 4vw, 5.5rem) clamp(6rem, 4rem + 6vw, 9rem); }
+  .art-inner { max-width: 52rem; }
+  .art-head .art-inner > * + * { margin-top: 1rem; }
+  .art-head h1 { font-size: clamp(2rem, 1.5rem + 2.6vw, 3.4rem); }
+  .back { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; text-decoration: none; }
+  .back :global(.flip) { width: 1.1em; height: 1.1em; transform: rotate(180deg); }
+  .meta { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; color: var(--orange-300); font-weight: 600; }
+  .meta span { display: inline-flex; align-items: center; gap: 0.4rem; }
+  .meta :global(svg) { width: 1.1em; height: 1.1em; }
+
+  .art-body { padding-top: 0; display: flow-root; }
+  .figure { margin: calc(-1 * clamp(4rem, 3rem + 4vw, 6.5rem)) 0 0; position: relative; }
+  .media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius); background: var(--navy-900); isolation: isolate; box-shadow: 0 30px 60px -30px rgb(2 3 28 / 0.55); }
+  .media img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .backdrop { object-fit: cover; filter: blur(22px) saturate(1.2) brightness(0.85); transform: scale(1.25); }
+  .pic { object-fit: contain; }
+  figcaption { margin-top: 0.6rem; color: var(--ink-2); }
+  .prose { margin-top: 2.2rem; font-size: var(--step-0); }
+  .prose p + p { margin-top: 1.1rem; }
+  .actions { margin-top: 2.4rem; }
+</style>

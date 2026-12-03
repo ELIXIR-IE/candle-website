@@ -5,11 +5,14 @@ import StatusNote from "../components/StatusNote.astro";
 import Functions from "../components/Functions.astro";
 import Icon from "../components/Icon.astro";
 import EcoLogo from "../components/EcoLogo.astro";
-import { getEcosystem, getNews, ecosystemKindLabel, formatDate } from "../lib/data";
+import { getEcosystem, getNews, getEvents, isUpcoming, ecosystemKindLabel } from "../lib/data";
+import FeedCard from "../components/FeedCard.astro";
 import { url } from "../lib/url";
 
 const ecosystem = getEcosystem();
-const news = getNews().slice(0, 3);
+// The next upcoming event, then the latest news, three cards in all.
+const nextEvent = getEvents().filter(isUpcoming).slice(0, 1);
+const news = getNews().slice(0, 3 - nextEvent.length);
 
 const stats = [
   { value: "1 in 2", label: "people in Ireland will develop cancer in their lifetime", source: "NCRI", href: "https://www.ncri.ie/" },
@@ -154,8 +157,10 @@ const audiences = [
       <ul class="grid grid-4 aud" role="list">
         {audiences.map((a, i) => (
           <li class="card" data-reveal style={`--d:${i * 90}ms`}>
-            <span class="icon-disc"><Icon name={a.icon} /></span>
-            <h3>{a.title}</h3>
+            <div class="card-head">
+              <span class="icon-disc"><Icon name={a.icon} /></span>
+              <h3>{a.title}</h3>
+            </div>
             <p class="muted">{a.text}</p>
           </li>
         ))}
@@ -170,28 +175,18 @@ const audiences = [
   <section class="section paper">
     <div class="container">
       <div class="latest-head" data-reveal>
-        <div>
-          <h2 class="h2">News</h2>
+        <h2 class="h2">News and events</h2>
+        <div class="latest-links">
+          <a href={url("news")}>All news <Icon name="arrow" /></a>
+          <a href={url("events")}>All events <Icon name="arrow" /></a>
         </div>
-        <a href={url("news")}>All news and events <Icon name="arrow" /></a>
       </div>
-      <ul class="grid grid-3" role="list">
+      <ul class="latest" role="list">
+        {nextEvent.map((e) => (
+          <li data-reveal><FeedCard item={e} event /></li>
+        ))}
         {news.map((n, i) => (
-          <li data-reveal style={`--d:${i * 90}ms`}>
-            {n.url ? (
-              <a class="card news" href={n.url}>
-                <time class="small muted" datetime={n.date}>{formatDate(n.date)}</time>
-                <h3>{n.title}</h3>
-                <p class="muted">{n.summary}</p>
-              </a>
-            ) : (
-              <div class="card news">
-                <time class="small muted" datetime={n.date}>{formatDate(n.date)}</time>
-                <h3>{n.title}</h3>
-                <p class="muted">{n.summary}</p>
-              </div>
-            )}
-          </li>
+          <li data-reveal style={`--d:${(i + nextEvent.length) * 90}ms`}><FeedCard item={n} /></li>
         ))}
       </ul>
     </div>
@@ -254,11 +249,12 @@ const audiences = [
 
   /* CTA */
   .aud .card { height: 100%; }
-  .aud h3 { margin-top: 1rem; }
   .center { justify-content: center; margin-top: 2.5rem; }
 
   /* News */
   .latest-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
-  .news { height: 100%; }
-  .news h3 { font-size: var(--step-1); }
+  .latest-links { display: flex; flex-wrap: wrap; gap: 0.6rem 1.6rem; }
+  .latest-links a { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 600; }
+  .latest-links :global(svg) { width: 1em; height: 1em; }
+  .latest { display: grid; gap: 1.6rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); list-style: none; padding: 0; }
 </style>

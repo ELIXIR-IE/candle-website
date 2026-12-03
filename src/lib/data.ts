@@ -153,12 +153,37 @@ export function getResources(): Resource[] {
 
 /* ── News and events ──────────────────────────────────────────────────── */
 
+// Every news item and event has a picture: the source's own image where
+// there is one, otherwise an illustration made for that item. Files live in
+// public/img/news/ or public/img/events/; the link check fails if one is
+// missing.
+export interface CardImage {
+  src: string; // path under public/, e.g. "img/news/site-launch.svg"
+  alt: string;
+  credit: string | null;
+}
+
+function cardImage(e: Dict, folder: "news" | "events", file: string, i: number): CardImage {
+  const name = req(e, "image", file, i);
+  if (!/^[a-z0-9-]+\.(svg|png|jpg|webp)$/.test(name)) throw new Error(`src/data/${file}, entry ${i + 1}: "image" must be a file name like site-launch.svg in public/img/${folder}/`);
+  return { src: `img/${folder}/${name}`, alt: req(e, "image_alt", file, i), credit: opt(e, "image_credit") };
+}
+
+// Optional longer text. Items with a body get their own page; blank lines
+// separate paragraphs.
+function body(e: Dict): string[] | null {
+  const v = opt(e, "body");
+  return v ? v.split(/\n\s*\n/).map((p) => p.replace(/\s+/g, " ").trim()).filter(Boolean) : null;
+}
+
 export interface NewsItem {
   id: string;
   date: string;
   title: string;
   summary: string;
   url: string | null;
+  image: CardImage;
+  body: string[] | null;
 }
 
 export function getNews(): NewsItem[] {
@@ -170,6 +195,8 @@ export function getNews(): NewsItem[] {
       title: req(e, "title", f, i),
       summary: req(e, "summary", f, i),
       url: link(e, "url", f, i),
+      image: cardImage(e, "news", f, i),
+      body: body(e),
     })),
     f,
   ).sort((a, b) => b.date.localeCompare(a.date));
@@ -183,6 +210,8 @@ export interface EventItem {
   location: string;
   summary: string;
   url: string | null;
+  image: CardImage;
+  body: string[] | null;
 }
 
 export function getEvents(): EventItem[] {
@@ -196,6 +225,8 @@ export function getEvents(): EventItem[] {
       location: req(e, "location", f, i),
       summary: req(e, "summary", f, i),
       url: link(e, "url", f, i),
+      image: cardImage(e, "events", f, i),
+      body: body(e),
     })),
     f,
   ).sort((a, b) => a.date.localeCompare(b.date));
@@ -234,6 +265,23 @@ export function formatDate(iso: string): string {
   return fmt.format(new Date(`${iso}T00:00:00Z`));
 }
 
+const dayMonth = new Intl.DateTimeFormat("en-IE", { day: "numeric", month: "long", timeZone: "UTC" });
+// "18 to 19 January 2027", "26 November to 2 December 2025", or both dates in full.
 export function formatRange(start: string, end: string | null): string {
-  return end && end !== start ? `${formatDate(start)} to ${formatDate(end)}` : formatDate(start);
+  if (!end || end === start) return formatDate(start);
+  const s = new Date(`${start}T00:00:00Z`);
+  if (start.slice(0, 7) === end.slice(0, 7)) return `${s.getUTCDate()} to ${formatDate(end)}`;
+  if (start.slice(0, 4) === end.slice(0, 4)) return `${dayMonth.format(s)} to ${formatDate(end)}`;
+  return `${formatDate(start)} to ${formatDate(end)}`;
+}
+
+// "Today" is the build date. The deploy workflow rebuilds daily, so events
+// move from upcoming to past without a commit.
+export const today = new Date().toISOString().slice(0, 10);
+export const isUpcoming = (e: EventItem) => (e.endDate ?? e.date) >= today;
+
+const short = new Intl.DateTimeFormat("en-IE", { month: "short", timeZone: "UTC" });
+export function dateBadge(iso: string): { day: string; month: string; year: string } {
+  const d = new Date(`${iso}T00:00:00Z`);
+  return { day: String(d.getUTCDate()), month: short.format(d), year: String(d.getUTCFullYear()) };
 }

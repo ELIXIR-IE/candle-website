@@ -28,7 +28,8 @@ project (Horizon Europe grant 101214368).
    not add disclaimers or "not yet designated" warnings. Do not claim
    things the report does not say, such as a Government or Department of
    Health appointment. The agreed sentence is `site.status` in
-   `src/lib/site.ts`, shown by `StatusNote.astro` and the footer; change it
+   `src/lib/site.ts`, shown by `StatusNote.astro` in the home hero and in the
+   footer. Say it there and do not repeat it in other page heroes. Change it
    only when Aedín Culhane (ELIXIR Ireland Head of Node) asks.
 2. **Never invent facts, URLs, logos or quotes.** Every external link must
    be one you have opened. Leave `website:` out of a data entry rather than
@@ -54,7 +55,12 @@ project (Horizon Europe grant 101214368).
    - small uppercase "eyebrow" labels above headings (see Styling). "Aedín" keeps its fada. Say
    "the island of Ireland" or "all-island" for content spanning Northern
    Ireland.
-6. **EU funding line.** The footer carries the EU emblem and the funding
+6. **Every news item and event has a picture.** Use the source's own image
+   (event banner, report photo, poster) and credit it in `image_credit`.
+   When the source has none, make an illustration for that item in the site
+   palette; do not reuse one picture across items. See the
+   `add-news-or-event` skill.
+7. **EU funding line.** The footer carries the EU emblem and the funding
    disclaimer (`site.funding`). Keep both on every page.
 
 ## Stack
@@ -110,9 +116,14 @@ scripts/              check-links.mjs (runs after every build), outline generato
 - **No tracking.** No analytics, cookies, external fonts or third-party
   embeds.
 - **Logos:** `public/img/logos/` holds the CANDLE and EU logos (from
-  candle-project.eu) and the ELIXIR mark; `public/img/logos/eco/` holds the
-  logos of organisations on the Ireland page, each taken from that
-  organisation's own website (NCCP uses the HSE logo). Third-party logos are
+  candle-project.eu) and the white ELIXIR Ireland logo for the dark footer;
+  `public/img/logos/eco/` holds the logos of organisations on the Ireland
+  page, each taken from that organisation's own website (NCCP uses the HSE
+  logo). ELIXIR Ireland's logos come from its own repo,
+  `ELIXIR-IE/elixir-ireland.github.io` (`assets/images/newsletter/`): the
+  full-colour version on light backgrounds, the white one on dark. Check a
+  logo on the background it will sit on: a white wordmark disappears on a
+  white card. Third-party logos are
   not covered by the repo licence. Do not recolour or redraw them. The Ireland
   page presents the list as a map of the landscape.
 
@@ -163,7 +174,7 @@ custom domain under Settings, Pages, and update the URL in `README.md`,
 ## Guardrails
 
 - Keep it small. Pages: Home, What is an NCDN?, Ireland, CANDLE, Get
-  involved, Resources, News & events. Discuss before adding or removing one,
+  involved, Resources, News, Events. Discuss before adding or removing one,
   and update `nav` in `src/lib/site.ts` when you do.
 - Do not add a UI framework, CSS framework, CMS or analytics.
 - Do not commit `dist/`, `node_modules/`, `.astro/`, or any PDF, slide deck

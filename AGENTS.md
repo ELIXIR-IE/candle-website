@@ -12,7 +12,8 @@ Node (NCDN) for Ireland, hosted by **ELIXIR Ireland** with the EU **CANDLE**
 project (Horizon Europe grant 101214368).
 
 - Repo: `ELIXIR-IE/candle-website`. Live at
-  `https://elixir-ie.github.io/candle-website/` until a domain is chosen.
+  `https://ncdn.elixir-ireland.ie/` (GitHub Pages; the old
+  `elixir-ie.github.io/candle-website/` address redirects there).
 - Audience: Ireland's cancer data community, starting with ELIXIR Ireland
   members, plus policy readers who arrive from EU events.
 - Sister sites with the same stack: `ELIXIR-IE/esfri-ireland` and

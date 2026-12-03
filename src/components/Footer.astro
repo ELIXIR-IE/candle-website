@@ -59,7 +59,7 @@ const year = new Date().getFullYear();
   .site-footer { padding-block: clamp(2.2rem, 1.6rem + 2vw, 3.2rem) 1.6rem; border-top: 1px solid var(--night-line); }
   .top { display: grid; gap: 2rem; grid-template-columns: 1fr; }
   @media (min-width: 720px) { .top { grid-template-columns: 1fr 1fr; } .about { grid-column: 1 / -1; } }
-  @media (min-width: 1100px) { .top { grid-template-columns: 1.5fr auto auto; gap: 3.5rem; } .about { grid-column: auto; } }
+  @media (min-width: 1100px) { .top { grid-template-columns: 1.5fr auto 1fr; gap: 3.5rem; } .about { grid-column: auto; } .partners { justify-self: end; } }
   .about > * + * { margin-top: 0.75rem; }
   .about p { max-width: 34rem; }
   .brand { display: inline-flex; align-items: center; gap: 0.75rem; color: var(--night-text) !important; text-decoration: none; line-height: 1.25; }
@@ -71,10 +71,12 @@ const year = new Date().getFullYear();
   nav ul { display: grid; grid-template-columns: repeat(2, max-content); gap: 0.45rem 2rem; list-style: none; padding: 0; }
   nav a { text-decoration: none; }
   nav a:hover { text-decoration: underline; }
-  .partners { display: flex; flex-wrap: wrap; gap: 1.2rem 2.2rem; align-items: flex-start; }
-  .host, .candle { display: flex; align-items: center; min-height: 3.4rem; }
-  .host img { width: auto; height: 3.4rem; }
-  .candle img { width: 140px; height: auto; }
+  /* Hosted by, then With, stacked; logos kept small so the footer stays short. */
+  .partners { display: grid; gap: 1rem; align-content: start; }
+  .partners .col-title { margin-bottom: 0.45rem; }
+  .host, .candle { display: flex; align-items: center; }
+  .host img { width: auto; height: 3rem; }
+  .candle img { width: 130px; height: auto; }
   .funding { margin-top: 2rem; padding-top: 1.4rem; border-top: 1px solid var(--night-line); display: grid; gap: 1rem; align-items: center; }
   @media (min-width: 820px) { .funding { grid-template-columns: auto 1fr; gap: 2rem; } }
   .funding img { width: 190px; height: auto; }

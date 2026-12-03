@@ -73,11 +73,13 @@ const options = [
           node of a European research infrastructure or a cancer research hospital.
         </p>
       </div>
-      <ul class="grid grid-4" role="list">
+      <ul class="opts" role="list">
         {options.map((o, i) => (
           <li class="card" data-reveal style={`--d:${i * 90}ms`}>
-            <span class="opt-num" aria-hidden="true">{String.fromCharCode(65 + i)}</span>
-            <h3>{o.title}</h3>
+            <div class="card-head">
+              <span class="opt-num" aria-hidden="true">{String.fromCharCode(65 + i)}</span>
+              <h3><span class="visually-hidden">Option {String.fromCharCode(65 + i)}: </span>{o.title}</h3>
+            </div>
             <p class="muted">{o.text}</p>
           </li>
         ))}
@@ -107,7 +109,9 @@ const options = [
 
   #functions .section-head .btn { margin-top: 1.2rem; }
 
-  .opt-num { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; font-weight: 700; color: var(--navy-950); background: linear-gradient(135deg, var(--orange-300), var(--lilac-200)); }
+  /* Two by two, so each title has room beside its letter. */
+  .opts { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); list-style: none; padding: 0; }
+  .opt-num { flex: none; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; font-weight: 700; color: var(--navy-950); background: linear-gradient(135deg, var(--orange-300), var(--lilac-200)); }
   .night .card h3 { margin-top: 1rem; }
   .after { margin-top: 1.8rem; }
 

@@ -16,5 +16,6 @@ export default defineConfig({
   // Keep source whitespace: compression drops the space before a link that
   // starts on a new line ("wrong?Tell us").
   compressHTML: false,
-  integrations: [sitemap()],
+  // The 404 page is left out of the sitemap.
+  integrations: [sitemap({ filter: (page) => !/\/404\/?$/.test(page) })],
 });

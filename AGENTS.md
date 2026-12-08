@@ -150,7 +150,8 @@ scripts/              check-links.mjs (runs after every build), outline generato
   candle-project.eu) and the white ELIXIR Ireland logo for the dark footer.
   The CANDLE page hero uses CANDLE's own banner artwork (the glowing
   ribbon held over two hands), taken unchanged from candle-project.eu:
-  `public/img/candle-hero.webp` and `candle-hero-mobile.webp`. Gavin
+  `public/img/candle-hero.webp` (their whole banner, shown at the full
+  height of the hero so there is no seam) and `candle-hero-mobile.webp`. Gavin
   Farrell asked for exactly this image (December 2026). Do not swap in a
   drawn ribbon or the flat ribbon from the logo. It is third-party
   artwork, outside the repo licence;
@@ -178,7 +179,7 @@ when its springs settle.
   network, chosen by Gavin Farrell from a set of options (December 2026).
   Hovering lights its nodes in turn, CSS only. Do not redraw it unasked.
 - **Page banners** (`PageHero.astro`): the constellation drifts against the
-  pointer and the nearest point brightens.
+  pointer and the nearest point turns into a small database icon.
 - **404**: one unlinked light; hovering or focusing the home button draws
   its link.
 - **Typing `candle`** (`Base.astro`): candlelight follows the pointer for

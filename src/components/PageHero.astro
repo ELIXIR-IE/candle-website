@@ -1,6 +1,7 @@
 ---
 // Dark banner at the top of every inner page. The constellation drifts a
-// little against the pointer and the nearest point brightens (script below).
+// little against the pointer, and the nearest point turns into a small
+// database icon, the stacked discs used for data stores (script below).
 // `lost` (the 404 page) adds one unlinked light; hovering or focusing a
 // button in the banner draws its link to the rest.
 interface Props { title: string; lead?: string; lost?: boolean }
@@ -16,6 +17,14 @@ const { title, lead, lost = false } = Astro.props;
     <g class="pts" fill="#ffb057">
       <circle cx="380" cy="60" r="3" /><circle cx="470" cy="120" r="4" /><circle cx="560" cy="70" r="2.5" />
       <circle cx="450" cy="210" r="3.5" /><circle cx="540" cy="250" r="2.5" /><circle cx="360" cy="180" r="2.5" /><circle cx="300" cy="260" r="2" />
+    </g>
+    <!-- One database icon, moved onto whichever point is nearest the pointer. -->
+    <g class="db" fill="none" stroke="#fff2df" stroke-width="1.3" stroke-linecap="round">
+      <g class="db-icon">
+        <path d="M-6 -5.5V5.5C-6 7.4 -3.3 8.8 0 8.8S6 7.4 6 5.5V-5.5" fill="#0d1257" />
+        <ellipse cx="0" cy="-5.5" rx="6" ry="3" fill="#ffb057" stroke="#fff2df" />
+        <path d="M-6 0C-6 1.9 -3.3 3.3 0 3.3S6 1.9 6 0" />
+      </g>
     </g>
   </svg>
   <div class="container inner">
@@ -35,8 +44,10 @@ const { title, lead, lost = false } = Astro.props;
   @media (max-width: 700px) { .mesh { opacity: 0.3; } }
 
   .mesh { translate: calc(var(--mx, 0) * -16px) calc(var(--my, 0) * -10px); transition: translate 0.9s var(--ease); }
-  .pts circle { transform-box: fill-box; transform-origin: center; transition: transform 0.5s var(--ease), fill 0.5s var(--ease); }
-  .pts :global(circle.near) { transform: scale(1.9); fill: #fff2df; }
+  .pts circle { transition: opacity 0.3s var(--ease); }
+  .pts :global(circle.near) { opacity: 0; }
+  .db-icon { opacity: 0; transform: scale(0.4); transition: opacity 0.3s var(--ease), transform 0.35s var(--ease); }
+  .db:global(.on) .db-icon { opacity: 1; transform: scale(1); }
 
   .lost-link { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.9s var(--ease); }
   .lost-light { transform-box: fill-box; transform-origin: center; animation: dl-lone 2.8s ease-in-out infinite; }
@@ -53,6 +64,7 @@ const { title, lead, lost = false } = Astro.props;
   const mesh = hero?.querySelector<SVGSVGElement>(".mesh");
   if (hero && mesh && !prefersStill() && finePointer()) {
     const pts = [...mesh.querySelectorAll<SVGCircleElement>(".pts circle")];
+    const db = mesh.querySelector<SVGGElement>(".db");
     let x = 0, y = 0, queued = false, near: SVGCircleElement | null = null;
     const paint = () => {
       queued = false;
@@ -65,9 +77,13 @@ const { title, lead, lost = false } = Astro.props;
         const d = Math.hypot(b.left + b.width / 2 - x, b.top + b.height / 2 - y);
         if (d < bd) { bd = d; best = c; }
       }
-      if (best !== near) { near?.classList.remove("near"); best?.classList.add("near"); near = best; }
+      if (best !== near) {
+        near?.classList.remove("near"); best?.classList.add("near"); near = best;
+        if (best) db?.setAttribute("transform", `translate(${best.getAttribute("cx")} ${best.getAttribute("cy")})`);
+        db?.classList.toggle("on", !!best);
+      }
     };
     hero.addEventListener("pointermove", (e) => { x = e.clientX; y = e.clientY; if (!queued) { queued = true; requestAnimationFrame(paint); } }, { passive: true });
-    hero.addEventListener("pointerleave", () => { mesh.style.setProperty("--mx", "0"); mesh.style.setProperty("--my", "0"); near?.classList.remove("near"); near = null; }, { passive: true });
+    hero.addEventListener("pointerleave", () => { mesh.style.setProperty("--mx", "0"); mesh.style.setProperty("--my", "0"); near?.classList.remove("near"); near = null; db?.classList.remove("on"); }, { passive: true });
   }
 </script>

@@ -196,18 +196,18 @@
     data, including human and health data.
   url: https://rdmkit.elixir-europe.org/
 
-  - id: Microcredential
+- id: Microcredential-BM6053
   title: Introduction to Real World Data in Cancer Clinical Research
   kind: training
   source: UL
   summary: >-
-    BM6053: Introduction to Real World Data in Cancer Clinical Research
+    BM6053 Introduction to Real World Data in Cancer Clinical Research
   url: https://zenodo.org/records/24689003
 
-    - id: Microcredential
+- id: Microcredential-BM6063
   title: Data Analytics for Cancer Real-World Data Research
   kind: training
   source: UL
   summary: >-
-    BM6063: Data Analytics for Cancer Real-World Data Research
+    BM6063 Data Analytics for Cancer Real-World Data Research
   url: https://www.ehealth4cancer.ie/news/microcredential-data-analytics-cancer-real-world-data/

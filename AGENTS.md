@@ -148,9 +148,12 @@ scripts/              check-links.mjs (runs after every build), outline generato
   embeds.
 - **Logos:** `public/img/logos/` holds the CANDLE and EU logos (from
   candle-project.eu) and the white ELIXIR Ireland logo for the dark footer.
-  `candle-ribbon.svg` is the ribbon from CANDLE's official logo, cut out
-  with its shapes and colour unchanged, for the CANDLE page hero: keep it,
-  and do not swap in a drawn ribbon;
+  The CANDLE page hero uses CANDLE's own banner artwork (the glowing
+  ribbon held over two hands), taken unchanged from candle-project.eu:
+  `public/img/candle-hero.webp` and `candle-hero-mobile.webp`. Gavin
+  Farrell asked for exactly this image (December 2026). Do not swap in a
+  drawn ribbon or the flat ribbon from the logo. It is third-party
+  artwork, outside the repo licence;
   `public/img/logos/eco/` holds the logos of organisations on the Ireland
   page, each taken from that organisation's own website (NCCP uses the HSE
   logo). `public/img/logos/synergy/` holds the CANDLE synergy project logos

@@ -156,34 +156,40 @@ const synergy = [
 
 <style>
   /* CANDLE hero: the banner artwork from candle-project.eu (the glowing
-     ribbon over two hands), unchanged. Wide screens: the ribbon part of
-     their banner sits bottom right, its edges faded into the
-     background. Phones: their square mobile artwork under the text. */
+     ribbon over two hands), unchanged. Wide screens: their whole banner at
+     the full height of the hero, so its colours run edge to edge with no
+     seam, moved right so the ribbon stands clear of the text. Narrower
+     screens: their square mobile artwork under the text. */
   .candle-hero {
     position: relative; overflow: hidden; isolation: isolate; color: #fff;
-    background: radial-gradient(90% 70% at 35% 0%, #4a4283, #14154c 45%, #000838 80%);
-    padding-block: clamp(3rem, 2rem + 4vw, 5.5rem) clamp(2.5rem, 1.5rem + 3vw, 4rem);
+    background: linear-gradient(#35326f, #14154c 30%, #000838 55%);
+    min-height: clamp(34rem, 42vw, 42rem); display: grid; align-items: center;
+    padding-block: clamp(3rem, 2rem + 4vw, 5.5rem);
   }
+  /* The banner is 1920 by 500. At the hero's height its ribbon is one hero
+     height wide; shifting the banner right by a tenth of its own width
+     leaves the ribbon a little in from the right edge. */
   .candle-hero::after {
-    content: ""; position: absolute; z-index: -1; right: max(0px, (100% - var(--max)) / 2); bottom: 0;
-    width: min(46%, 42rem); aspect-ratio: 660 / 500;
-    background: var(--hero-wide) center bottom / contain no-repeat;
-    -webkit-mask-image: radial-gradient(ellipse 58% 80% at 50% 66%, #000 66%, transparent 100%);
-    mask-image: radial-gradient(ellipse 58% 80% at 50% 66%, #000 66%, transparent 100%);
+    content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; right: 0;
+    aspect-ratio: 1920 / 500; transform: translateX(10.5%);
+    background: var(--hero-wide) center / 100% 100% no-repeat;
   }
-  .hero-copy { max-width: 52%; }
+  .hero-copy { max-width: 46%; }
   .hero-copy > * + * { margin-top: 1.2rem; }
   .hero-logo { width: clamp(180px, 12rem + 4vw, 260px); height: auto; }
   .candle-hero h1 { color: var(--lilac); font-size: clamp(2.3rem, 1.6rem + 3.2vw, 4.4rem); line-height: 1.02; max-width: 14ch; }
   .candle-hero .lead { color: #e9e4f7; max-width: 40rem; }
   .candle-hero .btn-row { margin-top: 1.8rem; }
   .candle-hero .btn-ghost { border-color: rgb(220 192 227 / 0.5); color: #fff !important; }
-  @media (max-width: 899.98px) {
+  @media (max-width: 1279.98px) {
+    /* --s: the width of the square artwork. Its lower 60% holds the ribbon
+       and hands; a navy layer covers the rest and fades out above them. */
     .candle-hero {
-      padding-bottom: 66vw;
+      --s: min(100vw, 36rem);
+      display: block; min-height: 0; padding-bottom: calc(var(--s) * 0.66);
       background:
-        linear-gradient(#000838 0, #000838 calc(100% - 100vw), transparent calc(100% - 62vw)),
-        #000838 var(--hero-narrow) center bottom / 100% auto no-repeat;
+        linear-gradient(#000838 0, #000838 calc(100% - var(--s) * 0.7), transparent calc(100% - var(--s) * 0.58)),
+        #000838 var(--hero-narrow) center bottom / var(--s) auto no-repeat;
     }
     .candle-hero::after { content: none; }
     .hero-copy { max-width: none; }

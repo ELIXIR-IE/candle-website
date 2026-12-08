@@ -163,6 +163,19 @@
     to the model.
   url: https://build.fhir.org/ig/hl7-eu/cancer-common/en/index.html
 
+# The repository below was private on 8 December 2026, so the link shows a
+# 404 to the public until the eHealth-Hub opens it. Listed at Gavin
+# Farrell's request.
+- id: blood-cancer-atlas-data-dictionary
+  title: All-Island Blood Cancer Atlas Data Dictionary
+  kind: standard
+  source: eHealth-Hub for Cancer
+  summary: >-
+    Data dictionaries, common models and REDCap schemas developed by
+    researchers in the eHealth-Hub for Cancer for the All-Island Blood
+    Cancer Atlas project.
+  url: https://github.com/eHealthHub4Cancer/blood_cancer_dictionaries
+
 - id: ehealth-hub-github
   title: eHealth-Hub for Cancer on GitHub
   kind: tool

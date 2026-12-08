@@ -91,7 +91,7 @@ interactive touches listed under "Interactive touches"). The hero map
 is pure SVG and CSS, with no script: a pointer layer was tried and
 removed at Gavin Farrell's request (December 2026). Do not add one back.
 Three lines leave the island on the map, as Gavin Farrell asked (December
-2026): Belfast to the UK, labelled "HDR UK infrastructure", and Dublin and
+2026): Belfast to the UK, labelled "UK networks", and Dublin and
 Limerick to Europe, with the "UNCAN.eu network" label between those two.
 
 ```

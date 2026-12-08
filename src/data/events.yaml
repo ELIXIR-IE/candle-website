@@ -74,15 +74,22 @@
   image_alt: Banner for the launch of the All-Island Cancer Research Landscape Report, 9 December 2025, with a glowing map of Ireland.
   image_credit: Event banner from the All-Island Cancer Research Institute and the Irish Cancer Society
 
-- id: aicristart-symposium-2025
-  date: 2025-11-26
-  end_date: 2025-11-27
-  title: 3rd AICRIStart Symposium
-  location: Conway Institute, University College Dublin
+
+- id: EHDS_Webinars
+  date: 2025-18-02
+  title: "European Health Data Space (EHDS) Webinar Series"
+  location: Online
   summary: >-
-    A symposium for PhD students and postdoctoral researchers working on
-    cancer research across the island of Ireland.
-  url: https://www.eventbrite.com/e/3rd-aicristart-symposium-tickets-1488626615279
-  image: aicristart-symposium-2025.webp
-  image_alt: Banner for the 3rd AICRIStart Symposium for early stage researchers, 26 and 27 November 2025, Conway Institute, UCD.
-  image_credit: Event banner from AICRIStart
+    The European Commission hosted a series of three webinars exploring different aspects of the regulation and its implementation to enhance understanding and engagement with the European Health Data Space.
+    These sessions provided insights into how the EHDS supports patients, healthcare providers, researchers, and policymakers through its rules on primary and secondary use of health data while ensuring strong governance frameworks and safeguards.
+
+        Webinar 1: Primary Use of Health Data and Electronic Health Record Systems (18 February 2025)
+        Webinar 2: Secondary Use of Health Data (27 February 2025)
+        Webinar 3: Implementation, Governance, and Responsibilities (6 March 2025)
+
+  url: https://health.ec.europa.eu/ehealth-digital-health-and-care/european-health-data-space-regulation-ehds/european-health-data-space-ehds-webinar-series_en
+  image: logo-ec--en.svg
+  image_alt: European Commission Logo
+  image_credit: European Health Data Space (EHDS) website
+
+

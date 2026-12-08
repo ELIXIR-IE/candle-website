@@ -8,7 +8,7 @@
 // in Dublin, Cork, Galway, Limerick and Waterford; Belfast and Derry host
 // Northern Ireland's cancer centres). Small lilac lights are decorative.
 //
-// Three lines leave the island. Belfast's goes up and out to the UK (HDR UK,
+// Three lines leave the island. Belfast's goes up and out to the UK (its health data networks, such as HDR UK,
 // which has a Northern Ireland network). Dublin's and Limerick's go east to
 // Europe (UNCAN.eu); the University of Limerick leads ELIXIR Ireland and is
 // Ireland's CANDLE partner. The Europe label sits between those two lines.
@@ -59,7 +59,7 @@ const stars = Array.from({ length: 46 }, () => ({ x: +(rnd() * W).toFixed(1), y:
 <figure class="map">
   <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="map-title map-desc" preserveAspectRatio="xMidYMid meet">
     <title id="map-title">The island of Ireland as a network of lights</title>
-    <desc id="map-desc">Glowing points mark the cities with cancer centres, from Cork to Derry. Lines link them across the island. One line runs from Belfast to the UK, labelled HDR UK infrastructure. Two lines run from Dublin and Limerick to Europe, labelled UNCAN.eu network.</desc>
+    <desc id="map-desc">Glowing points mark the cities with cancer centres, from Cork to Derry. Lines link them across the island. One line runs from Belfast to the UK, labelled UK networks. Two lines run from Dublin and Limerick to Europe, labelled UNCAN.eu network.</desc>
     <defs>
       <radialGradient id="node-glow">
         <stop offset="0" stop-color="#ffd29a" stop-opacity="0.95" />
@@ -96,7 +96,7 @@ const stars = Array.from({ length: 46 }, () => ({ x: +(rnd() * W).toFixed(1), y:
     </g>
     <!-- UK label under the Belfast line; Europe label between the Dublin and Limerick lines. -->
     <text class="eu-label" x={W - 6} y="64" text-anchor="end">UK</text>
-    <text class="eu-sub" x={W - 6} y="80" text-anchor="end">HDR UK infrastructure</text>
+    <text class="eu-sub" x={W - 6} y="80" text-anchor="end">UK networks</text>
     <text class="eu-label" x={W - 6} y="276" text-anchor="end">Europe</text>
     <text class="eu-sub" x={W - 6} y="292" text-anchor="end">UNCAN.eu network</text>
 

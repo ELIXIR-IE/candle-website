@@ -14,12 +14,12 @@
 # (for example on Zenodo).
 
 - id: ecancer-recommendations
-  title: "The eCancer Working Group Recommendations: implementing the UNCAN.eu network and the European Cancer Patient Digital Centre"
+  title: "The EC Public Health Expert Group eCancer Working Group Recommendations: implementing the UNCAN.eu network and the European Cancer Patient Digital Centre"
   kind: policy
   source: European Commission, DG Research and Innovation
   year: 2026
   summary: >-
-    Proposes the network of National Cancer Data Nodes, their five
+    Recommend establishment of network of National Cancer Data Nodes, their five
     functions and how they could align with the EHDS. Lists the ELIXIR-IE
     node as the favoured candidate organisation for Ireland.
   url: https://doi.org/10.2777/8011798
@@ -60,7 +60,7 @@
   source: Aedín Culhane, University of Limerick (Zenodo)
   year: 2026
   summary: >-
-    A short overview of Ireland's contribution to the CANDLE project.
+    Leaflet, a short overview of the CANDLE project in Ireland.
   url: https://doi.org/10.5281/zenodo.18347510
 
 - id: candle-ncdn-poster
@@ -99,22 +99,92 @@
     different hospitals and countries.
   url: https://ohdsi.github.io/CommonDataModel/
 
+- id: omop-cdm-cancer
+  title: OMOP Common Data Model - Cancer
+  kind: standard
+  source: OHDSI
+  summary: >-
+    A common data model designed with oncology community that lets the same analysis 
+    run on clinical data from different hospitals and countries.
+  url: https://ohdsi.github.io/OncologyWG/installation.html
+
 - id: gdi
-  title: Genomic Data Infrastructure (1+Million Genomes)
+  title: Genomic Data Infrastructure (1+Million Genomes) Minimal Dataset for Cancer
   kind: standard
   source: GDI project
   summary: >-
-    The European infrastructure for federated access to genomic and related
-    clinical data under the 1+Million Genomes initiative.
-  url: https://gdi.onemilliongenomes.eu/
+    The 1+Million Genomes Minimal Dataset for Cancer  developed with the European infrastructure 
+    for federated access to genomic and related clinical data under the 1+Million Genomes initiative. 
+    eHealth-Hub for Cancer Ireland researchers contributed to development of the data standard
+    
+    Publication: Riba M, Sala C, Culhane AC, Flobak Å, Patocs A, Boye K, Plevova K, Pospíšilová Š, 
+    Gandolfi G, Morelli MJ, Bucci G, Edsjö A, Lassen U, Al-Shahrour F, Lopez-Bigas N, 
+    Hovland R, Cuppen E, Valencia A, Poirel HA, Rosenquist R, Scollen S, Arenas Marquez J, 
+    Belien J, De Nicolo A, De Maria R, Torrents D, Tonon G. The 1+Million Genomes 
+    Minimal Dataset for Cancer. Nat Genet. 2024 May;56(5):733-736. 
+    doi: 10.1038/s41588-024-01721-x. PMID: 38702538.
+  url: https://www.nature.com/articles/s41588-024-01721-x
+
+
+- id: gdi
+  title: Genomic Data Infrastructure (1+Million Genomes) Harmonized Miminal Data Model
+  kind: standard
+  source: GDI project
+  summary: >
+    The 1+Million Genomes Minimal Harmonized Minimal Data Model, that by the European infrastructure 
+    for federated access to genomic and related clinical data under the 1+Million Genomes initiative to 
+    meet the needs of all 1+MG use cases. CANDLE Ireland and eHealth-Hub for Cancer Ireland researchers 
+    contributed to its development
+  url: https://health-ri.github.io/HarmonisedMinimalDatamodel/
+
+- id: gdi
+  title: HL7 European Common Cancer Data Model
+  kind: standard
+  source: HL7 ECCDM project
+  summary: >-
+     Health Level 7 (HL7) European Common Cancer Data Model. Ireland's eHealth-Hub for Cancer contributed to 
+     model development
+  url: https://build.fhir.org/ig/hl7-eu/cancer-common/en/index.html
+
+- id: blood-cancer
+  title: All Island Blood Cancer Atlas Data Dictionary
+  kind: standard
+  source: eHealth-Hub for cancer
+  summary: >-
+    Data Dictionaries, common models and RedCap schema developed by the researchers in the eHealth-Hub 
+    for Cancer for the All-Island Blood Cancer  Atlas project
+  url: https://github.com/eHealthHub4Cancer/blood_cancer_dictionaries
+
+
+- id: Synthea-OMOP
+  title: Synthea Prostate Cancer to OMOP ETL Pipeline
+  kind: tool
+  source: eHealth-Hub for Cancer
+  summary: >- 
+     A comprehensive Extract-Transform-Load (ETL) pipeline for converting Synthea synthetic prostate 
+     cancer patient data to the OMOP Common Data Model (CDM) format. This project provides a robust, 
+     configurable, and scalable solution for transforming synthetic healthcare data into a 
+     standardized format suitable for observational health data research.
+   url: https://github.com/eHealthHub4Cancer/synthea_to_omop
+
+- id: OHDSI-CDM-Loader
+  title: OHDSI CDM Loader
+  kind: tool
+  source: eHealth-Hub for Cancer
+  summary: >- 
+      The OHDSI CDM Vocabulary Loader is a lightweight, Dockerized container designed 
+      to load OHDSI Common Data Model (CDM) vocabularies version 5.4 or version 5.3 into a 
+      PostgreSQL database
+   url: https://github.com/eHealthHub4Cancer/ohdsi_cdm_loader
 
 - id: moalmanac-ie
   title: Molecular Oncology Almanac Ireland
   kind: tool
-  source: Molecular Oncology Almanac
+  source: eHealth-Hub for Cancer
   summary: >-
-    Look up the clinical relevance of cancer gene variants, programmatically
-    or in the browser.
+    Knowledgebase of <a href="https://ema.europa.eu">European Medicines Agency (EMA)</a> licenced, and HTA nationally reimbursed 
+    molecularly indicated medications. Data be use for variant annotation of cancer gene variants, or as a knowledgebase for EU and National gene-drug indications
+    Can be use programmatically (API) or viewed in the browser.
   url: https://ie.moalmanac.org/
 
 - id: rdmkit
@@ -125,3 +195,19 @@
     Practical, community-written guidance on managing life science research
     data, including human and health data.
   url: https://rdmkit.elixir-europe.org/
+
+  - id: Microcredential
+  title: Introduction to Real World Data in Cancer Clinical Research
+  kind: training
+  source: UL
+  summary: >-
+    BM6053: Introduction to Real World Data in Cancer Clinical Research
+  url: https://zenodo.org/records/24689003
+
+    - id: Microcredential
+  title: Data Analytics for Cancer Real-World Data Research
+  kind: training
+  source: UL
+  summary: >-
+    BM6063: Data Analytics for Cancer Real-World Data Research
+  url: https://www.ehealth4cancer.ie/news/microcredential-data-analytics-cancer-real-world-data/

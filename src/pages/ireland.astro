@@ -55,6 +55,7 @@ const strengths = [
             <div class="eco-head">
               <span class="chip">{ecosystemKindLabel[e.kind]}</span>
               {e.allIsland && <span class="chip chip--green">All-island</span>}
+              {e.northernIreland && <span class="chip chip--green">Northern Ireland</span>}
             </div>
             <h3>{e.name}{e.short && <span class="abbr"> ({e.short})</span>}</h3>
             <p>{e.summary}</p>

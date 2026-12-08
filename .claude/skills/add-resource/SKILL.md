@@ -10,7 +10,7 @@ description: >
 # Add a resource
 
 Resources live in `src/data/resources.yaml` and render on `/resources/`,
-grouped by `kind` in this order: policy, output, standard, tool, training.
+grouped by `kind` in this order: standard, policy, output, tool, training.
 
 ## Rules
 
@@ -19,6 +19,11 @@ grouped by `kind` in this order: policy, output, standard, tool, training.
   they are on Zenodo or another public site. Ask before publishing a draft.
 - **Prefer a DOI link** (`https://doi.org/...`) over a landing page URL.
   Open the link first.
+- **The link must open for the public.** A private GitHub repository
+  returns 404 to everyone outside the organisation. Check with
+  `curl -sL -o /dev/null -w '%{http_code}' <url>` (no login).
+- **Plain text only** in `summary`: no HTML. Every `id` must be unique and
+  lowercase-hyphenated, or the build fails.
 - **Never commit the file itself.** Link to it. `.gitignore` blocks PDFs,
   slide decks and Word files.
 - For Zenodo records, the API gives exact metadata:
@@ -29,7 +34,7 @@ grouped by `kind` in this order: policy, output, standard, tool, training.
 ```yaml
 - id: hiqa-data-standards-review       # unique, lowercase-hyphenated
   title: Exact title as published
-  kind: policy                         # policy | output | standard | tool | training
+  kind: policy                         # standard | policy | output | tool | training
   source: Who published it             # e.g. "Health Information and Quality Authority"
   year: 2026                           # optional
   summary: >-
@@ -37,7 +42,9 @@ grouped by `kind` in this order: policy, output, standard, tool, training.
   url: https://doi.org/...             # required, https only
 ```
 
-Use `output` for work produced by CANDLE Ireland or ELIXIR Ireland people.
+Use `output` for CANDLE work. List what was produced in Ireland first,
+then the EU project's own deliverables, and make `source` say which it is
+(for example "CANDLE consortium, EU project").
 
 ## Check
 

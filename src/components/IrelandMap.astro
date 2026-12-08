@@ -7,6 +7,11 @@
 // Orange lights: cities with cancer centres (the NCCP designated centres are
 // in Dublin, Cork, Galway, Limerick and Waterford; Belfast and Derry host
 // Northern Ireland's cancer centres). Small lilac lights are decorative.
+//
+// Three lines leave the island. Belfast's goes up and out to the UK (HDR UK,
+// which has a Northern Ireland network). Dublin's and Limerick's go east to
+// Europe (UNCAN.eu); the University of Limerick leads ELIXIR Ireland and is
+// Ireland's CANDLE partner. The Europe label sits between those two lines.
 import outline from "../data/ireland-outline.json";
 
 type XY = [number, number];
@@ -33,16 +38,18 @@ function curve([x1, y1]: XY, [x2, y2]: XY, bend = 0.12): string {
 }
 const links = pairs.map(([a, b], i) => ({ d: curve(c[a], c[b], i % 2 ? 0.1 : -0.1), i }));
 
-// Links reaching out to Europe (beyond the right-hand edge).
+// Links reaching beyond the island, past the right-hand edge. Each is a
+// cubic curve: start city, two control points, end point. The Limerick line
+// dips to leave by the south coast, so it clears Kilkenny and Waterford and
+// reads as starting in Limerick.
 const W = 470, H = 410;
-const europe = [
-  { from: "Belfast", to: [W + 30, 60] as XY },
-  { from: "Dublin", to: [W + 30, 200] as XY },
-  { from: "Waterford", to: [W + 30, 330] as XY },
-].map((e, i) => {
-  const [x1, y1] = c[e.from], [x2, y2] = e.to;
-  return { d: `M${x1} ${y1}C${x1 + 80} ${y1 - 30 + i * 20} ${x2 - 110} ${y2 + 20 - i * 15} ${x2} ${y2}`, i };
-});
+const EDGE = W + 30;
+const [bx, by] = c.Belfast, [dx, dy] = c.Dublin, [lx, ly] = c.Limerick;
+const beyond = [
+  `M${bx} ${by}C${bx + 66} ${by - 15} ${W - 70} 40 ${EDGE} 34`, // Belfast to the UK
+  `M${dx} ${dy}C${dx + 80} ${dy - 10} ${W - 80} 212 ${EDGE} 206`, // Dublin to Europe
+  `M${lx} ${ly}C${lx + 27} ${ly + 81} ${W - 180} 392 ${EDGE} 352`, // Limerick to Europe
+].map((d, i) => ({ d, i }));
 
 // Deterministic "stars" so the build output is stable.
 let seed = 7;
@@ -52,7 +59,7 @@ const stars = Array.from({ length: 46 }, () => ({ x: +(rnd() * W).toFixed(1), y:
 <figure class="map">
   <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="map-title map-desc" preserveAspectRatio="xMidYMid meet">
     <title id="map-title">The island of Ireland as a network of lights</title>
-    <desc id="map-desc">Glowing points mark the cities with cancer centres, from Cork to Derry. Lines link them across the island, and three lines reach east towards Europe.</desc>
+    <desc id="map-desc">Glowing points mark the cities with cancer centres, from Cork to Derry. Lines link them across the island. One line runs from Belfast to the UK, labelled HDR UK infrastructure. Two lines run from Dublin and Limerick to Europe, labelled UNCAN.eu network.</desc>
     <defs>
       <radialGradient id="node-glow">
         <stop offset="0" stop-color="#ffd29a" stop-opacity="0.95" />
@@ -83,12 +90,15 @@ const stars = Array.from({ length: 46 }, () => ({ x: +(rnd() * W).toFixed(1), y:
       {links.map((l) => <path d={l.d} pathLength="1" style={`--i:${l.i}`} />)}
     </g>
 
-    <g class="europe">
-      {europe.map((e) => <path d={e.d} pathLength="1" stroke="url(#eu-line)" style={`--i:${e.i}`} />)}
-      {europe.map((e) => <path class="eu-flow" d={e.d} pathLength="1" style={`--i:${e.i}`} />)}
+    <g class="beyond">
+      {beyond.map((e) => <path d={e.d} pathLength="1" stroke="url(#eu-line)" style={`--i:${e.i}`} />)}
+      {beyond.map((e) => <path class="eu-flow" d={e.d} pathLength="1" style={`--i:${e.i}`} />)}
     </g>
-    <text class="eu-label" x={W - 6} y={H / 2 - 20} text-anchor="end">Europe</text>
-    <text class="eu-sub" x={W - 6} y={H / 2 - 4} text-anchor="end">UNCAN.eu network</text>
+    <!-- UK label under the Belfast line; Europe label between the Dublin and Limerick lines. -->
+    <text class="eu-label" x={W - 6} y="64" text-anchor="end">UK</text>
+    <text class="eu-sub" x={W - 6} y="80" text-anchor="end">HDR UK infrastructure</text>
+    <text class="eu-label" x={W - 6} y="276" text-anchor="end">Europe</text>
+    <text class="eu-sub" x={W - 6} y="292" text-anchor="end">UNCAN.eu network</text>
 
     <g class="minor">
       {minor.map((n, i) => <circle cx={c[n][0]} cy={c[n][1]} r="2.4" style={`--i:${i}`} />)}
@@ -131,8 +141,8 @@ const stars = Array.from({ length: 46 }, () => ({ x: +(rnd() * W).toFixed(1), y:
     animation-delay: calc(var(--i) * -0.37s), calc(3.4s + var(--i) * 40ms);
   }
 
-  .europe path { fill: none; stroke-width: 1.1; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2.2s var(--ease) forwards; animation-delay: calc(3s + var(--i) * 200ms); }
-  .europe .eu-flow { stroke: #ffb057; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 0.04 0.96; opacity: 0; animation: flow 3.6s linear infinite, appear 0.6s forwards; animation-delay: calc(var(--i) * -1.2s), 4.6s; }
+  .beyond path { fill: none; stroke-width: 1.1; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2.2s var(--ease) forwards; animation-delay: calc(3s + var(--i) * 200ms); }
+  .beyond .eu-flow { stroke: #ffb057; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 0.04 0.96; opacity: 0; animation: flow 3.6s linear infinite, appear 0.6s forwards; animation-delay: calc(var(--i) * -1.2s), 4.6s; }
   .eu-label, .eu-sub { opacity: 0; animation: fade 1.2s 4.4s forwards; font-family: var(--font); }
   .eu-label { fill: #ffb057; font-size: 15px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
   .eu-sub { fill: #b9bde6; font-size: 10.5px; letter-spacing: 0.04em; }
@@ -152,8 +162,8 @@ const stars = Array.from({ length: 46 }, () => ({ x: +(rnd() * W).toFixed(1), y:
 
   @media (prefers-reduced-motion: reduce) {
     .land, .eu-label, .eu-sub, .minor circle, .major > g { opacity: 1; animation: none; }
-    .coast, .links path, .europe path { stroke-dashoffset: 0; animation: none; }
-    .flow path, .europe .eu-flow { display: none; }
+    .coast, .links path, .beyond path { stroke-dashoffset: 0; animation: none; }
+    .flow path, .beyond .eu-flow { display: none; }
     .major .halo, .stars circle { animation: none; }
   }
 </style>

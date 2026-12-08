@@ -12,9 +12,9 @@ import { site } from "../lib/site";
 // meaning across the site (orange for actions, lilac for links), so kinds
 // are told apart by icon and heading.
 const kindMeta: Record<ResourceKind, { icon: string; text: string }> = {
-  policy: { icon: "doc", text: "Reports and laws that set the direction for cancer data in Ireland and Europe." },
-  output: { icon: "node", text: "Overviews, posters and reports from CANDLE work in Ireland." },
   standard: { icon: "variables", text: "Shared models and standards that let cancer data be described and combined." },
+  policy: { icon: "doc", text: "Reports and laws that set the direction for cancer data in Ireland and Europe." },
+  output: { icon: "node", text: "Leaflets and posters from CANDLE work in Ireland, then the EU project's own deliverables." },
   tool: { icon: "code", text: "Software for working with cancer data." },
   training: { icon: "people", text: "Guides and courses on managing and sharing research data." },
 };
@@ -23,10 +23,10 @@ const all = getResources();
 const groups = RESOURCE_KINDS.map((k) => ({ kind: k, label: resourceKindLabel[k], items: all.filter((r) => r.kind === k), ...kindMeta[k] })).filter((g) => g.items.length);
 const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
 ---
-<Base title="Resources" description="Reports, standards, tools and training relevant to building a National Cancer Data Node in Ireland.">
+<Base title="Resources" description="Standards, reports, tools and training relevant to building a National Cancer Data Node in Ireland.">
   <PageHero
     title="Resources"
-    lead="Policy documents, CANDLE Ireland outputs, data standards, tools and training for anyone working on cancer data in Ireland."
+    lead="Data standards and models, policy documents, CANDLE outputs, tools and training for anyone working on cancer data in Ireland."
   />
 
   <div class="library">

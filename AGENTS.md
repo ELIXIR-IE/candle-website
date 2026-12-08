@@ -33,18 +33,36 @@ project (Horizon Europe grant 101214368).
    page heroes; the home page's ELIXIR Ireland section and the About page
    already explain it in context. Change it
    only when Aedín Culhane (ELIXIR Ireland Head of Node) asks.
-2. **Never invent facts, URLs, logos or quotes.** Every external link must
+2. **The node is being built: write about it in the future.** NCDN Ireland
+   is the project to establish Ireland's National Cancer Data Node. The
+   node itself is still to come. Write "will" and "would" for what a node
+   does, and "working towards", "building" or "the project to establish"
+   for NCDN Ireland. The header and footer line under the name reads
+   "Towards a National Cancer Data Node". Never describe NCDN Ireland as
+   the node, and never say a tool or dataset was made by "the NCDN". This
+   sits beside rule 1: state the recommendation positively, with no
+   warnings attached.
+3. **CANDLE is the EU project; NCDN Ireland is the Irish work.** Keep the
+   two apart. CANDLE is a European project (40 partners, 2025 to 2028)
+   that supports node developers in every country. Ireland's CANDLE
+   partner is the All-Island eHealth Hub for Cancer at the University of
+   Limerick. Say "the EU CANDLE project" on first mention, credit CANDLE
+   outputs (resource kit, Maturation Model) to CANDLE, and say which
+   outputs were made in Ireland. The CANDLE page shows the two side by
+   side, each with its own links.
+4. **Never invent facts, URLs, logos or quotes.** Every external link must
    be one you have opened. Leave `website:` out of a data entry rather than
    guess it. Statistics must name their source on the page.
-3. **Listing is not endorsement.** Organisations on the Ireland page are
+5. **Listing is not endorsement.** Organisations on the Ireland page are
    described as part of the landscape. Do not say they support, endorse or
    have joined NCDN Ireland unless they have said so publicly.
-4. **Public sources only.** Draft documents, slide decks and internal notes
+6. **Public sources only.** Draft documents, slide decks and internal notes
    are never committed and never quoted. `.gitignore` blocks `*.pdf`,
    `*.pptx` and `*.docx` for this reason; do not remove those lines. If
    source material is shared with you, paraphrase only what is also public,
-   and leave the files out of the repo.
-5. **House style.** Plain English, short sentences, Irish/UK spelling
+   and leave the files out of the repo. A link must open for the public:
+   a private GitHub repository shows a 404 to everyone else.
+7. **House style.** Plain English, short sentences, Irish/UK spelling
    (organisation, programme). No em dashes. State what is true, directly
    and positively. Avoid these patterns, which read as filler:
    - "X, not Y" or "rather than" contrasts ("a node would connect them,
@@ -57,12 +75,12 @@ project (Horizon Europe grant 101214368).
    - small uppercase "eyebrow" labels above headings (see Styling). "Aedín" keeps its fada. Say
    "the island of Ireland" or "all-island" for content spanning Northern
    Ireland.
-6. **Every news item and event has a picture.** Use the source's own image
+8. **Every news item and event has a picture.** Use the source's own image
    (event banner, report photo, poster) and credit it in `image_credit`.
    When the source has none, make an illustration for that item in the site
    palette; do not reuse one picture across items. See the
    `add-news-or-event` skill.
-7. **EU funding line.** The footer carries the EU emblem and the funding
+9. **EU funding line.** The footer carries the EU emblem and the funding
    disclaimer (`site.funding`). Keep both on every page.
 
 ## Stack
@@ -72,6 +90,9 @@ is a few vanilla `<script>` blocks (mobile menu, scroll reveal, and the
 interactive touches listed under "Interactive touches"). The hero map
 is pure SVG and CSS, with no script: a pointer layer was tried and
 removed at Gavin Farrell's request (December 2026). Do not add one back.
+Three lines leave the island on the map, as Gavin Farrell asked (December
+2026): Belfast to the UK, labelled "HDR UK infrastructure", and Dublin and
+Limerick to Europe, with the "UNCAN.eu network" label between those two.
 
 ```
 src/
@@ -98,7 +119,10 @@ scripts/              check-links.mjs (runs after every build), outline generato
 - **Data, not markup:** news, events, resources, the landscape and the five
   NCDN functions live in `src/data/*.yaml`. Add entries there, not in page
   files. `src/lib/data.ts` validates them and fails the build with a clear
-  message on a missing field, bad date or non-https URL.
+  message on a missing field, a repeated or badly formed `id`, a date that
+  is not a real year-month-day date, or a non-https URL. A failed build
+  publishes nothing, so never merge a pull request whose check is red.
+  Resources show standards and models first (`RESOURCE_KINDS`).
 - **Load YAML with `?raw` imports** (see `data.ts`). Do not use
   `fs.readFileSync(new URL(...))`: it works in `astro dev` and breaks in
   production builds.
@@ -123,7 +147,10 @@ scripts/              check-links.mjs (runs after every build), outline generato
 - **No tracking.** No analytics, cookies, external fonts or third-party
   embeds.
 - **Logos:** `public/img/logos/` holds the CANDLE and EU logos (from
-  candle-project.eu) and the white ELIXIR Ireland logo for the dark footer;
+  candle-project.eu) and the white ELIXIR Ireland logo for the dark footer.
+  `candle-ribbon.svg` is the ribbon from CANDLE's official logo, cut out
+  with its shapes and colour unchanged, for the CANDLE page hero: keep it,
+  and do not swap in a drawn ribbon;
   `public/img/logos/eco/` holds the logos of organisations on the Ireland
   page, each taken from that organisation's own website (NCCP uses the HSE
   logo). `public/img/logos/synergy/` holds the CANDLE synergy project logos

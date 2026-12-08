@@ -43,6 +43,7 @@ Entries live in `src/data/ecosystem.yaml`. They appear as cards on
   website: https://verified.example/ # optional, https only
   logo: irish-cancer-biobank.svg     # optional, file in public/img/logos/eco/
   all_island: true                   # optional: spans the Republic and Northern Ireland
+  northern_ireland: true             # optional: serves Northern Ireland alone (use one of the two)
 ```
 
 A new `kind` needs adding in two places in `src/lib/data.ts`:

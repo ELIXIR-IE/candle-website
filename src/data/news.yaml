@@ -37,6 +37,43 @@
     The site will grow with the community. To share news, list an event or
     add your organisation to the landscape, [email us](mailto:elixir@ul.ie).
 
+- id: candle-maturation-model
+  date: 2026-10-02
+  title: CANDLE publishes its maturity model for National Cancer Data Nodes
+  summary: >-
+    The EU CANDLE project has published the first version of the CANDLE
+    Maturation Model, a self-assessment tool for the teams building a
+    National Cancer Data Node in each country. Ireland contributed through
+    the University of Limerick.
+  url: https://doi.org/10.5281/zenodo.23494837
+  image: candle-maturation-model.webp
+  image_alt: Cover of the CANDLE deliverable D4.1, First version of the CANDLE Maturation Model, with the CANDLE logo.
+  image_credit: "From D4.1 First version of the CANDLE Maturation Model (Barrowdale and Liaskos, Zenodo), CC BY 4.0"
+  body: |
+    CANDLE, the EU project for National Cancer Data Node developers, has
+    published the first version of its
+    [Maturation Model](https://doi.org/10.5281/zenodo.23494837). It is a
+    self-assessment tool: the team building a node scores its own progress,
+    sees where the gaps are and plans what to do next.
+
+    The model has six domains, based on the functions the eCancer Working
+    Group recommends for every node: governance and sustainability, support
+    for data holders, dataset discovery, data analysis in secure processing
+    environments, stakeholder engagement, and a helpdesk for user groups.
+    Across the six domains there are 46 indicators, each scored by level of
+    maturity, from no activity to an operating capability.
+
+    CANDLE developed the model with node representatives, then reviewed it
+    at a workshop with participants from 20 countries. The University of
+    Limerick was one of the contributing partners and Aedín Culhane is
+    among the authors. CANDLE will now run baseline self-assessments with a
+    selection of nodes and refine the model from their feedback. The model
+    is intended to become part of the CANDLE Resource Kit.
+
+    The model is a European tool for every country. In Ireland, it gives
+    the work towards a National Cancer Data Node a shared way to measure
+    progress and to learn from countries that are further along.
+
 - id: abstracts-cancer-data-forum-2027
   date: 2026-10-22
   title: Abstract call for the 2027 All-Island Cancer Data Forum
@@ -74,7 +111,7 @@
 
 - id: ecancer-recommendations
   date: 2026-02-10
-  title: EC PHEG eCancer recommendations name ELIXIR Ireland for Ireland's cancer data node
+  title: EC Public Health Expert Group eCancer recommendations name ELIXIR Ireland for Ireland's cancer data node
   summary: >-
     The European Commission published the eCancer Working Group
     recommendations for a European network of National Cancer Data Nodes.

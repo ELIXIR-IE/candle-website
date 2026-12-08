@@ -16,6 +16,9 @@
 #               organisation's own website (never redrawn or recoloured).
 #               Leave out if there is none: the card shows the name instead.
 #   all_island  true if it spans the Republic and Northern Ireland
+#               (shows an "All-island" chip)
+#   northern_ireland  true if it serves Northern Ireland alone (shows a
+#               "Northern Ireland" chip). Use one of the two, never both.
 
 - id: ncri
   name: National Cancer Registry Ireland
@@ -42,7 +45,7 @@
     frameworks.
   website: https://www.qub.ac.uk/research-centres/nicr/
   logo: nicr.png
-  all_island: true
+  northern_ireland: true
 
 - id: nccp
   name: National Cancer Control Programme
@@ -113,18 +116,21 @@
   name: Molecular Oncology Almanac Ireland
   kind: tool
   summary: >-
-    A knowledge base and tools for interpreting cancer gene variants that have molecularly
-    indicated medicines that are licenced by the European Medicines Agency (EMA), and those that are 
-    reimbused (HTA approved) in Ireland.
+    A knowledge base and tools for interpreting cancer gene variants that
+    have molecularly indicated medicines licensed by the European Medicines
+    Agency (EMA), and those reimbursed (HTA approved) in Ireland.
   ncdn: >-
-    precision oncology developed by the NCDN 
+    Precision oncology data for Ireland, developed with the eHealth-Hub for
+    Cancer, that a node could help others reuse.
   website: https://ie.moalmanac.org/
 
 - id: ehdsexplorer
-  name: User-Friendly Website for Tracking EHDS Implementing Articles 
+  name: EHDS Regulation Explorer
   kind: tool
   summary: >-
-   Website and tool to help track the progress of delegated and implementing acts required by the EHDS Regulation
+    A website for reading and searching the EHDS Regulation, and for
+    tracking the delegated and implementing acts the regulation requires.
   ncdn: >-
-    Useful resource
+    A way for data holders and node developers to follow the EHDS rules as
+    they are adopted.
   website: https://ehdsexplorer.eu/implementing-acts

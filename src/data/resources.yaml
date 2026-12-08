@@ -164,7 +164,7 @@
      cancer patient data to the OMOP Common Data Model (CDM) format. This project provides a robust, 
      configurable, and scalable solution for transforming synthetic healthcare data into a 
      standardized format suitable for observational health data research.
-   url: https://github.com/eHealthHub4Cancer/synthea_to_omop
+  url: https://github.com/eHealthHub4Cancer/synthea_to_omop
 
 - id: OHDSI-CDM-Loader
   title: OHDSI CDM Loader
@@ -174,7 +174,7 @@
       The OHDSI CDM Vocabulary Loader is a lightweight, Dockerized container designed 
       to load OHDSI Common Data Model (CDM) vocabularies version 5.4 or version 5.3 into a 
       PostgreSQL database
-   url: https://github.com/eHealthHub4Cancer/ohdsi_cdm_loader
+  url: https://github.com/eHealthHub4Cancer/ohdsi_cdm_loader
 
 - id: moalmanac-ie
   title: Molecular Oncology Almanac Ireland

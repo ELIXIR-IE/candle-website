@@ -124,6 +124,8 @@ in the past tense.
   and no claims of a Government appointment. See `site.status` in
   `src/lib/site.ts`.
 - Name organisations as they name themselves.
+- Write about Ireland's node in the future: it is being built. Say "the EU
+  CANDLE project" for CANDLE, and keep its work apart from NCDN Ireland's.
 
 ## 6. Check
 

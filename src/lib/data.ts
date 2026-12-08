@@ -42,8 +42,19 @@ function isoDate(e: Dict, key: string, file: string, i: number): string {
   // js-yaml turns unquoted 2026-02-10 into a Date; accept both.
   const v = e[key];
   const s = v instanceof Date ? v.toISOString().slice(0, 10) : typeof v === "string" ? v.trim() : "";
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) throw new Error(`src/data/${file}, entry ${i + 1}: "${key}" must be a date like 2026-02-10`);
+  // The pattern alone lets 2025-18-02 (day and month swapped) through, so
+  // check it is a real calendar date too.
+  const real = /^\d{4}-\d{2}-\d{2}$/.test(s) && new Date(`${s}T00:00:00Z`).toISOString().slice(0, 10) === s;
+  if (!real) throw new Error(`src/data/${file}, entry ${i + 1}: "${key}" must be a real date written year-month-day, like 2026-02-10`);
   return s;
+}
+
+// Ids become page addresses and #anchors, so: lowercase letters, digits and
+// single hyphens only.
+function slug(e: Dict, file: string, i: number): string {
+  const v = req(e, "id", file, i);
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(v)) throw new Error(`src/data/${file}, entry ${i + 1}: "id" must be lowercase-hyphenated, like cancer-data-forum-2027 (got "${v}")`);
+  return v;
 }
 
 function oneOf<T extends string>(e: Dict, key: string, allowed: readonly T[], file: string, i: number): T {
@@ -58,7 +69,7 @@ function uniqueIds<T extends { id: string }>(items: T[], file: string, reserved?
     // News and events pages are listed under news/page/2/ and events/past/2/,
     // so an item cannot take that folder's name as its id.
     if (it.id === reserved) throw new Error(`src/data/${file}: the id "${reserved}" is reserved for page numbers`);
-    if (seen.has(it.id)) throw new Error(`src/data/${file}: duplicate id "${it.id}"`);
+    if (seen.has(it.id)) throw new Error(`src/data/${file}: the id "${it.id}" is used by more than one entry; give each entry its own id`);
     seen.add(it.id);
   }
   return items;
@@ -96,13 +107,14 @@ export interface EcosystemEntry {
   website: string | null;
   logo: string | null;
   allIsland: boolean;
+  northernIreland: boolean;
 }
 
 export function getEcosystem(): EcosystemEntry[] {
   const f = "ecosystem.yaml";
   return uniqueIds(
     load(ecosystemRaw, f).map((e, i) => ({
-      id: req(e, "id", f, i),
+      id: slug(e, f, i),
       name: req(e, "name", f, i),
       short: opt(e, "short"),
       kind: oneOf(e, "kind", ECOSYSTEM_KINDS, f, i),
@@ -111,6 +123,7 @@ export function getEcosystem(): EcosystemEntry[] {
       website: link(e, "website", f, i),
       logo: logoFile(e, f, i),
       allIsland: e.all_island === true,
+      northernIreland: e.northern_ireland === true,
     })),
     f,
   );
@@ -118,12 +131,14 @@ export function getEcosystem(): EcosystemEntry[] {
 
 /* ── Resources: reports, outputs, standards and tools ─────────────────── */
 
-export const RESOURCE_KINDS = ["policy", "output", "standard", "tool", "training"] as const;
+// The order here is the order of the groups on the Resources page:
+// standards and models lead.
+export const RESOURCE_KINDS = ["standard", "policy", "output", "tool", "training"] as const;
 export type ResourceKind = (typeof RESOURCE_KINDS)[number];
 export const resourceKindLabel: Record<ResourceKind, string> = {
-  policy: "Policy & reports",
-  output: "CANDLE Ireland outputs",
   standard: "Standards & models",
+  policy: "Policy & reports",
+  output: "CANDLE outputs",
   tool: "Tools",
   training: "Training & guidance",
 };
@@ -142,7 +157,7 @@ export function getResources(): Resource[] {
   const f = "resources.yaml";
   return uniqueIds(
     load(resourcesRaw, f).map((e, i) => ({
-      id: req(e, "id", f, i),
+      id: slug(e, f, i),
       title: req(e, "title", f, i),
       kind: oneOf(e, "kind", RESOURCE_KINDS, f, i),
       source: req(e, "source", f, i),
@@ -193,7 +208,7 @@ export function getNews(): NewsItem[] {
   const f = "news.yaml";
   return uniqueIds(
     load(newsRaw, f).map((e, i) => ({
-      id: req(e, "id", f, i),
+      id: slug(e, f, i),
       date: isoDate(e, "date", f, i),
       title: req(e, "title", f, i),
       summary: req(e, "summary", f, i),
@@ -222,7 +237,7 @@ export function getEvents(): EventItem[] {
   const f = "events.yaml";
   return uniqueIds(
     load(eventsRaw, f).map((e, i) => ({
-      id: req(e, "id", f, i),
+      id: slug(e, f, i),
       date: isoDate(e, "date", f, i),
       endDate: e.end_date == null ? null : isoDate(e, "end_date", f, i),
       title: req(e, "title", f, i),
@@ -252,7 +267,7 @@ export function getFunctions(): NcdnFunction[] {
   const f = "functions.yaml";
   return uniqueIds(
     load(functionsRaw, f).map((e, i) => ({
-      id: req(e, "id", f, i),
+      id: slug(e, f, i),
       title: req(e, "title", f, i),
       short: req(e, "short", f, i),
       detail: req(e, "detail", f, i),

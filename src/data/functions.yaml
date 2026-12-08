@@ -44,9 +44,9 @@
     (HealthDCAT-AP), so Irish cancer datasets are findable through national
     catalogues and HealthData@EU.
   ask: >-
-    Under EHDS, health and cancer datasets will be listed in a national data catalog.
-    Ask us about the metadata standards, ensure your data is described, 
-    in compliance with EHDS regulations and found in the catalog. 
+    Under the EHDS, health and cancer datasets will be listed in a national
+    data catalogue. Ask us about the metadata standards, so your data is
+    described in line with the EHDS rules and can be found in the catalogue.
 
 - id: common-variables
   title: Advise on common variables for cancer datasets
@@ -54,11 +54,11 @@
   icon: variables
   detail: >-
     Partner with national data holders to help identify and define common
-    variables for cancer datasets, contributing to harmonised European guidance and
-    EHDS minimum data specifications.
+    variables for cancer datasets, contributing to harmonised European
+    guidance and EHDS minimum data specifications.
   ask: >-
-    Bring clinical, registry, genomics and imaging expertise to ensure variables important for your
-    research are sufficiently recorded.
+    Bring clinical, registry, genomics and imaging expertise, so the
+    variables that matter for your research are recorded in enough detail.
 
 - id: capacity-building
   title: Build capacity at national level
@@ -69,4 +69,5 @@
     and networking among researchers, data holders and other data users.
   ask: >-
     Join meetings, run or attend training, and connect your team with
-    others working on cancer data standards, tools and analysis enablers across the island.
+    others working on cancer data standards, tools and analysis across the
+    island.

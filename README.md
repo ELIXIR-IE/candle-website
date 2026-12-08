@@ -22,7 +22,7 @@ that recommendation.
 | ELIXIR Ireland | The host: who we are, the team, member institutes, how ELIXIR Ireland is governed, in ELIXIR Ireland's colours | |
 | CANDLE | The EU project and Ireland's part in it, in CANDLE's own colours | |
 | Get involved | Ways to contribute, for the ELIXIR Ireland cancer community | `functions.yaml` |
-| Resources | A searchable list with filters by kind: reports, CANDLE Ireland outputs, standards, tools, training | `resources.yaml` |
+| Resources | A searchable list with filters by kind: standards and models first, then reports, CANDLE outputs, tools, training | `resources.yaml` |
 | News | Picture cards, newest first, nine a page (`/news/page/2/` on); items with a `body` get their own page | `news.yaml` |
 | Events | Upcoming cancer data events in Ireland, then past events nine a page (`/events/past/2/` on), as picture cards | `events.yaml` |
 

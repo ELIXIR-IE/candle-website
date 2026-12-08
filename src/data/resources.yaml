@@ -205,6 +205,15 @@
     indications, through its API or in the browser.
   url: https://ie.moalmanac.org/
 
+- id: ehds-regulation-explorer
+  title: EHDS Regulation Explorer
+  kind: tool
+  source: ehdsexplorer.eu
+  summary: >-
+    A website for reading and searching the EHDS Regulation, and for
+    tracking the delegated and implementing acts the regulation requires.
+  url: https://ehdsexplorer.eu/implementing-acts
+
 - id: rdmkit
   title: RDMkit
   kind: training

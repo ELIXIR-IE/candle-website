@@ -123,14 +123,3 @@
     Precision oncology data for Ireland, developed with the eHealth-Hub for
     Cancer, that a node could help others reuse.
   website: https://ie.moalmanac.org/
-
-- id: ehdsexplorer
-  name: EHDS Regulation Explorer
-  kind: tool
-  summary: >-
-    A website for reading and searching the EHDS Regulation, and for
-    tracking the delegated and implementing acts the regulation requires.
-  ncdn: >-
-    A way for data holders and node developers to follow the EHDS rules as
-    they are adopted.
-  website: https://ehdsexplorer.eu/implementing-acts

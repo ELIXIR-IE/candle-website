@@ -113,9 +113,18 @@
   name: Molecular Oncology Almanac Ireland
   kind: tool
   summary: >-
-    A knowledge base and tools for interpreting cancer gene variants against
-    regulatory approvals, including those relevant in Ireland and Europe.
+    A knowledge base and tools for interpreting cancer gene variants that have molecularly
+    indicated medicines that are licenced by the European Medicines Agency (EMA), and those that are 
+    reimbused (HTA approved) in Ireland.
   ncdn: >-
-    An example of an open tool for precision oncology that an NCDN could
-    help others reuse.
+    precision oncology developed by the NCDN 
   website: https://ie.moalmanac.org/
+
+- id: ehdsexplorer
+  name: User-Friendly Website for Tracking EHDS Implementing Articles 
+  kind: tool
+  summary: >-
+   Website and tool to help track the progress of delegated and implementing acts required by the EHDS Regulation
+  ncdn: >-
+    Useful resource
+  website: https://ehdsexplorer.eu/implementing-acts
